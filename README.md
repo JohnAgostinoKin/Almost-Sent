@@ -411,3 +411,47 @@ was changed during this run.
 
 Accounts, a feed, a chatbot, analytics that store pastes.
 Save cards are generated in the browser. Nothing is kept.
+
+### Punchy model comparison v15 (preview experiment)
+
+The owner rejected v14's impact and length. `PUNCHY_BAKE=1` selects a separate
+comparison profile: 4–9-word target, nine-word enforced maximum (punctuation
+is not a word), one payoff, short new delivery examples, and impact calibration
+that scores cute/quirky filler low. It retains the five lanes and concrete safety
+boundaries. The rank formula doubles reaction weight. It also blocks and redacts
+the disability-insult phrase that slipped through the previous 30-input batch.
+Without the flag the original writer profile remains available.
+
+The ten inputs in `bake/punchy-model-inputs-v15.json` are frozen before requests.
+`bake/reviews/punchy-model-v15/inputs-manifest.json` records their hash, selection,
+model IDs, settings and equal initial prompt hashes. Writers are Cydonia 24B v4.1,
+Magnum v4 72B and Euryale 70B v2.2. No provider error/refusal/parse failure invokes
+a different writer in this profile. Normal same-model retries remain visible.
+Only the first app-selected reveal per request is reviewed; failures remain in
+the denominator. No owner ratings exist yet.
+
+This is a capability comparison with a common 20-second generator allowance and
+40-second request budget, not a production latency test. It changes multiple
+shared settings versus v14 and cannot isolate the effect of the new prompt or
+judge. It is not a production release or a claim that a model meets the brief.
+Validation before the live comparison: 24 tests pass, including the hard length
+boundary, identical prompts, copied-example rejection, no substitute writer,
+curated-demo bypass and the known safety regression.
+
+The completed v15 run returned Cydonia 10/10, Magnum 9/10 plus one stall, and
+Euryale 10/10. All 29 continuations stayed within nine words; none came from a
+substitute writer. Median request times were 9.47s, 15.98s and 8.71s respectively.
+Euryale's final attempt had a taste-judge timeout and used fixed lane order; it
+is preserved and labeled as an unscored selection. Its trace also records one
+candidate safety check failing open. These existing pipeline behaviors limit
+claims about a best-ranked result. Automatic scores are not owner ratings.
+
+First selections, provider traces, run statistics, CSV and separate qualitative
+review notes are in `bake/reviews/punchy-model-v15/`. The assistant review finds
+no consistent breakthrough in impact; this is not a human model ranking.
+Blind review: `/scripts/bake-rate.html?review=punchy-model-v15&systems=CYDONIA,MAGNUM,EURYALE&rubric=impact-v1`.
+The export can be reproduced from the private raw records with
+`node scripts/export-punchy-review.js <raw-directory>`; rejected debug candidates
+are deliberately excluded from the published review. Runtime for all three
+writers was frozen at `e427923`; no prompt/settings changes or manual rerolls
+were made after viewing outputs.
