@@ -28,7 +28,8 @@ export function drawCard(canvas,card,theme='imessage_dark',video=null) {
   const c=canvas.getContext('2d'),t=THEMES[theme]||THEMES.imessage_dark;
   if(canvas.width!==1080)canvas.width=1080;if(canvas.height!==1920)canvas.height=1920;c.textBaseline='top';c.fillStyle=t.bg;c.fillRect(0,0,1080,1920);
   c.fillStyle=t.ink;c.font='76px Georgia';c.fillText('almost sent',78,100);c.fillStyle=t.accent;c.fillText('.',429,100);
-  c.fillStyle=t.muted;c.font=`24px ${t.font}`;c.fillText('FOR THE THINGS THEY BACKSPACED',80,207);
+  rounded(c,483,111,91,43,12,t.accent);c.fillStyle=t.bg;c.font='bold 25px Arial';c.fillText('18+',506,120);
+  c.fillStyle=t.muted;c.font=`24px ${t.font}`;c.fillText('THE THINGS THEY BACKSPACED',80,207);
   c.strokeStyle=t.line;c.lineWidth=1;c.beginPath();c.moveTo(80,273);c.lineTo(1000,273);c.stroke();
   c.font=`26px ${t.font}`;c.fillStyle=t.muted;c.fillText(t.name,80,314);c.textAlign='right';c.fillText(card.lane||'Almost sent',1000,314);c.textAlign='left';
   if(video) {

@@ -1,5 +1,6 @@
 const { generate, validateRequest, VERSION } = require('../lib/room/engine');
 const { signCard, appOrigin } = require('../lib/room/share');
+const { signFeedback } = require('../lib/room/feedback');
 const { createLimiter } = require('../lib/rateLimit');
 const { RoomError } = require('../lib/room/provider');
 const limited = createLimiter({ windowMs:60000, max:8 });
@@ -32,9 +33,10 @@ function createHandler(run = generate) {
       const input = validateRequest(readBody(req.body));
       const result = await run(input);
       if (result.status==='success') {
-        for (const draft of result.results) {
+        for (const [index,draft] of result.results.entries()) {
           const token = signCard({sent:input.text,draft:draft.unsent_text,lane:draft.lane_display});
           draft.share_url = token ? `${appOrigin()}/c/${token}` : null;
+          draft.feedback_token = signFeedback({...result,input_text:input.text},draft,index+1);
         }
         result.share_card_url = result.results[0]?.share_url || null;
       }

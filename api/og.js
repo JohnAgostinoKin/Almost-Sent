@@ -5,7 +5,7 @@ module.exports = async function(req,res) {
   const { ImageResponse } = await import('@vercel/og');
   const h = (type,style,children) => ({type,props:{style,children}});
   const image = new ImageResponse(h('div',{display:'flex',flexDirection:'column',width:'100%',height:'100%',background:'#121311',color:'#f4f3ed',padding:'48px 64px',fontFamily:'sans-serif'},[
-    h('div',{display:'flex',justifyContent:'space-between',fontSize:26,color:'#aaa9a3'},['almost sent.',card.lane]),
+    h('div',{display:'flex',justifyContent:'space-between',fontSize:26,color:'#aaa9a3'},['almost sent. 18+',card.lane]),
     h('div',{display:'flex',marginTop:34,fontSize:23,color:'#aaa9a3'},'THE TEXT THEY SENT'),
     h('div',{display:'flex',fontSize:card.sent.length>150?28:34,marginTop:10,lineHeight:1.2},card.sent),
     h('div',{display:'flex',marginTop:28,fontSize:23,color:'#ff705e'},'THE DRAFT THEY DELETED'),

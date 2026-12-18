@@ -1,5 +1,7 @@
 import {drawCard, canvasBlob, recordVideo} from './cards.mjs';
 import {INITIAL_DEMO_TOKENS, createRound, revealCost, revealNext, cardCost, unlockCard} from './access.mjs';
+import {TESTING, BUILD} from './release.mjs';
+import {mountFeedback} from './feedback.mjs';
 const $ = id => document.getElementById(id);
 const examples = {
   friends:{text:"i can't make it tonight", context:'friend', drafts:[
@@ -27,7 +29,7 @@ function exampleRound(key) {
   const cacheKey = `example:${key}`;
   if (!rounds.has(cacheKey)) {
     const ex = examples[key];
-    rounds.set(cacheKey, createRound({input_text:ex.text, results:ex.drafts.map(([lane, text], i) => ({id:`example-${key}-${i}`, lane, lane_display:displayLane(lane), unsent_text:text, share_url:null}))}, true));
+    rounds.set(cacheKey, createRound({input_text:ex.text, results:ex.drafts.map(([lane, text], i) => ({id:`example-${key}-${i}`, lane, lane_display:displayLane(lane), unsent_text:text, share_url:null}))}, true, TESTING));
   }
   return rounds.get(cacheKey);
 }
@@ -36,6 +38,11 @@ let current, theme = 'imessage_dark', imageFile = null, videoFile = null, videoU
 let busy = false, exportBusy = false, renderVersion = 0, toastTimer, request = null, dialogResolve = null;
 const canvas = $('share-canvas'), walletKey = 'almostsent_demo_tokens_v1';
 const wallet = {balance:INITIAL_DEMO_TOKENS};
+if(TESTING){
+  $('open-wallet').hidden=true;$('testing-note').hidden=false;
+  $('access-note').textContent='All five reveals and share cards are free during testing.';
+  document.documentElement.dataset.build=BUILD;
+}
 try {
   const saved = localStorage.getItem(walletKey), balance = Number(saved);
   if (saved !== null && Number.isInteger(balance) && balance >= 0 && balance <= 100000) wallet.balance = balance;
@@ -74,6 +81,7 @@ function updateExportButtons() {
   $('export-video').disabled = exportBusy || busy;
 }
 function updateCardCost() {
+  if(TESTING){$('card-cost').textContent='All share cards, styles and videos are free during testing.';return;}
   const cost = cardCost(round, current.id);
   $('card-cost').textContent = round.cards.has(current.id) ? 'Card unlocked. All styles and re-exports included.' : cost ? 'New share card: 1 demo token. All styles included.' : 'First share card free. All styles included.';
 }
@@ -112,15 +120,15 @@ function renderResults() {
   const actions = document.createElement('div'); actions.className = 'card-actions';
   const show = document.createElement('button'); show.type = 'button'; show.textContent = 'See share card'; show.addEventListener('click', () => $('share-studio').scrollIntoView({behavior:'smooth', block:'start'}));
   const copyButton = document.createElement('button'); copyButton.type = 'button'; copyButton.textContent = 'Copy text'; copyButton.addEventListener('click', () => copy(result.unsent_text)); actions.append(show, copyButton);
-  if (result.share_url) {
+  if (result.share_url && !TESTING) {
     const link = document.createElement('button'); link.type = 'button'; link.textContent = 'Share link'; link.title = 'Anyone with the link can view this text and draft for seven days. Uses this card’s unlock.';
     link.addEventListener('click', () => exportAction(async () => copy(current.share_url))); actions.append(link);
   }
-  article.append(label, text, actions); $('result-grid').replaceChildren(article);
+  article.append(label, text, actions);if(TESTING)mountFeedback(article,round);$('result-grid').replaceChildren(article);
   const cost = revealCost(round);
   $('reveal-next').hidden = cost === null; $('reveal-next').disabled = busy;
   $('reveal-next').textContent = cost === 0 ? 'One more · free' : 'Reveal another · 1 token';
-  $('reveal-note').textContent = cost === null ? 'All five drafts revealed.' : cost === 0 ? 'One more reveal is on us.' : `${5 - round.revealed} still deleted. 1 demo token per reveal.`;
+  $('reveal-note').textContent = cost === null ? 'All five drafts revealed.' : TESTING ? `${5 - round.revealed} still deleted. All free during testing.` : cost === 0 ? 'One more reveal is on us.' : `${5 - round.revealed} still deleted. 1 demo token per reveal.`;
   $('locked-lanes').replaceChildren();
   if (cost !== null) {
     const p = document.createElement('p'); p.textContent = 'Still deleted:'; $('locked-lanes').append(p);
@@ -168,7 +176,7 @@ async function submit(event) {
     if (!res.ok || payload.status === 'error') throw new Error(payload.error || 'The writing room is unavailable. Try again.');
     if (payload.status === 'sensitive' || payload.status === 'blocked') throw new Error(payload.status === 'sensitive' ? 'This sounds serious, so we’re leaving comedy out of it. Check in with someone you trust. If someone is in immediate danger, contact local emergency services.' : 'This text is outside the room’s boundaries. Try an everyday social situation.');
     if (payload.status !== 'success') throw new Error('The room returned an incomplete round. Please try again.');
-    const nextRound = createRound(payload); rounds.set(cacheKey, nextRound); showRound(nextRound);
+    const nextRound = createRound(payload,false,TESTING); rounds.set(cacheKey, nextRound); showRound(nextRound);
     $('results').focus({preventScroll:true}); $('results').scrollIntoView({behavior:'smooth', block:'start'});
   } catch (err) { $('error-message').textContent = err.name === 'AbortError' ? 'That took too long. Please try again.' : err.message; $('error-message').hidden = false; }
   finally { clearTimeout(timeout); clearTimeout(progress); clearTimeout(progress2); setBusy(false); request = null; }
