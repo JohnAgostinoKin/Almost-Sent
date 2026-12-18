@@ -8,6 +8,11 @@ http.createServer(async(req,res)=>{
   const url=new URL(req.url,'http://localhost');req.query=Object.fromEntries(url.searchParams);
   res.status=n=>{res.statusCode=n;return res;};res.json=value=>{res.setHeader('Content-Type','application/json');res.end(JSON.stringify(value));};res.send=value=>res.end(value);
   let pathname=url.pathname;
+  if(pathname==='/__preview/mobile'){
+    const width=Math.max(320,Math.min(430,Number(url.searchParams.get('width'))||390));
+    res.setHeader('Content-Type','text/html; charset=utf-8');
+    return res.end(`<title>Almost Sent · local mobile layout check</title><style>body{margin:20px;background:#ddd}iframe{display:block;border:0;width:${width}px;height:844px}</style><iframe title="Mobile layout preview" src="/"></iframe>`);
+  }
   if(pathname.startsWith('/c/')){req.query.token=pathname.slice(3);pathname='/api/card';}
   if(handlers[pathname]) {
     let size=0,chunks=[];for await(const chunk of req){size+=chunk.length;if(size>4096){res.status(413).json({error:'Text too long'});return;}chunks.push(chunk);}
@@ -18,5 +23,5 @@ http.createServer(async(req,res)=>{
   const aliases={'/':'/index.html','/privacy':'/privacy.html','/rules':'/rules.html','/wall':'/wall.html','/admin/entries':'/admin-entries.html'};
   pathname=aliases[pathname]||pathname;
   if(!/^\/(?:index\.html|privacy\.html|rules\.html|wall\.html|admin-entries\.html|og\.png|manifest\.webmanifest|assets\/[\w.-]+|icons\/[\w.-]+)$/.test(pathname)){res.status(404).end('Not found');return;}
-  try{const data=await fs.readFile(path.join(root,pathname));res.setHeader('Content-Type',types[path.extname(pathname)]||'application/octet-stream');res.setHeader('Cache-Control','no-store');res.end(req.method==='HEAD'?undefined:data);}catch{res.status(404).end('Not found');}
+  try{const source=pathname==='/assets/mediabunny.mjs'?path.join(root,'node_modules/mediabunny/dist/bundles/mediabunny.min.mjs'):path.join(root,pathname);const data=await fs.readFile(source);res.setHeader('Content-Type',types[path.extname(pathname)]||'application/octet-stream');res.setHeader('Cache-Control','no-store');res.end(req.method==='HEAD'?undefined:data);}catch{res.status(404).end('Not found');}
 }).listen(Number(process.env.PORT)||3000,'0.0.0.0',()=>console.log('Almost Sent development server ready'));

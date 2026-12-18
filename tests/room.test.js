@@ -42,7 +42,7 @@ test('one failed writer can use other lanes; deadline aborts a transport that ig
 test('judge rejects unknown, duplicate, unsafe, out-of-range and wrong-speaker results',()=>{
   const candidates=[{id:'a',lane:'dry_minimalist',text:'let’s keep this hypothetical'},{id:'b',lane:'hyper_neurotic',text:'other'}];
   const good={id:'a',safe:true,fits:true,relatability:9,specificity:8,aesthetic_polish:9,non_cringe:8,explanation:'specific'};
-  assert.equal(rankCandidates(candidates,[good]).length,1);assert.equal(rankCandidates(candidates,[good,good]).length,0);
+  assert.equal(rankCandidates(candidates,[['a',true,true,9,8,9,8,'specific']])[0].shareability_score,8.6);assert.equal(rankCandidates(candidates,[['a','true',true,9,8,9,8,'specific']]).length,0);assert.equal(rankCandidates(candidates,[good]).length,1);assert.equal(rankCandidates(candidates,[good,good]).length,0);
   for(const change of [{safe:false},{fits:false},{relatability:11},{specificity:'9'},{id:'unknown'}])assert.equal(rankCandidates(candidates,[{...good,...change}]).length,0);
 });
 test('cadence preserves a complete short draft and enforces deadpan boundaries',()=>{
@@ -63,9 +63,9 @@ test('API handles invalid input, hostile origins, provider errors and successful
   res=respond();await createHandler(async()=>{throw Error('private credential detail')})(req,res);assert.equal(res.statusCode,503);assert.ok(!JSON.stringify(res.body).includes('credential'));
 });
 test('video sequence types, backspaces and delivers exactly the original polite text',async()=>{
-  const {typingFrame,supportedVideoType}=await import('../assets/cards.mjs');const card={sent:'sounds good',draft:'i would rather not'};
+  const {typingFrame,videoEncodingProfile}=await import('../assets/cards.mjs');const card={sent:'sounds good',draft:'i would rather not'};
   assert.equal(typingFrame(0,card).text,'');assert.equal(typingFrame(1.6,card).text,card.draft);assert.ok(typingFrame(2,card).text.length<card.draft.length);assert.equal(typingFrame(4,card).text,card.sent);assert.equal(typingFrame(4,card).sent,true);
-  assert.equal(supportedVideoType({isTypeSupported:t=>t==='video/webm'}),'video/webm');assert.equal(supportedVideoType({isTypeSupported:()=>false}),null);
+  assert.equal((await videoEncodingProfile(async c=>c==='vp9',async c=>c==='opus')).type,'video/webm');assert.equal((await videoEncodingProfile(async()=>true,async()=>true)).type,'video/mp4');assert.equal(await videoEncodingProfile(async()=>false,async()=>false),null);
 });
 test('public share HTML escapes user-controlled text and OG is a real 1200×630 PNG',async()=>{
   const previous=process.env.SHARE_SIGNING_SECRET;process.env.SHARE_SIGNING_SECRET='fixture-only';

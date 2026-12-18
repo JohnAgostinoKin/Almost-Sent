@@ -19,6 +19,7 @@
   "dependencies": {
     "@vercel/functions": "^3.9.5",
     "@vercel/og": "^1.4.0",
+    "mediabunny": "^1.66.8",
     "undici": "^8.10.1"
   }
 }

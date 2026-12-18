@@ -1,6 +1,8 @@
 // Run against your own preview. Fixtures are fictional; never benchmark private conversations.
 const fs=require('node:fs/promises');
-const cases=require('../bake/room-archetypes.json');
+const fixtures=require('../bake/room-archetypes.json');
+const groups=Object.values(Object.groupBy(fixtures,c=>c.context_hint));
+const cases=Array.from({length:Math.max(...groups.map(g=>g.length))},(_,i)=>groups.flatMap(g=>g[i]?[g[i]]:[])).flat();
 const args=process.argv.slice(2),value=(flag,fallback)=>{const i=args.indexOf(flag);return i<0?fallback:args[i+1];};
 async function main(){
   const endpoint=value('--url',process.env.ROOM_BENCHMARK_URL||'http://localhost:3000');

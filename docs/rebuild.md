@@ -6,9 +6,9 @@ This rebuild follows the December 18 design brief. It replaces appended shock co
 
 - Subtext and relationship extraction, including input safety classification.
 - Four parallel persona calls, three candidates each: corporate cynic, dating realist, hyper-specific overthinker, deadpan. Relationship overrides prevent inappropriate workplace or romance inventions.
-- A separate cadence editor, then a separate judge. Weighted selection: relatability 40%, specificity 30%, aesthetic polish 20%, non-cringe 10%. Invalid or missing safety/fit scores are rejected. Three distinct lanes preferred; no fake fallback output.
+- A separate cadence editor, then a separate judge. Weighted selection: relatability 40%, specificity 30%, aesthetic polish 20%, non-cringe 10%. Invalid or missing safety/fit scores are rejected. Compact judge rows reduce output tokens; near-duplicate observations are rejected by the judge. Three distinct lanes preferred; no fake fallback output.
 - Bounded 18-second default pipeline with abort and a response deadline. Model, per-stage timing, candidate count and target attainment are returned for measurement. The 2.5-second target is a goal, not an achieved SLA.
-- Responsive three-card selection, copy, four 1080×1920 canvas themes, file sharing, PNG download and four-second typing/deletion video with a synthesized send chime. MP4 is selected when the browser supports it; otherwise WebM is labeled accurately. No microphone/camera permission is needed.
+- Responsive three-card selection, copy, four 1080×1920 canvas themes, file sharing, PNG download and four-second typing/deletion video with a synthesized send chime. WebCodecs and a lazily loaded Mediabunny bundle encode 96 explicitly timestamped frames, avoiding background-tab recorder drift. H.264/AAC MP4 is selected when both codecs are supported; otherwise VP9/VP8 + Opus WebM is labeled accurately. No microphone/camera permission is needed.
 - Signed seven-day card links with server-rendered OpenGraph PNG and a try-your-own CTA. The card contents travel inside the link. They are not encrypted; anyone with the link can view the card. Changing the signing key invalidates old links. Social-platform caches may outlive the link.
 - Model prompts and pasted content are not written to the inbox or telemetry by the new endpoint. Phone/email masking runs before provider calls. It is best effort and does not remove names or all identifying details.
 - The old `/api/draft` path forwards to the new engine. The old shock precompute schedule is removed. Existing contest and admin endpoints remain for historical entries; they are not promoted in the new UI.
@@ -37,5 +37,5 @@ Production is not updated by this development branch. Release requires review of
 
 - OpenRouter response format: https://openrouter.ai/docs/guides/features/structured-outputs
 - Model catalog: https://openrouter.ai/api/v1/models
-- MediaRecorder capability negotiation: https://developer.mozilla.org/en-US/docs/Web/API/MediaRecorder/isTypeSupported_static
-- Canvas recording: https://developer.chrome.com/blog/capture-stream
+- Mediabunny file writing: https://mediabunny.dev/guide/writing-media-files
+- Canvas and audio sources: https://mediabunny.dev/guide/media-sources

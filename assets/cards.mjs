@@ -26,7 +26,7 @@ function rounded(ctx,x,y,w,h,r,fill,stroke,dashed=false) {
 function textLines(ctx,block,x,y,color,font) {ctx.font=`${block.size}px ${font}`;ctx.fillStyle=color;block.lines.forEach((line,i)=>ctx.fillText(line,x,y+i*block.size*1.3));}
 export function drawCard(canvas,card,theme='imessage_dark',video=null) {
   const c=canvas.getContext('2d'),t=THEMES[theme]||THEMES.imessage_dark;
-  canvas.width=1080;canvas.height=1920;c.textBaseline='top';c.fillStyle=t.bg;c.fillRect(0,0,1080,1920);
+  if(canvas.width!==1080)canvas.width=1080;if(canvas.height!==1920)canvas.height=1920;c.textBaseline='top';c.fillStyle=t.bg;c.fillRect(0,0,1080,1920);
   c.fillStyle=t.ink;c.font='76px Georgia';c.fillText('almost sent',78,100);c.fillStyle=t.accent;c.fillText('.',429,100);
   c.fillStyle=t.muted;c.font=`24px ${t.font}`;c.fillText('FOR THE THINGS YOU BACKSPACED',80,207);
   c.strokeStyle=t.line;c.lineWidth=1;c.beginPath();c.moveTo(80,273);c.lineTo(1000,273);c.stroke();
@@ -64,28 +64,32 @@ export function typingFrame(t,card) {
   return {text:card.sent,cursor:false,sent:true};
 }
 export function canvasBlob(canvas) {return new Promise((resolve,reject)=>canvas.toBlob(b=>b?resolve(b):reject(new Error('Could not prepare the image.')),'image/png'));}
-export function supportedVideoType(Recorder=globalThis.MediaRecorder) {
-  if(!Recorder?.isTypeSupported)return null;
-  return ['video/mp4;codecs=avc1.42E01E,mp4a.40.2','video/mp4','video/webm;codecs=vp9,opus','video/webm'].find(t=>Recorder.isTypeSupported(t))||null;
+export async function videoEncodingProfile(canVideo,canAudio) {
+  const videoOptions={width:1080,height:1920,frameRate:24};
+  const audioOptions={numberOfChannels:1,sampleRate:48000};
+  const [avc,aac]=await Promise.all([canVideo('avc',videoOptions),canAudio('aac',audioOptions)]);
+  if(avc&&aac)return {video:'avc',audio:'aac',type:'video/mp4'};
+  if(await canAudio('opus',audioOptions))for(const video of ['vp9','vp8'])if(await canVideo(video,videoOptions))return {video,audio:'opus',type:'video/webm'};
+  return null;
 }
 export async function recordVideo(card,theme,onProgress=()=>{}) {
-  const mimeType=supportedVideoType();
-  if(!mimeType||!HTMLCanvasElement.prototype.captureStream)throw new Error('Video recording isn’t supported here. Save the image or try a newer browser.');
+  if(!globalThis.VideoEncoder||!globalThis.AudioEncoder)throw new Error('Video export isn’t supported here. Save the image or try a newer browser.');
+  const media=await import('./mediabunny.mjs');
+  const profile=await videoEncodingProfile(media.canEncodeVideo,media.canEncodeAudio);
+  if(!profile)throw new Error('This browser has no compatible video encoder. Save the image instead.');
   const canvas=document.createElement('canvas');drawCard(canvas,card,theme,typingFrame(0,card));
-  const stream=canvas.captureStream(30);let audio,audioDestination,chime=false,frame,timer;
+  const output=new media.Output({format:profile.type==='video/mp4'?new media.Mp4OutputFormat():new media.WebMOutputFormat(),target:new media.BufferTarget()});
+  const video=new media.CanvasSource(canvas,{codec:profile.video,quality:new media.Quality({bitrate:4000000})});
+  const audio=new media.AudioBufferSource({codec:profile.audio,quality:new media.Quality({bitrate:96000})});
+  output.addVideoTrack(video,{frameRate:24});output.addAudioTrack(audio);
+  // Explicit frame timestamps avoid truncated or sped-up recordings in background tabs.
+  const sound=new AudioBuffer({length:48000*4,numberOfChannels:1,sampleRate:48000}),samples=sound.getChannelData(0);
+  for(let i=0;i<10560;i++){const t=i/48000;samples[168000+i]=.06*Math.exp(-22*t)*Math.sin(2*Math.PI*(800*t+900*t*t));}
   try {
-    const Audio=globalThis.AudioContext||globalThis.webkitAudioContext;
-    if(Audio){audio=new Audio();await audio.resume();audioDestination=audio.createMediaStreamDestination();audioDestination.stream.getAudioTracks().forEach(t=>stream.addTrack(t));}
-    const recorder=new MediaRecorder(stream,{mimeType,videoBitsPerSecond:6000000});
-    const chunks=[];const done=new Promise((resolve,reject)=>{recorder.ondataavailable=e=>{if(e.data.size)chunks.push(e.data)};recorder.onstop=()=>resolve(new Blob(chunks,{type:recorder.mimeType}));recorder.onerror=()=>reject(new Error('Video export failed. Please try again.'));});
-    recorder.start(100);const start=performance.now();
-    await new Promise((resolve,reject)=>{
-      timer=setTimeout(()=>reject(new Error('Keep this tab visible while recording. Please try again.')),10000);
-      function paint(now){const t=(now-start)/1000;drawCard(canvas,card,theme,typingFrame(t,card));onProgress(Math.min(t/4,1));
-        if(t>=3.5&&!chime){chime=true;if(audio){const tone=audio.createOscillator(),gain=audio.createGain();tone.frequency.setValueAtTime(800,audio.currentTime);tone.frequency.exponentialRampToValueAtTime(1200,audio.currentTime+.12);gain.gain.setValueAtTime(.04,audio.currentTime);gain.gain.exponentialRampToValueAtTime(.001,audio.currentTime+.2);tone.connect(gain);gain.connect(audioDestination);tone.start();tone.stop(audio.currentTime+.22);}}
-        if(t>=4){clearTimeout(timer);resolve();}else frame=requestAnimationFrame(paint);
-      }frame=requestAnimationFrame(paint);
-    }).catch(err=>{if(recorder.state!=='inactive')recorder.stop();throw err;});
-    recorder.stop();return await done;
-  } finally {clearTimeout(timer);cancelAnimationFrame(frame);stream.getTracks().forEach(t=>t.stop());if(audio)await audio.close().catch(()=>{});}
+    await output.start();
+    const audioWork=audio.add(sound).then(()=>audio.close());audioWork.catch(()=>{});
+    for(let frame=0;frame<96;frame++){drawCard(canvas,card,theme,typingFrame(frame/24,card));await video.add(frame/24,1/24);onProgress((frame+1)/96);}
+    video.close();await audioWork;await output.finalize();
+    return new Blob([output.target.buffer],{type:profile.type});
+  } catch(err){await output.cancel().catch(()=>{});throw err;}
 }
