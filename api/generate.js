@@ -10,7 +10,6 @@ const MESSAGES = {
   not_enough_drafts: 'Not enough drafts made the cut. Try again with a little more context.',
   perspective_mismatch: 'That round lost track of who sent the text. Please try again.',
   invalid_perspective_response: 'We couldn’t verify who wrote those drafts. Please try again.',
-  missing_profanity: 'That round came back too tame. Try this text again.',
   provider_credits: 'The writing room is temporarily unavailable. Try again later.'
 };
 function readBody(body) {

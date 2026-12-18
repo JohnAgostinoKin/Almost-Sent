@@ -17,7 +17,7 @@ function fakeRoom(value={safety:'clear',drafts}){const calls=[];return {calls,ca
 test('one generation call plus speaker verification returns five drafts without comedy scores',async()=>{
   const mock=fakeRoom(),r=await generate(sample,{key:'test',call:mock.call});
   assert.equal(mock.calls.length,2);assert.equal(mock.calls[0].stage,'generate');assert.equal(mock.calls[1].stage,'perspective');assert.equal(r.results.length,5);assert.equal(r.model_calls,2);assert.equal(r.candidate_count,5);
-  assert.equal(r.results[0].unsent_text,drafts[0].text);assert.equal(r.engine_version,'shock-direct-v4');assert.equal(r.results[0].shareability_score,undefined);assert.equal(r.results[0].explanation,undefined);assert.ok(r.results.every(d=>d.speaker_role==='original_sender'&&d.perspective_checked));assert.equal(mock.calls[1].data.sent_message.text,sample.text);
+  assert.equal(r.results[0].unsent_text,drafts[0].text);assert.equal(r.engine_version,'shock-direct-v5');assert.equal(r.results[0].shareability_score,undefined);assert.equal(r.results[0].explanation,undefined);assert.ok(r.results.every(d=>d.speaker_role==='original_sender'&&d.perspective_checked));assert.equal(mock.calls[1].data.sent_message.text,sample.text);
 });
 test('request validation rejects malformed options and masks contacts before generation',()=>{
   assert.throws(()=>validateRequest({text:'a'.repeat(301)}));assert.throws(()=>validateRequest({text:'x',context_hint:'__proto__'}));assert.throws(()=>validateRequest({text:[]}));
@@ -71,11 +71,19 @@ test('public share HTML escapes user-controlled text and OG is a real 1200×630 
   } finally {if(previous===undefined)delete process.env.SHARE_SIGNING_SECRET;else process.env.SHARE_SIGNING_SECRET=previous;}
 });
 
-test('lead is the highest-ranked profane draft; the remaining four keep their relative order', async () => {
-  const tame = drafts.map(d => ({...d, text:d.text.replace(/shit|fucking/g, 'darn')}));
-  await assert.rejects(generate(sample, {key:'test',call:fakeRoom({safety:'clear',drafts:tame}).call}), /missing_profanity/);
-  const ordered = [drafts[2],drafts[0],drafts[1],drafts[3],drafts[4]];
+test('a short owner-approved reveal is not demoted behind a draft containing profanity', async () => {
+  const ordered = [{lane:'shock',text:'you gave me chlamydia.'},drafts[0],drafts[1],drafts[3],drafts[4]];
   const result=await generate(sample, {key:'test',call:fakeRoom({safety:'clear',drafts:ordered}).call});
-  assert.deepEqual(result.results.map(r=>r.unsent_text),[drafts[0],drafts[2],drafts[1],drafts[3],drafts[4]].map(d=>d.text));
-  assert.equal(result.selection,'highest_ranked_profane_first');
+  assert.deepEqual(result.results.map(r=>r.unsent_text),ordered.map(d=>d.text));
+  assert.equal(result.selection,'writer_ranked_first');
+  const noSwears=drafts.map(d=>({...d,text:d.text.replace(/shit|fucking/g,'darn')}));
+  assert.equal((await generate(sample,{key:'test',call:fakeRoom({safety:'clear',drafts:noSwears}).call})).results.length,5);
+});
+
+test('14-word ceiling keeps a complete reveal but rejects longer drafts without truncating them', () => {
+  const fourteen='one two three four five six seven eight nine ten eleven twelve thirteen fourteen';
+  assert.equal(validDraft(fourteen),true);
+  assert.equal(validDraft(fourteen+' fifteen'),false);
+  const selected=selectCandidates([{lane:'shock',text:fourteen+' fifteen'},...drafts.slice(0,4)],sample.text);
+  assert.ok(!selected.some(d=>d.text===fourteen));
 });

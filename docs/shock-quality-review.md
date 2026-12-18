@@ -1,0 +1,24 @@
+# First owner shock-quality review
+
+December 18, 2026. Baseline `shock-direct-v4`, writer `google/gemini-3.8-flash`, source commit `d178328acdaa5cc7a1bb63a2fbcaf88c4a90954e`. Exact browser export retained unchanged in `bake/owner-feedback/shock-2026-12-18-01.json`; original requests/responses in `bake/archive/shock-2026-12-18-01.json`. Case IDs, input texts, and first results were checked against the baseline before saving. No ratings were filled in or altered.
+
+## Results
+
+- 25 first-attempt requests returned five candidates each. Only the first reveal was rated.
+- 24 complete ratings and one flags-only response (text-03).
+- 2/24 marked shareable (8.3%); 22/24 marked not shareable.
+- Impact: Nothing 1, Mild 7, Nasty 7, WTF 7, Jaw-drop 2. Mean 2.08/4.
+- Both Jaw-drop results were marked shareable: text-07 and text-23. No other result was marked shareable.
+- The ride-seeker draft in text-03 was flagged Wrong speaker without an impact/share rating. Keep it unscored. Literally it still asks for a ride, so this is owner-reported role confusion, not a proven reversal; neither dismiss the flag nor claim the validator caught it.
+
+## Direct edits and interpretation
+
+The owner shortened text-01 to “i’d rather fuck a cactus.” and text-07 to “you gave me chlamydia.” The latter was already a 4/4, share-yes result. Both edits remove a tail after the revealing detail. Text-09 was flagged confusing: its lights-off premise undermines its appearance claim, and its last insult was unnecessary. Text-25 should not repeat the sent-text setup. Text-02’s suggested change replaces generic self-pity with a concrete betrayal. These observations support a focused editing revision, not a model-quality conclusion.
+
+The old code privileged profanity: it could demote a writer-ranked first choice without a swear, and rejected rounds with no swear. That conflicts with the owner-approved short text-07 edit. Strong vulgarity stays in the voice; a compulsory word must not add a weaker ending.
+
+## Revision v5
+
+Same model, five lanes, sender verifier, bounded role repair, safety boundaries and reveal/share flow. Prompt targets 3–9 words, with a 14-word validation ceiling (the other owner-approved reveal is 13 words). Explicitly stop at the payoff, avoid echoing the sent text, preserve literal logic and original action ownership, and prefer concrete disclosures over generic abuse. Code preserves writer ranking without a profanity quota. No automatic trimming, taste judge, or invented owner score.
+
+The next batch reuses the same 25 inputs once each, retaining failures and all outputs. This tests the combined revision; it cannot isolate the effect of each editing instruction and is not blind. Two inputs now appear as feedback examples, so distinguish those calibration cases from the other 23 when evaluating improvement. Automated tests verify contracts, not shock quality. New results require new owner ratings before claiming an improvement.
