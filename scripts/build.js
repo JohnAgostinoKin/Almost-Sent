@@ -15,6 +15,7 @@ async function main(){
     if(batch.rows?.length !== 25 || new Set(batch.rows.map(row=>row.id)).size !== 25)throw new Error('Owner review requires the complete 25-case batch.');
     await fs.cp('review','dist/review',{recursive:true});
     await fs.copyFile('bake/shock-rating-batch.json','dist/review/batch.json');
+    await fs.copyFile('bake/archive/shock-2026-12-18-01.json','dist/review/baseline.json');
   }
   const html=await fs.readFile('index.html','utf8');
   for(const match of html.matchAll(/(?:src|href)="(\/(?:assets|icons)\/[^"?]+)"/g))await fs.access(`dist${match[1]}`);

@@ -22,3 +22,29 @@ The old code privileged profanity: it could demote a writer-ranked first choice 
 Same model, five lanes, sender verifier, bounded role repair, safety boundaries and reveal/share flow. Prompt targets 3–9 words, with a 14-word validation ceiling (the other owner-approved reveal is 13 words). Explicitly stop at the payoff, avoid echoing the sent text, preserve literal logic and original action ownership, and prefer concrete disclosures over generic abuse. Code preserves writer ranking without a profanity quota. No automatic trimming, taste judge, or invented owner score.
 
 The next batch reuses the same 25 inputs once each, retaining failures and all outputs. This tests the combined revision; it cannot isolate the effect of each editing instruction and is not blind. Two inputs now appear as feedback examples, so distinguish those calibration cases from the other 23 when evaluating improvement. Automated tests verify contracts, not shock quality. New results require new owner ratings before claiming an improvement.
+
+## Reproducing the capture
+
+`python scripts/capture-review.py --url "$REVIEW_PREVIEW_URL" --engine shock-direct-v5 --commit COMMIT_SHA --batch-id NEW_BATCH_ID --output bake/NEW_BATCH.json`
+
+Use the authenticated preview URL only in the invocation; no access token is saved in the report. The script checks the live engine before starting, paces one request per 10.5 seconds, checkpoints every attempt, strips generated share links, and refuses an existing output path. A completed batch is promoted to the current review file only after all 25 attempts are accounted for. Do not silently rerun failures. Match COMMIT_SHA to the deployment before capturing.
+
+## Round 2 observed results — not an established quality improvement
+
+All 25 first attempts returned five drafts from `shock-direct-v5` at commit `61d58e06fad0e5913f188a2ae41632343b15333d`, using the same `google/gemini-3.8-flash` model. One candidate received the existing bounded perspective repair. All 125 returned drafts fit the 14-word ceiling and carry the sender-check contract. This does not independently establish semantic accuracy.
+
+| Observation | Round 1 | Round 2 |
+| --- | ---: | ---: |
+| Successful requests | 25/25 | 25/25 |
+| Mean first-reveal length | 11.60 words | 7.88 words |
+| Maximum first-reveal length | 14 words | 12 words |
+| First reveals containing an uncensored swear* | 25/25 | 1/25 |
+| All candidates containing an uncensored swear* | 44/125 | 14/125 |
+| First reveals labeled Shock | 8/25 | 25/25 |
+| Owner marked shareable | 2/24 scored | Not rated |
+
+*Counted with the same word-family regex formerly used by the engine, not a comprehensive semantic vulgarity rating.
+
+Shortening worked mechanically. Profanity fell sharply, which conflicts with the owner's continuing vulgarity requirement. Every lead being Shock also raises a possible category-order bias; it does not prove those leads are the best available candidates. Do not call this a creative success or silently reroll the weak results. Round 2 remains an explicit preview experiment. The original 24 ratings and the flags-only case remain accessible through the round selector and are not copied into Round 2. Production is unchanged.
+
+Validation: 32 automated tests passed; preview and production-mode builds passed, and production-mode output excluded review assets. After replacing the current batch, the six review tests and preview build were rerun. Human ratings are still required to measure Round 2 shareability.

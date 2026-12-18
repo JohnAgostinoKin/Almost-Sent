@@ -48,6 +48,7 @@ function render(focus = false) {
   $('failed-result').hidden = Boolean(lead);
   $('failed-result').textContent = lead ? '' : `No result returned (${row.response?.code || row.response?.status || 'unknown error'}). This request has been kept in the batch, without a reroll.`;
   $('rating-controls').hidden = !lead;
+  $('calibration-note').hidden = !batch.calibration_case_ids?.includes(row.id);
   for (const [id, field, , type] of groups) {
     for (const input of $(id).querySelectorAll('input')) {
       input.checked = type === 'checkbox' ? rating[field].includes(input.value) : field === 'impact' ? rating.impact === Number(input.value) : rating[field] === input.value;
@@ -79,10 +80,18 @@ function download(content, extension, type) {
 }
 
 async function start() {
-  const response = await fetch('./batch.json', {cache: 'no-store'});
+  const selectedBatch = new URLSearchParams(location.search).get('batch') === 'baseline' ? 'baseline' : 'current';
+  $('batch-select').value = selectedBatch;
+  $('batch-select').addEventListener('change', () => {
+    const destination = new URL(location.href);
+    destination.searchParams.set('batch', $('batch-select').value);
+    location.assign(destination.href);
+  });
+  const response = await fetch(selectedBatch === 'baseline' ? './baseline.json' : './batch.json', {cache: 'no-store'});
   if (!response.ok) throw new Error('Batch not available');
   batch = await response.json();
   if (!batch.batch_id || !Array.isArray(batch.rows) || !batch.rows.length || batch.rows.some(row => !row.id || typeof row.text !== 'string')) throw new Error('Invalid batch');
+  $('batch-intro').textContent = selectedBatch === 'baseline' ? 'Round 1: the original 25 results. Your saved ratings are kept here.' : 'Round 2: the same 25 texts, with fresh first results after your edits. No picked favorites, no rerolls, no AI quality scores.';
   storageKey = `almost-sent-review:${batch.batch_id}:${batch.code_commit}`;
   try {
     const stored = JSON.parse(localStorage.getItem(storageKey) || 'null');

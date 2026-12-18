@@ -19,7 +19,7 @@ export function isComplete(row, rating) { return Boolean(leadFor(row) && Number.
 export function exportReview(batch, ratings, now = new Date().toISOString()) {
   return {
     schema_version:1,batch_id:batch.batch_id,created_at:batch.created_at,code_commit:batch.code_commit,
-    method:batch.method,exported_at:now,
+    method:batch.method,exported_at:now,baseline_batch_id:batch.baseline_batch_id || null,calibration_case_ids:batch.calibration_case_ids || [],
     rows:batch.rows.map(row => {
       const lead=leadFor(row),rating=cleanRating(ratings[row.id]);
       return {

@@ -23,6 +23,8 @@ The sub-2.5-second target must be verified against actual provider timings. A cl
 
 Preview builds include `/review/index.html`, with 25 fixed common-text scenarios from `bake/shock-rating-inputs.json`. Each batch sends them once to a versioned live preview; the current raw responses are preserved in `bake/shock-rating-batch.json`. The v4 baseline is archived in `bake/archive/shock-2026-12-18-01.json`, and its exact owner ratings are in `bake/owner-feedback/shock-2026-12-18-01.json`. See [the feedback and revision](docs/shock-quality-review.md). The page shows the first returned candidate, without manual selection or rerolls. This is a qualitative sample, not evidence of population-wide success.
 
+The round selector keeps the original results and their browser-saved ratings available while Round 2 starts with empty ratings. The two texts used as editing examples are labeled in Round 2.
+
 Rate impact from 0 (Nothing) to 4 (Jaw-drop), mark whether you would share it, and optionally add reactions, failure flags, or an edit. No ratings are prefilled. Progress stays in the same browser and can be exported at any point as JSON, CSV, or chat text. JSON retains every candidate and failed request with the original text and generation metadata. CSV neutralizes formula-like cells for spreadsheet safety; JSON retains the exact text.
 
 The review is not linked from the public app, makes no generation calls, and is excluded when `VERCEL_ENV=production`. Preview deployment protection still controls access; the review page is not a separate authentication system. Production builds remove stale generated review assets. Local development serves the same page at `/review/index.html`.

@@ -77,3 +77,20 @@ test('recorded batch keeps all 25 ordered inputs and exact first candidates', as
     assert.ok(row.response.results.every(d=>d.speaker_role==='original_sender'&&d.perspective_checked));
   }
 });
+
+test('owner feedback retains exact baseline results and does not invent a score for a flag-only case', async () => {
+  const baseline=JSON.parse(await readFile('bake/archive/shock-2026-12-18-01.json','utf8'));
+  const feedback=JSON.parse(await readFile('bake/owner-feedback/shock-2026-12-18-01.json','utf8'));
+  assert.equal(feedback.batch_id,baseline.batch_id);
+  assert.equal(feedback.rows.length,baseline.rows.length);
+  for(let i=0;i<baseline.rows.length;i++){
+    assert.equal(feedback.rows[i].case_id,baseline.rows[i].id);
+    assert.equal(feedback.rows[i].original_text,baseline.rows[i].text);
+    assert.equal(feedback.rows[i].lead_text,baseline.rows[i].response.results[0].unsent_text);
+  }
+  assert.equal(feedback.rows.filter(row=>row.complete).length,24);
+  assert.deepEqual(feedback.rows.filter(row=>row.rating.share==='yes').map(row=>row.case_id),['text-07','text-23']);
+  assert.equal(feedback.rows[2].rating.impact,null);
+  assert.equal(feedback.rows[2].rating.share,null);
+  assert.deepEqual(feedback.rows[2].rating.flags,['Wrong speaker']);
+});

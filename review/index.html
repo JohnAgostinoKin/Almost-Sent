@@ -11,8 +11,9 @@
   <header><a class="brand" href="/">almost sent<span>.</span></a><span class="badge">OWNER REVIEW · 18+</span></header>
   <main>
     <p class="eyebrow">THE SHOCK TEST</p><h1>Would you show<br>someone <em>this?</em></h1>
-    <p class="intro">25 fresh texts. The first result the app actually returned. No picked favorites, no rerolls, no AI quality scores.</p>
+    <p class="intro" id="batch-intro">25 texts. The first result the app actually returned. No picked favorites, no rerolls, no AI quality scores.</p>
     <p class="intro">Rate the impact and whether you’d share it. We’re testing shock, disgust and embarrassment—not just a laugh.</p>
+    <div class="case-nav"><label for="batch-select">Review round</label><select id="batch-select"><option value="current">Round 2 · Shorter reveals</option><option value="baseline">Round 1 · Original results</option></select></div>
     <p id="load-status" role="status">Loading the batch…</p>
     <section id="review" hidden aria-label="Rate the first result">
       <div class="progress-row"><span id="case-count"></span><span id="rated-count"></span></div>
@@ -22,6 +23,7 @@
         <p class="label">THEY SENT</p><p id="sent-text" class="sent"></p>
         <p class="label coral">THEY ALMOST SENT</p><p id="draft-text" class="draft"></p>
         <p id="failed-result" class="failure" hidden></p>
+        <p id="calibration-note" class="intro" hidden>Your earlier edit for this text was included in the writing brief.</p>
       </article>
       <div id="rating-controls">
         <fieldset><legend>Did it get a reaction?</legend><div class="choices impact" id="impact-options"></div></fieldset>
