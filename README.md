@@ -2,7 +2,7 @@
 
 ## Current rebuild (December 2026)
 
-The app generates five short, outrageous fictional discarded drafts through one generation call plus a sender-perspective check, showing the writer’s explicitly chosen strongest result first. One more reveal is free; the remaining three use demo tokens. Shock, roast, gross, deranged and raunchy comedy are the fixed creative direction. The current brief keeps the 14-word ceiling and restores profanity, disgusting details and crude adult innuendo. Category writing order is shuffled; a separate explicit reveal order controls which draft leads. There is no comedy judge or tone editor. All five drafts must pass the original-sender check; failed roles get one targeted repair and recheck before any reveal. Story images, browser video export and signed share cards remain. See the [creative contract](docs/product-direction.md).
+The app generates five short, outrageous fictional discarded drafts through one generation call plus a sender-perspective check, showing the writer’s explicitly chosen strongest result first. All five reveals and share cards are free during public beta. Shock, roast, gross, deranged and raunchy comedy are the fixed creative direction. The current brief keeps the 14-word ceiling and restores profanity, disgusting details and crude adult innuendo. Category writing order is shuffled; a separate explicit reveal order controls which draft leads. There is no comedy judge or tone editor. All five drafts must pass the original-sender check; failed roles get one targeted repair and recheck before any reveal. Story images, browser video export and signed share cards remain. See the [creative contract](docs/product-direction.md).
 
 Start here: [rebuild architecture, configuration and limitations](docs/rebuild.md).
 
@@ -19,7 +19,7 @@ npm run dev
 
 Set `LLM_API_KEY` in the server environment for live generation. Without it, only explicitly labeled examples are available. There is no silent mock fallback. The default model is `google/gemini-3.8-flash`; `ROOM_WRITER_MODEL` can override it. `npm run dev` reads process environment variables; load a local environment file explicitly with `node --env-file=.env scripts/dev.js` if needed.
 
-The sub-2.5-second target must be verified against actual provider timings. A clearly labeled demo-token flow is available for review; real purchases and secure paid entitlements are not connected. This development branch does not update production.
+The sub-2.5-second target must be verified against actual provider timings. The public beta is free, with no purchases or account requirement. See [public beta release and traction counts](docs/public-beta.md).
 
 ---
 
@@ -90,6 +90,6 @@ Save cards are generated in the browser. Nothing is kept.
 
 ## Outside tester build
 
-Preview builds enable free sequential access to all five drafts and all image/video exports. Production output keeps the existing demo-token flow. The current writing engine is `shock-direct-v7`, which removes manually selected context while retaining the shock-comedy direction.
+All beta builds enable free sequential access to all five drafts and all image/video exports. Production also enables public card links and text-free usage counts. The current writing engine is `shock-direct-v7`, which removes manually selected context while retaining the shock-comedy direction.
 
-Each live draft has optional impact/share/flags/note feedback sent by `POST /api/feedback`. The endpoint verifies a seven-day signed provenance token, waits for a successful Supabase events insert, and uses a stable per-browser/request/draft UUID so retries cannot create duplicate rows. It stores `event = shock_feedback` in the existing events table without a schema migration. A failed save stays visibly unconfirmed. No automatic feedback or assumed owner ratings. Preview card-link copying is hidden because recipients may lack preview access; image and video sharing remain available. See `docs/tester-build.md`.
+Each live draft has optional impact/share/flags/note feedback sent by `POST /api/feedback`. The endpoint verifies a seven-day signed provenance token, waits for a successful Supabase events insert, and uses a stable per-browser/request/draft UUID so retries cannot create duplicate rows. It stores `event = shock_feedback` in the existing events table without a schema migration. A failed save stays visibly unconfirmed. No automatic feedback or assumed owner ratings. Preview card-link copying is hidden because recipients may lack preview access; production links use almostsent.app. Image and video sharing remain available. See `docs/tester-build.md`.

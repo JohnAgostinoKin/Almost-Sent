@@ -3,19 +3,19 @@
 <head>
   <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
   <title>Almost Sent 18+ — good thing they deleted that</title>
-  <meta name="description" content="Type what they sent. Discover the outrageous fictional draft they might have deleted. Two reveals and one share card free per text.">
+  <meta name="description" content="Type what they sent. Discover the outrageous fictional draft they might have deleted. All five reveals and share cards are free during beta.">
   <meta name="theme-color" content="#111210"><link rel="canonical" href="https://almostsent.app/">
-  <meta property="og:title" content="Almost Sent — good thing they deleted that."><meta property="og:description" content="Fictional drafts. No inside voice.">
+  <meta property="og:title" content="Almost Sent 18+ — good thing they deleted that."><meta property="og:description" content="Fictional drafts. No inside voice.">
   <meta property="og:image" content="https://almostsent.app/og.png?v=shock3"><meta property="og:url" content="https://almostsent.app/">
   <meta name="twitter:card" content="summary_large_image"><meta name="referrer" content="strict-origin-when-cross-origin">
   <link rel="manifest" href="/manifest.webmanifest"><link rel="icon" href="/assets/favicon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="/icons/icon-180.png">
-  <link rel="stylesheet" href="/assets/app.css?v=mobile-v7"><link rel="stylesheet" href="/assets/experience.css?v=mobile-v7"><script type="module" src="/assets/app.mjs?v=mobile-v7"></script>
+  <link rel="stylesheet" href="/assets/app.css?v=public-beta-v7"><link rel="stylesheet" href="/assets/experience.css?v=public-beta-v7"><script type="module" src="/assets/app.mjs?v=public-beta-v7"></script>
 </head>
 <body class="app-page">
   <a class="skip-link" href="#text">Skip to the text</a>
   <header class="site-header">
     <a class="wordmark" href="/" aria-label="Almost Sent, 18 plus">almost sent<span>.</span><span class="brand-age">18+</span></a>
-    <nav aria-label="Main navigation"><a href="#the-room">The damage</a><button type="button" class="text-button" id="nav-example">Try an example</button><button type="button" class="wallet-button" id="open-wallet">5 demo tokens</button></nav>
+    <nav aria-label="Main navigation"><a href="#the-room">The damage</a><button type="button" class="text-button" id="nav-example">Try an example</button><button type="button" class="wallet-button" id="open-wallet" hidden>5 demo tokens</button></nav>
   </header>
   <main>
     <div class="experience">
@@ -24,7 +24,7 @@
         <p class="eyebrow"><span class="tiny-stroke"></span> THE THINGS THEY BACKSPACED</p>
         <h1 id="hero-title">Good thing<br>they <em>deleted</em> that.</h1>
         <p class="hero-description">The text they sent. The draft they thought better of.</p>
-        <p id="testing-note" class="testing-note" hidden>TEST BUILD · Everything is free. Try a few texts, rate the drafts, and share your favorites.</p>
+        <p id="testing-note" class="testing-note" hidden>FREE BETA · Try a few texts, rate the drafts, and share your favorites.</p>
         <form id="generator" class="composer">
           <div class="composer-heading"><label for="text">Type what they sent</label><span id="char-count">0 / 300</span></div>
           <textarea id="text" name="text" maxlength="300" rows="2" placeholder="Type what they sent" required aria-describedby="input-note"></textarea>
@@ -43,7 +43,7 @@
       <div id="result-grid" class="result-grid"></div>
       <div class="reveal-controls"><button type="button" class="primary" id="reveal-next">One more · free</button><p id="reveal-note">The first two reveals are on us.</p></div>
       <div id="locked-lanes" class="locked-lanes" aria-label="Categories still to reveal"></div>
-      <div class="result-footer"><p id="access-note">Two free reveals. One free share card. Per text.</p><p id="timing" class="timing"></p></div>
+      <div class="result-footer"><p id="access-note">All five reveals and share cards are free during beta.</p><p id="timing" class="timing"></p></div>
       <div id="draft-feedback"></div>
     </section>
       <aside id="share-studio" class="share-studio" aria-label="Share card preview">
@@ -57,7 +57,7 @@
         </div>
         <div class="export-buttons"><button type="button" class="primary" id="share-image">Share card</button><button type="button" class="secondary" id="save-image">Save image</button><button type="button" class="secondary" id="export-video">Typing video</button></div>
         <div id="video-ready" class="video-ready" hidden><a id="video-download" class="text-button" download>Download video</a><button type="button" class="text-button" id="share-video">Share video</button></div>
-        <p class="studio-note" id="card-cost">First share card free. More cards: 1 token each.</p><p class="export-status" id="export-status" role="status" aria-live="polite"></p>
+        <p class="studio-note" id="card-cost">All five reveals and share cards are free during beta.</p><p class="export-status" id="export-status" role="status" aria-live="polite"></p>
       </aside>
     </div>
     <section class="voices-section" id="the-room" aria-labelledby="voices-title">

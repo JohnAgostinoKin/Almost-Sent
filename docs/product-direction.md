@@ -13,7 +13,7 @@ Owner direction, December 18, 2026: **shock and awe**. The intended reaction is 
 - Keep the new interface, card styles, signed share links and video exports.
 - The viewer is surprised by what **they** might have deleted. Hero, input, cards and buttons must use that perspective, never congratulate the viewer for their own restraint.
 - Preserve commas, contractions and sentence punctuation. Lowercase is a visual voice, not an instruction to write run-on sentences.
-- Keep all five categories. Show one strongest draft first, then one more free, then token unlocks for the remaining three.
+- Keep all five categories. Show one strongest draft first, then sequential reveals. All five and all share cards are free during public beta; monetization remains deferred.
 
 ## Evidence standard
 

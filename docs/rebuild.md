@@ -28,9 +28,9 @@ Run `npm ci`, `npm test`, `npm run build`, then `npm run dev`. The build copies 
 
 `bake/room-archetypes.json` supplies 50 fictional test inputs. `npm run benchmark:room -- --url https://YOUR-PREVIEW --limit 5` samples across the historical fixture groups and retains every first attempt. Both benchmark and review-capture scripts send only the text; historical context labels remain archival metadata and are not sent to the model. Model output is not an owner-approved joke. [Previous pipeline measurements](preview-review.md) are historical and do not describe this version.
 
-The demo-token flow below is implemented; real purchases remain disconnected. The rate guard is not a durable daily quota or global spending cap. Production is unchanged while the branch is under review. Real-device native sharing and supported-device MP4 remain release checks.
+The public beta makes all reveals and cards free; the demo-token code below is retained but inactive. See [public beta release](public-beta.md). The rate guard is not a durable daily quota or global spending cap. The owner has authorized public beta launch. Real-device native sharing and supported-device MP4 remain release checks.
 
-## Progressive reveals and demo tokens
+## Historical demo-token flow (inactive during public beta)
 
 The first ranked result appears immediately. “One more · free” reveals the second, then each remaining reveal uses one demo token. All five category names remain visible; only revealed text enters the rendered page. Revealed drafts can be revisited freely. Re-submitting the same normalized text in the same page restores its round instead of regenerating free extras.
 

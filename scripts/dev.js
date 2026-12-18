@@ -2,7 +2,7 @@ const http = require('node:http');
 const fs = require('node:fs/promises');
 const path = require('node:path');
 const root = path.resolve(__dirname,'..');
-const handlers = {'/api/generate':require('../api/generate'),'/api/draft':require('../api/draft'),'/api/card':require('../api/card'),'/api/og':require('../api/og'),'/api/feedback':require('../api/feedback')};
+const handlers = {'/api/generate':require('../api/generate'),'/api/draft':require('../api/draft'),'/api/card':require('../api/card'),'/api/og':require('../api/og'),'/api/feedback':require('../api/feedback'),'/api/metrics':require('../api/metrics')};
 const types={'.html':'text/html; charset=utf-8','.css':'text/css; charset=utf-8','.mjs':'text/javascript; charset=utf-8','.json':'application/json; charset=utf-8','.svg':'image/svg+xml','.png':'image/png','.webmanifest':'application/manifest+json'};
 http.createServer(async(req,res)=>{
   const url=new URL(req.url,'http://localhost');req.query=Object.fromEntries(url.searchParams);

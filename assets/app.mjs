@@ -1,6 +1,7 @@
 import {drawCard, canvasBlob, recordVideo} from './cards.mjs';
 import {INITIAL_DEMO_TOKENS, createRound, revealCost, revealNext, cardCost, unlockCard} from './access.mjs';
-import {TESTING, BUILD} from './release.mjs';
+import {BETA, PUBLIC_BETA, BUILD} from './release.mjs';
+import {track} from './metrics.mjs';
 import {mountFeedback} from './feedback.mjs';
 const $ = id => document.getElementById(id);
 const examples = {
@@ -29,7 +30,7 @@ function exampleRound(key) {
   const cacheKey = `example:${key}`;
   if (!rounds.has(cacheKey)) {
     const ex = examples[key];
-    rounds.set(cacheKey, createRound({input_text:ex.text, results:ex.drafts.map(([lane, text], i) => ({id:`example-${key}-${i}`, lane, lane_display:displayLane(lane), unsent_text:text, share_url:null}))}, true, TESTING));
+    rounds.set(cacheKey, createRound({input_text:ex.text, results:ex.drafts.map(([lane, text], i) => ({id:`example-${key}-${i}`, lane, lane_display:displayLane(lane), unsent_text:text, share_url:null}))}, true, BETA));
   }
   return rounds.get(cacheKey);
 }
@@ -38,9 +39,9 @@ let current, theme = 'imessage_dark', imageFile = null, videoFile = null, videoU
 let busy = false, exportBusy = false, renderVersion = 0, toastTimer, request = null, dialogResolve = null;
 const canvas = $('share-canvas'), walletKey = 'almostsent_demo_tokens_v1';
 const wallet = {balance:INITIAL_DEMO_TOKENS};
-if(TESTING){
+if(BETA){
   $('open-wallet').hidden=true;$('testing-note').hidden=false;
-  $('access-note').textContent='All five reveals and share cards are free during testing.';
+  $('access-note').textContent='All five reveals and share cards are free during beta.';
   document.documentElement.dataset.build=BUILD;
 }
 try {
@@ -56,8 +57,11 @@ function updateWallet() {
 function notify(message) { $('toast').textContent = message; $('toast').hidden = false; clearTimeout(toastTimer); toastTimer = setTimeout(() => $('toast').hidden = true, 4000); }
 function download(blob, name) { const url = URL.createObjectURL(blob), a = document.createElement('a'); a.href = url; a.download = name; a.click(); setTimeout(() => URL.revokeObjectURL(url), 60000); }
 async function copy(text) {
-  try { await navigator.clipboard.writeText(text); notify('Copied. The group chat awaits.'); }
-  catch { notify('Copy isn’t available here. Select the text and copy it.'); }
+  try { await navigator.clipboard.writeText(text); notify('Copied. The group chat awaits.'); return true; }
+  catch { notify('Copy isn’t available here. Select the text and copy it.'); return false; }
+}
+function trackExport(format,action,target=round,card=current){
+  track('beta_export',{...(target.isExample?{}:{request_id:target.payload.request_id}),position:target.payload.results.findIndex(d=>d.id===card.id)+1,example:target.isExample,format,action});
 }
 function openTokens(action = null) {
   $('token-title').textContent = action ? 'Keep going?' : 'Try the token flow.';
@@ -81,7 +85,7 @@ function updateExportButtons() {
   $('export-video').disabled = exportBusy || busy;
 }
 function updateCardCost() {
-  if(TESTING){$('card-cost').textContent='All share cards, styles and videos are free during testing.';return;}
+  if(BETA){$('card-cost').textContent='All share cards, styles and videos are free during beta.';return;}
   const cost = cardCost(round, current.id);
   $('card-cost').textContent = round.cards.has(current.id) ? 'Card unlocked. All styles and re-exports included.' : cost ? 'New share card: 1 demo token. All styles included.' : 'First share card free. All styles included.';
 }
@@ -120,16 +124,16 @@ function renderResults() {
   const actions = document.createElement('div'); actions.className = 'card-actions';
   const show = document.createElement('button'); show.type = 'button'; show.textContent = 'See share card'; show.addEventListener('click', () => $('share-studio').scrollIntoView({behavior:'smooth', block:'start'}));
   const copyButton = document.createElement('button'); copyButton.type = 'button'; copyButton.textContent = 'Copy text'; copyButton.addEventListener('click', () => copy(result.unsent_text)); actions.append(show, copyButton);
-  if (result.share_url && !TESTING) {
-    const link = document.createElement('button'); link.type = 'button'; link.textContent = 'Share link'; link.title = 'Anyone with the link can view this text and draft for seven days. Uses this card’s unlock.';
-    link.addEventListener('click', () => exportAction(async () => copy(current.share_url))); actions.append(link);
+  if (result.share_url && PUBLIC_BETA) {
+    const link = document.createElement('button'); link.type = 'button'; link.textContent = 'Share link'; link.title = 'Anyone with the link can view this text and draft for seven days.';
+    link.addEventListener('click', () => exportAction(async (target,card) => {if(await copy(card.share_url))trackExport('link','link_copy',target,card);})); actions.append(link);
   }
   article.append(label, text, actions);$('result-grid').replaceChildren(article);
-  $('draft-feedback').replaceChildren();if(TESTING)mountFeedback($('draft-feedback'),round);
+  $('draft-feedback').replaceChildren();if(BETA)mountFeedback($('draft-feedback'),round);
   const cost = revealCost(round);
   $('reveal-next').hidden = cost === null; $('reveal-next').disabled = busy;
   $('reveal-next').textContent = cost === 0 ? 'One more · free' : 'Reveal another · 1 token';
-  $('reveal-note').textContent = cost === null ? 'All five drafts revealed.' : TESTING ? `${5 - round.revealed} still deleted. All free during testing.` : cost === 0 ? 'One more reveal is on us.' : `${5 - round.revealed} still deleted. 1 demo token per reveal.`;
+  $('reveal-note').textContent = cost === null ? 'All five drafts revealed.' : BETA ? `${5 - round.revealed} still deleted. All free during beta.` : cost === 0 ? 'One more reveal is on us.' : `${5 - round.revealed} still deleted. 1 demo token per reveal.`;
   $('locked-lanes').replaceChildren();
   if (cost !== null) {
     const p = document.createElement('p'); p.textContent = 'Still deleted:'; $('locked-lanes').append(p);
@@ -141,11 +145,11 @@ $('reveal-next').addEventListener('click', async () => {
   const target = round, cost = revealCost(target); if (busy || cost === null) return;
   if (cost && !await openTokens('reveal')) return;
   if (target !== round || busy) return;
-  try { revealNext(target, wallet); updateWallet(); selectResult(target.selected); $('result-grid').scrollIntoView({behavior:'smooth', block:'center'}); }
+  try { revealNext(target, wallet); if(!target.isExample)track('beta_reveal',{request_id:target.payload.request_id,position:target.revealed}); updateWallet(); selectResult(target.selected); $('result-grid').scrollIntoView({behavior:'smooth', block:'center'}); }
   catch (err) { notify(err.message); }
 });
 function example(key) {
-  if (busy) return; const ex = examples[key]; $('text').value = ex.text; updateCount(); $('error-message').hidden = true; showRound(exampleRound(key));
+  if (busy) return; const ex = examples[key]; $('text').value = ex.text; updateCount(); $('error-message').hidden = true; showRound(exampleRound(key)); $('results').focus({preventScroll:true}); $('results').scrollIntoView({behavior:'smooth',block:'start'});
 }
 function updateCount() { $('char-count').textContent = `${$('text').value.length} / 300`; }
 $('text').addEventListener('input', updateCount);
@@ -171,16 +175,18 @@ async function submit(event) {
   $('results').hidden = true; setBusy(true); $('status-copy').textContent = 'Typing something inadvisable…';
   const progress = setTimeout(() => $('status-copy').textContent = 'Still making questionable choices…', 3000);
   const progress2 = setTimeout(() => $('status-copy').textContent = 'The writer is taking a moment…', 9000);
+  let outcome='error';
   request = new AbortController(); const timeout = setTimeout(() => request.abort(), 35000);
   try {
     const res = await fetch('/api/generate', {method:'POST', headers:{'Content-Type':'application/json'}, body:JSON.stringify({text}), signal:request.signal});
     const payload = await res.json();
     if (!res.ok || payload.status === 'error') throw new Error(payload.error || 'The writing room is unavailable. Try again.');
+    if (payload.status === 'sensitive' || payload.status === 'blocked') outcome='blocked';
     if (payload.status === 'sensitive' || payload.status === 'blocked') throw new Error(payload.status === 'sensitive' ? 'This sounds serious, so we’re leaving comedy out of it. Check in with someone you trust. If someone is in immediate danger, contact local emergency services.' : 'This text is outside the room’s boundaries. Try an everyday social situation.');
     if (payload.status !== 'success') throw new Error('The room returned an incomplete round. Please try again.');
-    const nextRound = createRound(payload,false,TESTING); rounds.set(cacheKey, nextRound); showRound(nextRound);
+    const nextRound = createRound(payload,false,BETA); rounds.set(cacheKey, nextRound); showRound(nextRound); track('beta_round',{outcome:'success',request_id:payload.request_id});
     $('results').focus({preventScroll:true}); $('results').scrollIntoView({behavior:'smooth', block:'start'});
-  } catch (err) { $('error-message').textContent = err.name === 'AbortError' ? 'That took too long. Please try again.' : err.message; $('error-message').hidden = false; }
+  } catch (err) { track('beta_round',{outcome:err.name==='AbortError'?'timeout':outcome}); $('error-message').textContent = err.name === 'AbortError' ? 'That took too long. Please try again.' : err.message; $('error-message').hidden = false; }
   finally { clearTimeout(timeout); clearTimeout(progress); clearTimeout(progress2); setBusy(false); request = null; }
 }
 $('generator').addEventListener('submit', submit);
@@ -192,16 +198,16 @@ async function authorizeCard(target, card) {
 }
 async function exportAction(action) {
   if (exportBusy || busy) return; exportBusy = true; updateExportButtons(); const target = round, card = {...current};
-  try { if (await authorizeCard(target, card)) await action(); }
+  try { if (await authorizeCard(target, card)) await action(target,card); }
   catch (err) { if (err.name !== 'AbortError') notify(err.message || 'Could not export this card. Try again.'); }
   finally { exportBusy = false; updateExportButtons(); }
 }
-$('save-image').addEventListener('click', () => { const file = imageFile; if (file) exportAction(() => { download(file, file.name); notify('Saved. This card stays unlocked.'); }); });
+$('save-image').addEventListener('click', () => { const file = imageFile; if (file) exportAction((target,card) => { download(file, file.name); trackExport('image','download_started',target,card); notify('Saved. This card stays unlocked.'); }); });
 $('share-image').addEventListener('click', () => {
   const file = imageFile; if (!file) return;
-  exportAction(async () => {
-    try { if (navigator.canShare?.({files:[file]})) await navigator.share({files:[file], title:'Almost Sent'}); else { download(file, file.name); notify('Image saved. Upload it to your story.'); } }
-    catch (err) { if (err.name !== 'AbortError') { download(file, file.name); notify('Sharing wasn’t available, so the image was saved.'); } }
+  exportAction(async (target,card) => {
+    try { if (navigator.canShare?.({files:[file]})) {await navigator.share({files:[file], title:'Almost Sent'});trackExport('image','share_completed',target,card);} else { download(file, file.name); trackExport('image','download_started',target,card); notify('Image saved. Upload it to your story.'); } }
+    catch (err) { if (err.name !== 'AbortError') { download(file, file.name); trackExport('image','download_started',target,card); notify('Sharing wasn’t available, so the image was saved.'); } }
   });
 });
 $('export-video').addEventListener('click', async () => {
@@ -217,6 +223,7 @@ $('export-video').addEventListener('click', async () => {
   } catch (err) { $('export-status').textContent = err.message; }
   finally { exportBusy = false; updateExportButtons(); }
 });
-$('share-video').addEventListener('click', async () => { if (!videoFile) return; try { await navigator.share({files:[videoFile], title:'Almost Sent'}); } catch (err) { if (err.name !== 'AbortError') notify('Use Download video to save it instead.'); } });
+$('video-download').addEventListener('click',()=>{if(videoFile)trackExport('video','download_started');});
+$('share-video').addEventListener('click', async () => { if (!videoFile) return; const target=round,card={...current}; try { await navigator.share({files:[videoFile], title:'Almost Sent'}); trackExport('video','share_completed',target,card); } catch (err) { if (err.name !== 'AbortError') notify('Use Download video to save it instead.'); } });
 window.addEventListener('pagehide', () => { request?.abort(); if (videoURL) URL.revokeObjectURL(videoURL); });
-updateWallet(); selectResult(0);
+updateWallet(); selectResult(0); track('beta_visit',{surface:'app'});

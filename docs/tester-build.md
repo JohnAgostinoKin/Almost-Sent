@@ -2,7 +2,7 @@
 
 The current tester build uses `shock-direct-v7`: five short, profane, gross, raunchy, shock and roast/deranged alternatives, from the original sender. Target 3–9 words, hard limit 14. The situation dropdown is removed; generation, sender verification and repair infer context only from the sent text. Card style is visual only. The model and creative direction remain the same; archived Round 3 results still describe v6, and no missing owner ratings have been inferred.
 
-Preview/local builds set `TESTING = true`; production build output explicitly writes false. Testers see one result first and can reveal all five sequentially and export every image/video without spending tokens. The existing token demonstration is retained for production-mode output. No charges or purchase flow.
+All environments set `BETA = true`, so production also provides all five reveals and exports free. `PUBLIC_BETA` enables public links and text-free usage counts only in production. See [the public beta release](public-beta.md).
 
 The eyebrow is “THE THINGS THEY BACKSPACED.” The 18+ badge is next to the app wordmark and appears on exported cards/video. The PWA name includes 18+. Generation still requires the 18+ acknowledgment. Privacy, fiction/sharing notices and house rules remain linked; the original contest terms are retained under `/rules#contest-terms`. Tester feedback is explicitly separate from contest entries.
 
@@ -27,4 +27,4 @@ The phone layout uses text entry → results and reveal actions → share previe
 5. Send the same request twice to check duplicate prevention; confirm a failed save is not labeled received.
 6. Save a story image; confirm the 18+ badge and fictional-draft label. Test native sharing and video on testers’ actual phones.
 
-Preview deployment protection stays enabled. The tester entry link grants scoped temporary access. Direct card-link copying is hidden in the tester UI because someone receiving that link may lack preview access; image and video sharing remain available. Main/production are not changed by publishing this tester branch.
+Preview deployment protection stays enabled. The tester entry link grants scoped temporary access. Direct card-link copying is hidden in the tester UI because someone receiving that link may lack preview access; image and video sharing remain available. Public launch is now authorized; main receives the production beta release, with review tools still excluded.

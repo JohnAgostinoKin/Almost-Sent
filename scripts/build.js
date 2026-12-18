@@ -1,6 +1,7 @@
 const fs = require('node:fs/promises');
 const path = require('node:path');
 const { execFileSync } = require('node:child_process');
+const {releaseConfig}=require('../lib/release');
 async function main(){
   for(const dir of ['api','lib/room','assets','review']){
     for(const entry of await fs.readdir(dir,{withFileTypes:true}))if(entry.isFile()&&/\.(?:m?js)$/.test(entry.name))execFileSync(process.execPath,['--check',path.join(dir,entry.name)],{stdio:'inherit'});
@@ -8,8 +9,8 @@ async function main(){
   await fs.mkdir('dist',{recursive:true});
   for(const name of ['index.html','privacy.html','rules.html','wall.html','admin-entries.html','manifest.webmanifest','og.png','assets','icons'])await fs.cp(name,path.join('dist',name),{recursive:true});
   await fs.copyFile('node_modules/mediabunny/dist/bundles/mediabunny.min.mjs','dist/assets/mediabunny.mjs');
-  const testing=process.env.VERCEL_ENV !== 'production';
-  await fs.writeFile('dist/assets/release.mjs',`export const TESTING = ${testing};\nexport const BUILD = 'tester-mobile-text-v7';\n`);
+  const release=releaseConfig(process.env.VERCEL_ENV);
+  await fs.writeFile('dist/assets/release.mjs',Object.entries(release).map(([key,value])=>`export const ${key} = ${JSON.stringify(value)};`).join('\n')+'\n');
   // Owner testing lives on previews only; remove any stale generated review files.
   await fs.rm('dist/review',{recursive:true,force:true});
   if(process.env.VERCEL_ENV !== 'production'){

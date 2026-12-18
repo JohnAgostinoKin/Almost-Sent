@@ -1,3 +1,4 @@
-// Local and preview testing. The build writes false for production output.
-export const TESTING = true;
-export const BUILD = 'tester-mobile-text-v7';
+// All beta builds are free. Public links and usage counts run on production only.
+export const BETA = true;
+export const PUBLIC_BETA = false;
+export const BUILD = 'beta-mobile-text-v7';
