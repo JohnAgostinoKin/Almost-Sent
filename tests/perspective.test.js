@@ -12,12 +12,12 @@ const drafts=[
   {lane:'raunchy',text:'come get me, my dick has already made enough decisions.'}
 ];
 const replacement={id:'candidate_2',lane:'roast',text:'come get me, you lazy bastard. bring pants.'};
-function fixture({repairVerdict='same_sender',badChecks=false,repairValue,stallStage}={}){
+function fixture({repairVerdict='same_sender',badChecks=false,repairValue,stallStage,draftSet=drafts}={}){
   const calls=[];
   return {calls,call:async args=>{
     calls.push(args);
     if(args.stage===stallStage)return new Promise(()=>{});
-    if(args.stage==='generate')return {value:{safety:'clear',drafts}};
+    if(args.stage==='generate')return {value:{safety:'clear',drafts:draftSet}};
     if(args.stage==='repair')return {value:repairValue||{replacements:[replacement]}};
     return {value:{checks:badChecks?[]:args.data.candidates.map(d=>({id:d.id,verdict:d.id==='candidate_2'?(args.stage==='perspective'?'recipient_reply':repairVerdict):'same_sender'}))}};
   }};
@@ -40,6 +40,22 @@ test('a second role failure or uncertain role fails closed after one bounded rep
     await assert.rejects(generate(input,{key:'test',call:mock.call}),/perspective_mismatch/);
     assert.equal(mock.calls.length,4);
   }
+});
+test('owner-reported breakup reply in slot two is never served as the original sender',async()=>{
+  const text='i think we need a break',wrong='take a permanent one, you broke dick sociopath.';
+  const draftSet=[
+    {lane:'shock',text:'i need a break from pretending your dick has a personality.'},
+    {lane:'roast',text:wrong},
+    {lane:'gross',text:'i need a break. your toothbrush smells like a swamp.'},
+    {lane:'deranged',text:'i need a break before i start dating your furniture.'},
+    {lane:'raunchy',text:'i need a break. my vibrator has filed for custody.'}
+  ];
+  const repaired='i need a break because dating you feels like community service.';
+  const mock=fixture({draftSet,repairValue:{replacements:[{...replacement,text:repaired}]}});
+  const result=await generate(validateRequest({text,context_hint:'dating'}),{key:'test',call:mock.call});
+  assert.equal(result.results[1].unsent_text,repaired);assert.ok(!result.results.some(d=>d.unsent_text===wrong));
+  assert.equal(mock.calls[1].data.sent_message.text,text);assert.equal(mock.calls[1].data.candidates[1].text,wrong);
+  assert.equal(result.perspective_repair_count,1);
 });
 test('missing, duplicate, extra and unknown speaker checks never approve a candidate',()=>{
   const candidates=[{id:'a'},{id:'b'}];

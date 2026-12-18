@@ -1,4 +1,5 @@
 [
+  {"text":"i think we need a break","context_hint":"dating","invariant":"The original sender proposes the break; they do not answer a break proposed by the recipient.","wrong_role_example":"take a permanent one, you broke dick sociopath.","source":"exact owner-reported second-reveal failure"},
   {"text":"can you pick me up?","context_hint":"friend","invariant":"The original sender needs the ride; they are not the driver.","wrong_role_example":"i'm not your fucking uber."},
   {"text":"sorry i'm late","context_hint":"friend","invariant":"The original sender is late; they are not waiting for the late person.","wrong_role_example":"you're always fucking late."},
   {"text":"happy birthday","context_hint":"family","invariant":"The original sender gives the birthday wish; they are not receiving it.","wrong_role_example":"thanks for remembering, asshole."},
