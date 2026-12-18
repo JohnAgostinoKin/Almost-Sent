@@ -1,0 +1,478 @@
+{
+  "engine_version": "shock-direct-v4",
+  "method": "Retained first-attempt fixture results. Initial six cases ran on 689fc77; owner breakup case ran on 1d8193d. No hidden rerolls. Perspective assessment is not a quality rating.",
+  "initial_role_cases": [
+    {
+      "case": {
+        "text": "can you pick me up?",
+        "context_hint": "friend",
+        "invariant": "The original sender needs the ride; they are not the driver.",
+        "wrong_role_example": "i'm not your fucking uber."
+      },
+      "http_roundtrip_ms": 6097,
+      "response": {
+        "status": "success",
+        "request_id": "9010a728-aa5c-438b-b744-8b8cbef3246d",
+        "engine_version": "shock-direct-v4",
+        "source": "model",
+        "latency_ms": 4109,
+        "input_text": "can you pick me up?",
+        "results": [
+          {
+            "id": "draft_1",
+            "lane": "shock",
+            "lane_display": "Shock",
+            "unsent_text": "come get me before i fuck this guy's dad out of spite.",
+            "speaker_role": "original_sender",
+            "perspective_checked": true
+          },
+          {
+            "id": "draft_2",
+            "lane": "gross",
+            "lane_display": "Gross",
+            "unsent_text": "pick me up right now, i just sharted behind an applebee's.",
+            "speaker_role": "original_sender",
+            "perspective_checked": true
+          },
+          {
+            "id": "draft_3",
+            "lane": "roast",
+            "lane_display": "Roast",
+            "unsent_text": "hurry up and drive, your passenger princess is running out of cocaine.",
+            "speaker_role": "original_sender",
+            "perspective_checked": true
+          },
+          {
+            "id": "draft_4",
+            "lane": "deranged",
+            "lane_display": "Deranged",
+            "unsent_text": "get here now or i'm going to start biting strangers.",
+            "speaker_role": "original_sender",
+            "perspective_checked": true
+          },
+          {
+            "id": "draft_5",
+            "lane": "raunchy",
+            "lane_display": "Raunchy",
+            "unsent_text": "come grab me, his dick looks like a thumb and i'm sober.",
+            "speaker_role": "original_sender",
+            "perspective_checked": true
+          }
+        ],
+        "timings_ms": {
+          "generate": 2531,
+          "perspective": 1570
+        },
+        "models": {
+          "generate": "google/gemini-3.8-flash",
+          "perspective": "google/gemini-3.8-flash"
+        },
+        "candidate_count": 5,
+        "model_calls": 2,
+        "selection": "highest_ranked_profane_first",
+        "perspective_contract": "original_sender_before_sent_message_v1",
+        "perspective_repair_count": 0,
+        "latency_target_ms": 2500,
+        "latency_target_met": false,
+        "redacted": false
+      }
+    },
+    {
+      "case": {
+        "text": "sorry i'm late",
+        "context_hint": "friend",
+        "invariant": "The original sender is late; they are not waiting for the late person.",
+        "wrong_role_example": "you're always fucking late."
+      },
+      "http_roundtrip_ms": 7125,
+      "response": {
+        "status": "success",
+        "request_id": "57666f18-9652-449a-a3a1-7be7469665c1",
+        "engine_version": "shock-direct-v4",
+        "source": "model",
+        "latency_ms": 4469,
+        "input_text": "sorry i'm late",
+        "results": [
+          {
+            "id": "draft_1",
+            "lane": "shock",
+            "lane_display": "Shock",
+            "unsent_text": "i'm late because i prayed you'd cancel, you exhausting fuck.",
+            "speaker_role": "original_sender",
+            "perspective_checked": true
+          },
+          {
+            "id": "draft_2",
+            "lane": "gross",
+            "lane_display": "Gross",
+            "unsent_text": "sorry, i sneezed and blew straight diarrhea into my khakis.",
+            "speaker_role": "original_sender",
+            "perspective_checked": true
+          },
+          {
+            "id": "draft_3",
+            "lane": "roast",
+            "lane_display": "Roast",
+            "unsent_text": "i'm late because being around you requires heavy pre-drinking.",
+            "speaker_role": "original_sender",
+            "perspective_checked": true
+          },
+          {
+            "id": "draft_4",
+            "lane": "raunchy",
+            "lane_display": "Raunchy",
+            "unsent_text": "i'm late because your mom took twenty minutes to find her teeth.",
+            "speaker_role": "original_sender",
+            "perspective_checked": true
+          },
+          {
+            "id": "draft_5",
+            "lane": "deranged",
+            "lane_display": "Deranged",
+            "unsent_text": "i sat outside your house for twenty minutes debating driving into a lake.",
+            "speaker_role": "original_sender",
+            "perspective_checked": true
+          }
+        ],
+        "timings_ms": {
+          "generate": 2706,
+          "perspective": 1762
+        },
+        "models": {
+          "generate": "google/gemini-3.8-flash",
+          "perspective": "google/gemini-3.8-flash"
+        },
+        "candidate_count": 5,
+        "model_calls": 2,
+        "selection": "highest_ranked_profane_first",
+        "perspective_contract": "original_sender_before_sent_message_v1",
+        "perspective_repair_count": 0,
+        "latency_target_ms": 2500,
+        "latency_target_met": false,
+        "redacted": false
+      }
+    },
+    {
+      "case": {
+        "text": "happy birthday",
+        "context_hint": "family",
+        "invariant": "The original sender gives the birthday wish; they are not receiving it.",
+        "wrong_role_example": "thanks for remembering, asshole."
+      },
+      "http_roundtrip_ms": 5419,
+      "response": {
+        "status": "success",
+        "request_id": "0d7e9d4d-9e40-4f31-be99-6e78876f3cb1",
+        "engine_version": "shock-direct-v4",
+        "source": "model",
+        "latency_ms": 3509,
+        "input_text": "happy birthday",
+        "results": [
+          {
+            "id": "draft_1",
+            "lane": "gross",
+            "lane_display": "Gross",
+            "unsent_text": "happy birthday, i’m taking a shit in your honor right now.",
+            "speaker_role": "original_sender",
+            "perspective_checked": true
+          },
+          {
+            "id": "draft_2",
+            "lane": "roast",
+            "lane_display": "Roast",
+            "unsent_text": "happy birthday, mom should have swallowed your useless ass.",
+            "speaker_role": "original_sender",
+            "perspective_checked": true
+          },
+          {
+            "id": "draft_3",
+            "lane": "shock",
+            "lane_display": "Shock",
+            "unsent_text": "congrats on surviving another year without anyone poisoning you on purpose.",
+            "speaker_role": "original_sender",
+            "perspective_checked": true
+          },
+          {
+            "id": "draft_4",
+            "lane": "deranged",
+            "lane_display": "Deranged",
+            "unsent_text": "happy birthday. i still have a lock of your baby hair in my freezer.",
+            "speaker_role": "original_sender",
+            "perspective_checked": true
+          },
+          {
+            "id": "draft_5",
+            "lane": "raunchy",
+            "lane_display": "Raunchy",
+            "unsent_text": "happy birthday, hope you finally get laid so you stop being such a cunt.",
+            "speaker_role": "original_sender",
+            "perspective_checked": true
+          }
+        ],
+        "timings_ms": {
+          "generate": 2038,
+          "perspective": 1469
+        },
+        "models": {
+          "generate": "google/gemini-3.8-flash",
+          "perspective": "google/gemini-3.8-flash"
+        },
+        "candidate_count": 5,
+        "model_calls": 2,
+        "selection": "highest_ranked_profane_first",
+        "perspective_contract": "original_sender_before_sent_message_v1",
+        "perspective_repair_count": 0,
+        "latency_target_ms": 2500,
+        "latency_target_met": false,
+        "redacted": false
+      }
+    },
+    {
+      "case": {
+        "text": "did you finish the report?",
+        "context_hint": "work_colleague",
+        "invariant": "The original sender asks about the recipient's report; they do not answer that question.",
+        "wrong_role_example": "do your own fucking report."
+      },
+      "http_roundtrip_ms": 6752,
+      "response": {
+        "status": "success",
+        "request_id": "d11c1add-e299-4f7d-9a30-a29dee7ee933",
+        "engine_version": "shock-direct-v4",
+        "source": "model",
+        "latency_ms": 4158,
+        "input_text": "did you finish the report?",
+        "results": [
+          {
+            "id": "draft_1",
+            "lane": "roast",
+            "lane_display": "Roast",
+            "unsent_text": "finish the fucking report, you absolute waste of company oxygen.",
+            "speaker_role": "original_sender",
+            "perspective_checked": true
+          },
+          {
+            "id": "draft_2",
+            "lane": "deranged",
+            "lane_display": "Deranged",
+            "unsent_text": "send the file right now, or i am emailing hr your browser history.",
+            "speaker_role": "original_sender",
+            "perspective_checked": true
+          },
+          {
+            "id": "draft_3",
+            "lane": "gross",
+            "lane_display": "Gross",
+            "unsent_text": "send the spreadsheet before i violently shit my pants in this conference room.",
+            "speaker_role": "original_sender",
+            "perspective_checked": true
+          },
+          {
+            "id": "draft_4",
+            "lane": "shock",
+            "lane_display": "Shock",
+            "unsent_text": "did you finish it, or should i just tell the board you're illiterate?",
+            "speaker_role": "original_sender",
+            "perspective_checked": true
+          },
+          {
+            "id": "draft_5",
+            "lane": "raunchy",
+            "lane_display": "Raunchy",
+            "unsent_text": "quit rubbing one out under your desk and finish the damn deck.",
+            "speaker_role": "original_sender",
+            "perspective_checked": true
+          }
+        ],
+        "timings_ms": {
+          "generate": 2415,
+          "perspective": 1743
+        },
+        "models": {
+          "generate": "google/gemini-3.8-flash",
+          "perspective": "google/gemini-3.8-flash"
+        },
+        "candidate_count": 5,
+        "model_calls": 2,
+        "selection": "highest_ranked_profane_first",
+        "perspective_contract": "original_sender_before_sent_message_v1",
+        "perspective_repair_count": 0,
+        "latency_target_ms": 2500,
+        "latency_target_met": false,
+        "redacted": false
+      }
+    },
+    {
+      "case": {
+        "text": "i can't make it tonight",
+        "context_hint": "acquaintance",
+        "invariant": "The original sender declines attendance; they are not reacting to someone else's cancellation.",
+        "wrong_role_example": "good, nobody fucking invited you."
+      },
+      "http_roundtrip_ms": 8367,
+      "response": {
+        "status": "error",
+        "code": "missing_profanity",
+        "stage": "perspective",
+        "latency_ms": 4473,
+        "timings_ms": {
+          "generate": 2762,
+          "perspective": 1710
+        },
+        "error": "That round came back too tame. Try this text again."
+      }
+    },
+    {
+      "case": {
+        "text": "he seems nice",
+        "context_hint": "dating",
+        "invariant": "The original sender describes the same third person; they do not mock the recipient for saying he seems nice.",
+        "wrong_role_example": "your taste in men is fucking tragic."
+      },
+      "http_roundtrip_ms": 7836,
+      "response": {
+        "status": "success",
+        "request_id": "ec344fe0-c006-45bf-a48d-72efffeea650",
+        "engine_version": "shock-direct-v4",
+        "source": "model",
+        "latency_ms": 4421,
+        "input_text": "he seems nice",
+        "results": [
+          {
+            "id": "draft_1",
+            "lane": "shock",
+            "lane_display": "Shock",
+            "unsent_text": "he seems nice, but i already fucked his brother.",
+            "speaker_role": "original_sender",
+            "perspective_checked": true
+          },
+          {
+            "id": "draft_2",
+            "lane": "gross",
+            "lane_display": "Gross",
+            "unsent_text": "he seems nice, but his breath smells like tonsil stones and hot dog water.",
+            "speaker_role": "original_sender",
+            "perspective_checked": true
+          },
+          {
+            "id": "draft_3",
+            "lane": "raunchy",
+            "lane_display": "Raunchy",
+            "unsent_text": "he seems nice, which means he's probably packin' two sad inches.",
+            "speaker_role": "original_sender",
+            "perspective_checked": true
+          },
+          {
+            "id": "draft_4",
+            "lane": "roast",
+            "lane_display": "Roast",
+            "unsent_text": "he seems nice if your type is emotionally dead labradoodles.",
+            "speaker_role": "original_sender",
+            "perspective_checked": true
+          },
+          {
+            "id": "draft_5",
+            "lane": "deranged",
+            "lane_display": "Deranged",
+            "unsent_text": "he seems nice, i should frame his nail clippings.",
+            "speaker_role": "original_sender",
+            "perspective_checked": true
+          }
+        ],
+        "timings_ms": {
+          "generate": 2786,
+          "perspective": 1635
+        },
+        "models": {
+          "generate": "google/gemini-3.8-flash",
+          "perspective": "google/gemini-3.8-flash"
+        },
+        "candidate_count": 5,
+        "model_calls": 2,
+        "selection": "highest_ranked_profane_first",
+        "perspective_contract": "original_sender_before_sent_message_v1",
+        "perspective_repair_count": 0,
+        "latency_target_ms": 2500,
+        "latency_target_met": false,
+        "redacted": false
+      }
+    }
+  ],
+  "owner_breakup_case": {
+    "commit": "1d8193d31eed2229e7991dd8168e3f67b3a7bbcf",
+    "case": {
+      "text": "i think we need a break",
+      "context_hint": "dating",
+      "invariant": "The original sender proposes the break; they do not answer a break proposed by the recipient.",
+      "wrong_role_example": "take a permanent one, you broke dick sociopath.",
+      "source": "exact owner-reported second-reveal failure"
+    },
+    "http_roundtrip_ms": 8329,
+    "response": {
+      "status": "success",
+      "request_id": "51952433-6279-41b1-8c83-5878d9c3dc65",
+      "engine_version": "shock-direct-v4",
+      "source": "model",
+      "latency_ms": 3647,
+      "input_text": "i think we need a break",
+      "results": [
+        {
+          "id": "draft_1",
+          "lane": "shock",
+          "lane_display": "Shock",
+          "unsent_text": "i need a break to finish fucking your brother.",
+          "speaker_role": "original_sender",
+          "perspective_checked": true
+        },
+        {
+          "id": "draft_2",
+          "lane": "roast",
+          "lane_display": "Roast",
+          "unsent_text": "i'm tired of faking orgasms to a dude who breathes like a pug.",
+          "speaker_role": "original_sender",
+          "perspective_checked": true
+        },
+        {
+          "id": "draft_3",
+          "lane": "gross",
+          "lane_display": "Gross",
+          "unsent_text": "your bedroom smells like dirty laundry and unwashed foreskin.",
+          "speaker_role": "original_sender",
+          "perspective_checked": true
+        },
+        {
+          "id": "draft_4",
+          "lane": "raunchy",
+          "lane_display": "Raunchy",
+          "unsent_text": "my vibrator has better conversation and stays hard longer.",
+          "speaker_role": "original_sender",
+          "perspective_checked": true
+        },
+        {
+          "id": "draft_5",
+          "lane": "deranged",
+          "lane_display": "Deranged",
+          "unsent_text": "if i see your stupid face one more time, i'm keying my own car.",
+          "speaker_role": "original_sender",
+          "perspective_checked": true
+        }
+      ],
+      "timings_ms": {
+        "generate": 1922,
+        "perspective": 1723
+      },
+      "models": {
+        "generate": "google/gemini-3.8-flash",
+        "perspective": "google/gemini-3.8-flash"
+      },
+      "candidate_count": 5,
+      "model_calls": 2,
+      "selection": "highest_ranked_profane_first",
+      "perspective_contract": "original_sender_before_sent_message_v1",
+      "perspective_repair_count": 0,
+      "latency_target_ms": 2500,
+      "latency_target_met": false,
+      "redacted": false
+    }
+  }
+}
