@@ -8,6 +8,8 @@ Start here: [rebuild architecture, configuration and limitations](docs/rebuild.m
 
 The situation selector has been removed. Engine `shock-direct-v7` derives situational context only from the sent text; card style is purely visual. Older clients' context/platform fields are ignored. The five comedy lanes, brevity, vulgarity and original-sender check remain the creative contract.
 
+The interface starts with a phone layout: text entry, results and reveal actions, then the card preview. Optional feedback follows the reveal button. Desktop adds a second column at 960px. Preview-only `/review/mobile.html` checks narrow layouts; real-device keyboard and native sharing still need phone testing.
+
 ```bash
 npm ci
 npm test

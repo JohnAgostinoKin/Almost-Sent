@@ -124,7 +124,8 @@ function renderResults() {
     const link = document.createElement('button'); link.type = 'button'; link.textContent = 'Share link'; link.title = 'Anyone with the link can view this text and draft for seven days. Uses this card’s unlock.';
     link.addEventListener('click', () => exportAction(async () => copy(current.share_url))); actions.append(link);
   }
-  article.append(label, text, actions);if(TESTING)mountFeedback(article,round);$('result-grid').replaceChildren(article);
+  article.append(label, text, actions);$('result-grid').replaceChildren(article);
+  $('draft-feedback').replaceChildren();if(TESTING)mountFeedback($('draft-feedback'),round);
   const cost = revealCost(round);
   $('reveal-next').hidden = cost === null; $('reveal-next').disabled = busy;
   $('reveal-next').textContent = cost === 0 ? 'One more · free' : 'Reveal another · 1 token';
@@ -163,6 +164,7 @@ async function submit(event) {
   event?.preventDefault(); if (busy) return; const text = $('text').value.trim(); if (!text) { $('text').focus(); return; }
   if (!$('adult').checked) { $('error-message').textContent = 'Confirm you’re 18+ before revealing a draft.'; $('error-message').hidden = false; $('adult').focus(); return; }
   try { localStorage.setItem('adult_shock_ok', '1'); } catch {}
+  $('text').blur();
   $('consent-row').hidden = true; $('error-message').hidden = true;
   const cacheKey = JSON.stringify([text.normalize('NFKC').toLowerCase().replace(/\s+/g, ' ')]);
   if (rounds.has(cacheKey)) { showRound(rounds.get(cacheKey)); $('results').scrollIntoView({behavior:'smooth', block:'start'}); return; }

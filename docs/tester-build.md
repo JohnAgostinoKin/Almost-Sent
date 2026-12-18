@@ -18,6 +18,8 @@ Review feedback through the existing connected database. Exclude records with th
 
 ## Smoke check
 
+The phone layout uses text entry → results and reveal actions → share preview. Optional tester feedback follows the reveal controls. `assets/experience.css` defines the single-column baseline and adds a desktop column at 960px. Text inputs use at least 16px type, primary controls are at least 48px tall, and safe-area spacing is included. Submission dismisses the text keyboard; Share card is the main export action. `/review/mobile.html` provides 320/390/430/768px iframe layout checks on previews only; it does not emulate a phone keyboard or native sharing.
+
 1. Open the supplied preview access link in a fresh browser session.
 2. Confirm adult acknowledgment, eyebrow, 18+ wordmark, Privacy and House rules.
 3. Confirm there is no situation dropdown. Generate an everyday fictional text; confirm five same-sender drafts appear sequentially, all free. Examples, resubmission and card-style changes must work without a context control.
