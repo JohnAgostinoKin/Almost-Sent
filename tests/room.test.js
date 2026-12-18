@@ -71,9 +71,11 @@ test('public share HTML escapes user-controlled text and OG is a real 1200×630 
   } finally {if(previous===undefined)delete process.env.SHARE_SIGNING_SECRET;else process.env.SHARE_SIGNING_SECRET=previous;}
 });
 
-test('a successful round requires profanity in the lead and at least three lanes', async () => {
+test('lead is the highest-ranked profane draft; the remaining four keep their relative order', async () => {
   const tame = drafts.map(d => ({...d, text:d.text.replace(/shit|fucking/g, 'darn')}));
   await assert.rejects(generate(sample, {key:'test',call:fakeRoom({safety:'clear',drafts:tame}).call}), /missing_profanity/);
   const ordered = [drafts[2],drafts[0],drafts[1],drafts[3],drafts[4]];
-  await assert.rejects(generate(sample, {key:'test',call:fakeRoom({safety:'clear',drafts:ordered}).call}), /missing_profanity/);
+  const result=await generate(sample, {key:'test',call:fakeRoom({safety:'clear',drafts:ordered}).call});
+  assert.deepEqual(result.results.map(r=>r.unsent_text),[drafts[0],drafts[2],drafts[1],drafts[3],drafts[4]].map(d=>d.text));
+  assert.equal(result.selection,'highest_ranked_profane_first');
 });
