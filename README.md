@@ -2,7 +2,7 @@
 
 ## Current rebuild (December 2026)
 
-The app generates five short, outrageous fictional discarded drafts through one generation call plus a sender-perspective check, showing the writer’s highest-ranked result first. One more reveal is free; the remaining three use demo tokens. Shock, roast, gross, deranged and raunchy comedy are the fixed creative direction. There is no comedy judge or tone editor. All five drafts must pass the original-sender check; failed roles get one targeted repair and recheck before any reveal. Story images, browser video export and signed share cards remain. See the [creative contract](docs/product-direction.md).
+The app generates five short, outrageous fictional discarded drafts through one generation call plus a sender-perspective check, showing the writer’s explicitly chosen strongest result first. One more reveal is free; the remaining three use demo tokens. Shock, roast, gross, deranged and raunchy comedy are the fixed creative direction. The current brief keeps the 14-word ceiling and restores profanity, disgusting details and crude adult innuendo. Category writing order is shuffled; a separate explicit reveal order controls which draft leads. There is no comedy judge or tone editor. All five drafts must pass the original-sender check; failed roles get one targeted repair and recheck before any reveal. Story images, browser video export and signed share cards remain. See the [creative contract](docs/product-direction.md).
 
 Start here: [rebuild architecture, configuration and limitations](docs/rebuild.md).
 

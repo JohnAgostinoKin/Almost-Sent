@@ -1,6 +1,6 @@
 const {test}=require('node:test');
 const assert=require('node:assert/strict');
-const {generate,validateRequest,selectCandidates,cleanText,validDraft}=require('../lib/room/engine');
+const {generate,validateRequest,selectCandidates,readRevealOrder,cleanText,validDraft}=require('../lib/room/engine');
 const {callJSON}=require('../lib/room/provider');
 const {signCard,verifyCard,escapeHTML}=require('../lib/room/share');
 const {createHandler}=require('../api/generate');
@@ -13,11 +13,11 @@ const drafts=[
   {lane:'raunchy',text:'my fucking vibrator has a warmer personality'},
   {lane:'deranged',text:'the office printer is my emergency contact'}
 ];
-function fakeRoom(value={safety:'clear',drafts}){const calls=[];return {calls,call:async args=>{calls.push(args);return {value:args.stage==='perspective'?{checks:args.data.candidates.map(d=>({id:d.id,verdict:'same_sender'}))}:value,model:'test-model'};}};}
+function fakeRoom(value={safety:'clear',drafts}){if(!Object.hasOwn(value,'reveal_order'))value={...value,reveal_order:value.drafts?.map(d=>d.lane)};const calls=[];return {calls,call:async args=>{calls.push(args);return {value:args.stage==='perspective'?{checks:args.data.candidates.map(d=>({id:d.id,verdict:'same_sender'}))}:value,model:'test-model'};}};}
 test('one generation call plus speaker verification returns five drafts without comedy scores',async()=>{
   const mock=fakeRoom(),r=await generate(sample,{key:'test',call:mock.call});
   assert.equal(mock.calls.length,2);assert.equal(mock.calls[0].stage,'generate');assert.equal(mock.calls[1].stage,'perspective');assert.equal(r.results.length,5);assert.equal(r.model_calls,2);assert.equal(r.candidate_count,5);
-  assert.equal(r.results[0].unsent_text,drafts[0].text);assert.equal(r.engine_version,'shock-direct-v5');assert.equal(r.results[0].shareability_score,undefined);assert.equal(r.results[0].explanation,undefined);assert.ok(r.results.every(d=>d.speaker_role==='original_sender'&&d.perspective_checked));assert.equal(mock.calls[1].data.sent_message.text,sample.text);
+  assert.equal(r.results[0].unsent_text,drafts[0].text);assert.equal(r.engine_version,'shock-direct-v6');assert.equal(r.results[0].shareability_score,undefined);assert.equal(r.results[0].explanation,undefined);assert.ok(r.results.every(d=>d.speaker_role==='original_sender'&&d.perspective_checked));assert.equal(mock.calls[1].data.sent_message.text,sample.text);
 });
 test('request validation rejects malformed options and masks contacts before generation',()=>{
   assert.throws(()=>validateRequest({text:'a'.repeat(301)}));assert.throws(()=>validateRequest({text:'x',context_hint:'__proto__'}));assert.throws(()=>validateRequest({text:[]}));
@@ -75,7 +75,7 @@ test('a short owner-approved reveal is not demoted behind a draft containing pro
   const ordered = [{lane:'shock',text:'you gave me chlamydia.'},drafts[0],drafts[1],drafts[3],drafts[4]];
   const result=await generate(sample, {key:'test',call:fakeRoom({safety:'clear',drafts:ordered}).call});
   assert.deepEqual(result.results.map(r=>r.unsent_text),ordered.map(d=>d.text));
-  assert.equal(result.selection,'writer_ranked_first');
+  assert.equal(result.selection,'writer_explicit_reveal_order');
   const noSwears=drafts.map(d=>({...d,text:d.text.replace(/shit|fucking/g,'darn')}));
   assert.equal((await generate(sample,{key:'test',call:fakeRoom({safety:'clear',drafts:noSwears}).call})).results.length,5);
 });
@@ -86,4 +86,26 @@ test('14-word ceiling keeps a complete reveal but rejects longer drafts without 
   assert.equal(validDraft(fourteen+' fifteen'),false);
   const selected=selectCandidates([{lane:'shock',text:fourteen+' fifteen'},...drafts.slice(0,4)],sample.text);
   assert.ok(!selected.some(d=>d.text===fourteen));
+});
+
+test('explicit reveal order can put raunchy first regardless of category writing order', async () => {
+  const order=['raunchy','gross','deranged','roast','shock'];
+  const mock=fakeRoom({safety:'clear',drafts,reveal_order:order});
+  const result=await generate(sample,{key:'test',call:mock.call});
+  assert.deepEqual(result.results.map(d=>d.lane),order);
+  assert.deepEqual(result.writer_reveal_order,order);
+  assert.deepEqual([...mock.calls[0].data.writing_order].sort(),LANES.map(l=>l.id).sort());
+  assert.deepEqual(result.writing_order,mock.calls[0].data.writing_order);
+  assert.equal(result.model_calls,2);
+  assert.equal(result.results[0].unsent_text,drafts[3].text);
+});
+
+test('missing, duplicate, unknown, partial or extra ranking entries cannot silently use category order', async () => {
+  const good=drafts.map(d=>d.lane);
+  for(const reveal_order of [undefined,null,good.join(','),[],good.slice(1),[...good,'gross'],['gross','gross','shock','raunchy','deranged'],['gross','roast','shock','raunchy','unknown']]){
+    assert.throws(()=>readRevealOrder(reveal_order,drafts),/invalid_reveal_order/);
+    const mock=fakeRoom({safety:'clear',drafts,reveal_order});
+    await assert.rejects(generate(sample,{key:'test',call:mock.call}),/invalid_reveal_order/);
+    assert.equal(mock.calls.length,1);
+  }
 });

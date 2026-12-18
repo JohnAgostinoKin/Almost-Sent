@@ -12,12 +12,12 @@ const drafts=[
   {lane:'raunchy',text:'come get me, my dick has already made enough decisions.'}
 ];
 const replacement={id:'candidate_2',lane:'roast',text:'come get me, you lazy bastard. bring pants.'};
-function fixture({repairVerdict='same_sender',badChecks=false,repairValue,stallStage,draftSet=drafts}={}){
+function fixture({repairVerdict='same_sender',badChecks=false,repairValue,stallStage,draftSet=drafts,revealOrder=draftSet.map(d=>d.lane)}={}){
   const calls=[];
   return {calls,call:async args=>{
     calls.push(args);
     if(args.stage===stallStage)return new Promise(()=>{});
-    if(args.stage==='generate')return {value:{safety:'clear',drafts:draftSet}};
+    if(args.stage==='generate')return {value:{safety:'clear',drafts:draftSet,reveal_order:revealOrder}};
     if(args.stage==='repair')return {value:repairValue||{replacements:[replacement]}};
     return {value:{checks:badChecks?[]:args.data.candidates.map(d=>({id:d.id,verdict:d.id==='candidate_2'?(args.stage==='perspective'?'recipient_reply':repairVerdict):'same_sender'}))}};
   }};
@@ -40,6 +40,17 @@ test('a second role failure or uncertain role fails closed after one bounded rep
     await assert.rejects(generate(input,{key:'test',call:mock.call}),/perspective_mismatch/);
     assert.equal(mock.calls.length,4);
   }
+});
+
+test('a chosen lead still receives a required sender repair before ranking and reveal',async()=>{
+  const order=['roast','raunchy','gross','deranged','shock'];
+  const mock=fixture({revealOrder:order});
+  const result=await generate(input,{key:'test',call:mock.call});
+  assert.deepEqual(result.results.map(d=>d.lane),order);
+  assert.equal(result.results[0].unsent_text,replacement.text);
+  assert.equal(result.results[0].perspective_checked,true);
+  assert.ok(!result.results.some(d=>d.unsent_text===drafts[1].text));
+  assert.equal(result.model_calls,4);
 });
 test('owner-reported breakup reply in slot two is never served as the original sender',async()=>{
   const text='i think we need a break',wrong='take a permanent one, you broke dick sociopath.';

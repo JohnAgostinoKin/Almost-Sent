@@ -48,3 +48,9 @@ All 25 first attempts returned five drafts from `shock-direct-v5` at commit `61d
 Shortening worked mechanically. Profanity fell sharply, which conflicts with the owner's continuing vulgarity requirement. Every lead being Shock also raises a possible category-order bias; it does not prove those leads are the best available candidates. Do not call this a creative success or silently reroll the weak results. Round 2 remains an explicit preview experiment. The original 24 ratings and the flags-only case remain accessible through the round selector and are not copied into Round 2. Production is unchanged.
 
 Validation: 32 automated tests passed; preview and production-mode builds passed, and production-mode output excluded review assets. After replacing the current batch, the six review tests and preview build were rerun. Human ratings are still required to measure Round 2 shareability.
+
+## v6: short and vulgar, with explicit reveal ordering
+
+The owner explicitly requested: “Keep them short, but bring back the profanity, grossness, vullgarity, etc”. The v6 brief restores strong profanity naturally inside at least three of five drafts and stronger gross/raunchy lane definitions. The 3–9-word target, hard 14-word maximum, original-sender contract and stop-at-payoff rule remain. A stronger nonprofane reveal is not automatically demoted.
+
+The v5 observation of 25/25 Shock leads motivated separating writing order from reveal order. The writer receives shuffled lane order, produces all five, and supplies an explicit complete ranking. Code validates a strict five-lane permutation before role checks, then orders the verified/repaired candidates with that ranking. A chosen lead cannot bypass sender repair. There is no new model, taste judge or generation retry. A ranking does not prove quality; live output and owner ratings must assess it.
