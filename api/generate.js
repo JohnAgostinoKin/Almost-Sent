@@ -39,8 +39,9 @@ function createHandler(run = generate) {
       return res.status(200).json(result);
     } catch (err) {
       const code = err instanceof RoomError ? err.code : 'provider_unavailable';
-      console.warn(JSON.stringify({event:'room_error',code}));
-      return res.status(err instanceof RoomError ? err.status : 503).json({status:'error',code,error:MESSAGES[code] || 'The writing room lost its train of thought. Please try again.'});
+      const metrics=err instanceof RoomError?{stage:err.stage,latency_ms:err.latency_ms,timings_ms:err.timings_ms,finish_reason:err.finish_reason}:{};
+      console.warn(JSON.stringify({event:'room_error',code,...metrics}));
+      return res.status(err instanceof RoomError ? err.status : 503).json({status:'error',code,...metrics,error:MESSAGES[code] || 'The writing room lost its train of thought. Please try again.'});
     }
   };
 }

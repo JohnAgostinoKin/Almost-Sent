@@ -37,6 +37,7 @@ test('missing safety and failed judge fail closed instead of showing unjudged co
 });
 test('one failed writer can use other lanes; deadline aborts a transport that ignores signals',async()=>{
   const m=fakeRoom({writer_corporate_cynic:async()=>{throw Error('failed')}});const r=await generate(sample,{key:'test',call:m.call});assert.equal(r.results.length,3);assert.equal(r.writer_failures,1);
+  const slow=fakeRoom({writer_corporate_cynic:()=>new Promise(()=>{})});const partial=await generate(sample,{key:'test',call:slow.call,writerBudgetMs:20});assert.equal(partial.results.length,3);assert.equal(partial.writer_failures,1);
   const started=Date.now();await assert.rejects(generate(sample,{key:'test',budgetMs:20,call:()=>new Promise(()=>{})}),/pipeline_timeout/);assert.ok(Date.now()-started<250);
 });
 test('judge rejects unknown, duplicate, unsafe, out-of-range and wrong-speaker results',()=>{
