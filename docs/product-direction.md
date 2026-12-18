@@ -5,10 +5,13 @@ Owner direction, December 18, 2026: **shock and awe**. The intended reaction is 
 - Short, outrageous adult comedy: shock, savage roasts, gross-out humor, deranged thoughts and raunchy innuendo.
 - Aim for 4–12 words. Hard ceiling: 18. One turn, then stop. No explanatory tail or extra insult after the payoff.
 - Preserve the product format: original polite text → fictional draft the same sender deleted. A reply to that sender is a format error.
-- Profanity is welcome. Politeness, psychological insight and aesthetic polish are not quality goals for the joke.
+- Uncensored profanity is required in the lead draft and at least three of the five candidates. Politeness, psychological insight and aesthetic polish are not quality goals for the joke.
 - A separate model must not rewrite or score away the impact. There is no comedy judge or punch-up-editor call in the live route.
 - Structural checks catch invalid payloads, copied input, excessive length, unknown lanes, repeated candidates and contact details. Existing content boundaries and crisis handling remain separate from taste.
 - Keep the new interface, card styles, signed share links and video exports.
+- The viewer is surprised by what **they** might have deleted. Hero, input, cards and buttons must use that perspective, never congratulate the viewer for their own restraint.
+- Preserve commas, contractions and sentence punctuation. Lowercase is a visual voice, not an instruction to write run-on sentences.
+- Keep all five categories. Show one strongest draft first, then one more free, then token unlocks for the remaining three.
 
 ## Evidence standard
 

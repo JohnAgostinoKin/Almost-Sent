@@ -2,7 +2,7 @@
 
 ## Current rebuild (December 2026)
 
-The app generates three short, outrageous fictional discarded drafts through one generation call. Shock, roast, gross, deranged and raunchy comedy are the fixed creative direction. There is no separate comedy judge or editor. Story images, browser video export and signed share cards remain. See the [creative contract](docs/product-direction.md).
+The app generates five short, outrageous fictional discarded drafts through one generation call, showing the strongest first. One more reveal is free; the remaining three use demo tokens. Shock, roast, gross, deranged and raunchy comedy are the fixed creative direction. There is no separate comedy judge or editor. Story images, browser video export and signed share cards remain. See the [creative contract](docs/product-direction.md).
 
 Start here: [rebuild architecture, configuration and limitations](docs/rebuild.md).
 
@@ -15,7 +15,7 @@ npm run dev
 
 Set `LLM_API_KEY` in the server environment for live generation. Without it, only explicitly labeled examples are available. There is no silent mock fallback. The default model is `google/gemini-3.8-flash`; `ROOM_WRITER_MODEL` can override it. `npm run dev` reads process environment variables; load a local environment file explicitly with `node --env-file=.env scripts/dev.js` if needed.
 
-The sub-2.5-second target must be verified against actual provider timings. Payments remain deferred. This development branch does not update production.
+The sub-2.5-second target must be verified against actual provider timings. A clearly labeled demo-token flow is available for review; real purchases and secure paid entitlements are not connected. This development branch does not update production.
 
 ---
 

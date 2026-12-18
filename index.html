@@ -2,11 +2,11 @@
 <html lang="en">
 <head>
   <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-  <title>Almost Sent — the draft that stayed a draft</title>
-  <meta name="description" content="Turn a perfectly polite text into three outrageous adult-comedy drafts. Pick your favorite. Share the part you deleted.">
+  <title>Almost Sent — good thing they deleted that</title>
+  <meta name="description" content="Type what they sent. Discover the outrageous fictional draft they might have deleted. Two reveals and one share card free per text.">
   <meta name="theme-color" content="#111210"><link rel="canonical" href="https://almostsent.app/">
-  <meta property="og:title" content="Almost Sent — good thing you deleted that."><meta property="og:description" content="Fictional drafts. No inside voice.">
-  <meta property="og:image" content="https://almostsent.app/og.png?v=shock2"><meta property="og:url" content="https://almostsent.app/">
+  <meta property="og:title" content="Almost Sent — good thing they deleted that."><meta property="og:description" content="Fictional drafts. No inside voice.">
+  <meta property="og:image" content="https://almostsent.app/og.png?v=shock3"><meta property="og:url" content="https://almostsent.app/">
   <meta name="twitter:card" content="summary_large_image"><meta name="referrer" content="strict-origin-when-cross-origin">
   <link rel="manifest" href="/manifest.webmanifest"><link rel="icon" href="/assets/favicon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="/icons/icon-180.png">
   <link rel="stylesheet" href="/assets/app.css"><script type="module" src="/assets/app.mjs"></script>
@@ -15,27 +15,27 @@
   <a class="skip-link" href="#text">Skip to the text</a>
   <header class="site-header">
     <a class="wordmark" href="/" aria-label="Almost Sent home">almost sent<span>.</span></a>
-    <nav aria-label="Main navigation"><a href="#the-room">The damage</a><button type="button" class="text-button" id="nav-example">Try an example</button><span class="age-tag">18+</span></nav>
+    <nav aria-label="Main navigation"><a href="#the-room">The damage</a><button type="button" class="text-button" id="nav-example">Try an example</button><button type="button" class="wallet-button" id="open-wallet">5 demo tokens</button><span class="age-tag">18+</span></nav>
   </header>
   <main>
     <section class="hero" aria-labelledby="hero-title">
       <div class="hero-copy">
-        <p class="eyebrow"><span class="tiny-stroke"></span> FOR THE THINGS YOU BACKSPACED</p>
-        <h1 id="hero-title">Good thing<br>you <em>deleted</em> that.</h1>
-        <p class="hero-description">The polite text. The draft that would get you uninvited.<br>Some things deserve to stay unsent.</p>
+        <p class="eyebrow"><span class="tiny-stroke"></span> FOR THE THINGS THEY BACKSPACED</p>
+        <h1 id="hero-title">Good thing<br>they <em>deleted</em> that.</h1>
+        <p class="hero-description">The text they sent. The draft they thought better of.<br>Some things deserve to stay unsent.</p>
         <form id="generator" class="composer">
-          <div class="composer-heading"><label for="text">WHAT DID THEY SEND?</label><span id="char-count">0 / 300</span></div>
-          <textarea id="text" name="text" maxlength="300" rows="3" placeholder="i can’t make it tonight" required aria-describedby="input-note"></textarea>
+          <div class="composer-heading"><label for="text">Type what they sent</label><span id="char-count">0 / 300</span></div>
+          <textarea id="text" name="text" maxlength="300" rows="3" placeholder="Type what they sent" required aria-describedby="input-note"></textarea>
           <div class="composer-bottom"><label for="context" class="context-label">The situation</label><select id="context" name="context"><option value="auto">Read the room</option><option value="work_colleague">Work</option><option value="dating">Dating</option><option value="friend">Friends</option><option value="family">Family</option><option value="acquaintance">Acquaintances</option></select></div>
           <label class="consent" id="consent-row"><input type="checkbox" id="adult"> I’m 18+ and okay with profanity, crude jokes, and fictional insults.</label>
-          <button type="submit" class="primary" id="generate-button"><span>Find the unsent drafts</span><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m12 3 2.1 6.9L21 12l-6.9 2.1L12 21l-2.1-6.9L3 12l6.9-2.1L12 3Z" stroke="currentColor" stroke-width="1.5"/></svg></button>
-          <p class="input-note" id="input-note">Fictional subtext, not mind reading. Leave names and private details out.</p>
+          <button type="submit" class="primary" id="generate-button"><span>See what they almost sent</span><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m12 3 2.1 6.9L21 12l-6.9 2.1L12 21l-2.1-6.9L3 12l6.9-2.1L12 3Z" stroke="currentColor" stroke-width="1.5"/></svg></button>
+          <p class="input-note" id="input-note">Fictional drafts, not mind reading. Leave names and private details out.</p>
         </form>
         <div class="examples"><span>Nothing to paste?</span><button type="button" data-example="work">“happy to help”</button><button type="button" data-example="dating">“you seem nice”</button><button type="button" data-example="friends">“i can’t make it tonight”</button></div>
         <div id="generation-status" role="status" aria-live="polite" class="generation-status" hidden><span class="spinner" aria-hidden="true"></span><span id="status-copy"></span></div>
         <p id="error-message" role="alert" class="error-message" hidden></p>
       </div>
-      <aside class="share-studio" aria-label="Share card preview">
+      <aside id="share-studio" class="share-studio" aria-label="Share card preview">
         <div class="studio-top"><span class="eyebrow">THE PART THEY DELETED</span><span id="preview-kind" class="preview-kind">EXAMPLE</span></div>
         <figure class="canvas-wrap"><canvas id="share-canvas" width="1080" height="1920" role="img" aria-label="Example: I can't make it tonight. Unsent: I'd rather shit in my hands and clap"></canvas><figcaption class="sr-only" id="canvas-description"></figcaption></figure>
         <div class="theme-controls" role="group" aria-label="Card style">
@@ -46,27 +46,38 @@
         </div>
         <div class="export-buttons"><button type="button" class="secondary" id="save-image">Save image</button><button type="button" class="secondary" id="share-image">Share card</button><button type="button" class="secondary" id="export-video">Typing video</button></div>
         <div id="video-ready" class="video-ready" hidden><a id="video-download" class="text-button" download>Download video</a><button type="button" class="text-button" id="share-video">Share video</button></div>
-        <p class="studio-note">Made for your story. 1080 × 1920.</p><p class="export-status" id="export-status" role="status" aria-live="polite"></p>
+        <p class="studio-note" id="card-cost">First share card free. More cards: 1 token each.</p><p class="export-status" id="export-status" role="status" aria-live="polite"></p>
       </aside>
     </section>
     <section id="results" class="results-section" hidden aria-labelledby="results-title" tabindex="-1">
-      <div class="section-heading"><div><p class="eyebrow" id="results-eyebrow">THE DRAFTS</p><h2 id="results-title">Three ways to almost say it.</h2></div><button class="text-button" type="button" id="try-again">Write another round</button></div>
-      <p id="subtext" class="subtext"></p><div id="result-grid" class="result-grid"></div>
-      <div class="result-footer"><p>Pick the one you’d send to the group chat.</p><p id="timing" class="timing"></p></div>
+      <div class="section-heading"><div><p class="eyebrow" id="results-eyebrow">THE PART THEY DELETED</p><h2 id="results-title">They almost sent this.</h2></div><button class="text-button" type="button" id="try-again">Try another text</button></div>
+      <div id="reveal-tabs" class="reveal-tabs" role="group" aria-label="Revealed drafts"></div>
+      <div id="result-grid" class="result-grid"></div>
+      <div class="reveal-controls"><button type="button" class="primary" id="reveal-next">One more · free</button><p id="reveal-note">The first two reveals are on us.</p></div>
+      <div id="locked-lanes" class="locked-lanes" aria-label="Categories still to reveal"></div>
+      <div class="result-footer"><p>Two free reveals. One free share card. Per text.</p><p id="timing" class="timing"></p></div>
     </section>
     <section class="voices-section" id="the-room" aria-labelledby="voices-title">
       <div class="section-heading"><div><p class="eyebrow">NO GENTLE MODE.</p><h2 id="voices-title">Absolutely uncalled for.</h2></div><p>Things you can’t believe<br>made it onto a screen.</p></div>
       <div class="voices-grid">
         <article class="voice"><div class="voice-icon" aria-hidden="true">!</div><h3>Shock</h3><p>One short line.<br>One very bad admission.</p></article>
         <article class="voice"><div class="voice-icon" aria-hidden="true">✕</div><h3>Roast</h3><p>Personal enough to sting.<br>Ridiculous enough to share.</p></article>
-        <article class="voice"><div class="voice-icon" aria-hidden="true">↯</div><h3>Gross &amp; raunchy</h3><p>The image you wish<br>wasn’t in your head.</p></article>
+        <article class="voice"><div class="voice-icon" aria-hidden="true">↯</div><h3>Gross</h3><p>The image you wish<br>wasn’t in your head.</p></article>
+        <article class="voice"><div class="voice-icon" aria-hidden="true">××</div><h3>Raunchy</h3><p>No filter.<br>Absolutely no shame.</p></article>
         <article class="voice"><div class="voice-icon" aria-hidden="true">?</div><h3>Deranged</h3><p>A thought that should<br>have stayed unsupervised.</p></article>
       </div>
       <p class="voice-footnote">Fictional adult comedy. Profanity, crude jokes, and insults included.</p>
     </section>
-    <section class="closing-note"><p>Your restraint deserves<br><em>a screenshot.</em></p><a href="#text" class="text-button">Find your unsent draft</a></section>
   </main>
   <footer class="site-footer"><a class="wordmark" href="/">almost sent<span>.</span></a><p>Fictional drafts. No inside voice.</p><div><a href="/privacy">Privacy</a><a href="/rules">House rules</a><span>18+</span></div></footer>
+  <dialog id="token-dialog" class="token-dialog" aria-labelledby="token-title" aria-describedby="token-description">
+    <form method="dialog"><button class="dialog-close" aria-label="Close token window">×</button></form>
+    <p class="eyebrow">TOKEN PREVIEW · NO REAL CHARGES</p><h2 id="token-title">Keep going?</h2>
+    <p id="token-description"></p><p id="token-balance"></p>
+    <button type="button" class="primary" id="confirm-token">Use 1 demo token</button>
+    <button type="button" class="secondary" id="refill-tokens">Add 5 free demo tokens</button>
+    <p class="token-footnote">Demo tokens have no cash value. Purchases are not connected.</p>
+  </dialog>
   <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
 </body>
 </html>

@@ -8,6 +8,7 @@ const MESSAGES = {
   not_configured: 'The writing room is not connected yet. You can explore an example below.',
   pipeline_timeout: 'That one took too long. Try again, or give us a shorter text.',
   not_enough_drafts: 'Not enough drafts made the cut. Try again with a little more context.',
+  missing_profanity: 'That round came back too tame. Try this text again.',
   provider_credits: 'The writing room is temporarily unavailable. Try again later.'
 };
 function readBody(body) {

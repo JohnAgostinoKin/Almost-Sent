@@ -28,7 +28,7 @@ export function drawCard(canvas,card,theme='imessage_dark',video=null) {
   const c=canvas.getContext('2d'),t=THEMES[theme]||THEMES.imessage_dark;
   if(canvas.width!==1080)canvas.width=1080;if(canvas.height!==1920)canvas.height=1920;c.textBaseline='top';c.fillStyle=t.bg;c.fillRect(0,0,1080,1920);
   c.fillStyle=t.ink;c.font='76px Georgia';c.fillText('almost sent',78,100);c.fillStyle=t.accent;c.fillText('.',429,100);
-  c.fillStyle=t.muted;c.font=`24px ${t.font}`;c.fillText('FOR THE THINGS YOU BACKSPACED',80,207);
+  c.fillStyle=t.muted;c.font=`24px ${t.font}`;c.fillText('FOR THE THINGS THEY BACKSPACED',80,207);
   c.strokeStyle=t.line;c.lineWidth=1;c.beginPath();c.moveTo(80,273);c.lineTo(1000,273);c.stroke();
   c.font=`26px ${t.font}`;c.fillStyle=t.muted;c.fillText(t.name,80,314);c.textAlign='right';c.fillText(card.lane||'Almost sent',1000,314);c.textAlign='left';
   if(video) {
@@ -39,19 +39,19 @@ export function drawCard(canvas,card,theme='imessage_dark',video=null) {
     if(video.cursor){const last=block.lines.at(-1)||'';c.fillStyle=t.accent;c.fillRect(134+c.measureText(last).width,625+(block.lines.length-1)*block.size*1.3,4,block.size);}
     c.font=`28px ${t.font}`;c.fillStyle=t.muted;c.fillText(video.sent?'delivered':'typing…',80,Math.max(840,block.height+725));
   } else {
-    c.font=`25px ${t.font}`;c.fillStyle=t.muted;c.fillText('THE TEXT',80,460);
+    c.font=`25px ${t.font}`;c.fillStyle=t.muted;c.fillText('THE TEXT THEY SENT',80,460);
     const before=fit(c,card.sent,750,400,58,t.font),beforeHeight=Math.max(150,before.height+85);
     rounded(c,130,515,870,beforeHeight,34,t.bubble);
     textLines(c,before,173,556,t.ink,t.font);
     const y=515+beforeHeight+88;
-    c.font=`25px ${t.font}`;c.fillStyle=t.accent;c.fillText('THE UNSENT DRAFT',80,y);
+    c.font=`25px ${t.font}`;c.fillStyle=t.accent;c.fillText('THE DRAFT THEY DELETED',80,y);
     const after=fit(c,card.draft,810,Math.max(260,1500-y),72,t.font),afterHeight=Math.max(205,after.height+100);
     rounded(c,80,y+55,920,afterHeight,30,t.panel,t.line,true);
     textLines(c,after,132,y+106,t.ink,t.font);
     c.font=`25px ${t.font}`;c.fillStyle=t.muted;c.fillText('deleted, for good reason',84,y+afterHeight+140);
   }
   c.strokeStyle=t.line;c.beginPath();c.moveTo(80,1670);c.lineTo(1000,1670);c.stroke();
-  c.font='italic 44px Georgia';c.fillStyle=t.ink;c.fillText('we’ve all been there.',80,1722);
+  c.font='italic 44px Georgia';c.fillStyle=t.ink;c.fillText('good thing they deleted that.',80,1722);
   c.font=`24px ${t.font}`;c.fillStyle=t.muted;c.fillText('fictional drafts. no inside voice.',80,1790);
   c.fillStyle=t.accent;c.font=`26px ${t.font}`;c.fillText('@almostsent.app',80,1840);
   return canvas;

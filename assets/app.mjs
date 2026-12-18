@@ -1,42 +1,212 @@
-import {drawCard,canvasBlob,recordVideo} from './cards.mjs';
-const $=id=>document.getElementById(id);
-const examples={
-  friends:{text:"i can't make it tonight",context:'friend',drafts:[['Gross',"i'd rather shit in my hands and clap"],['Raunchy',"i've faked better orgasms than enthusiasm for this"],['Roast',"last time i left smelling like your dog's asshole"]]},
-  work:{text:'happy to help',context:'work_colleague',drafts:[['Gross',"i'm taking a shit and calling it a consultation"],['Shock',"i've had food poisoning with better follow-up"],['Roast',"your promotion was a fucking clerical error"]]},
-  dating:{text:'you seem nice',context:'dating',drafts:[['Raunchy',"i've had rashes with more sexual chemistry"],['Roast',"my vibrator has a warmer personality"],['Shock',"you make celibacy look like a fucking promotion"]]}
+import {drawCard, canvasBlob, recordVideo} from './cards.mjs';
+import {INITIAL_DEMO_TOKENS, createRound, revealCost, revealNext, cardCost, unlockCard} from './access.mjs';
+const $ = id => document.getElementById(id);
+const examples = {
+  friends:{text:"i can't make it tonight", context:'friend', drafts:[
+    ['gross', "i'd rather shit in my hands and clap"],
+    ['raunchy', "i've faked better orgasms than enthusiasm for this"],
+    ['roast', "last time, i left smelling like your dog's asshole"],
+    ['shock', "i told my therapist you died. don't fuck this up"],
+    ['deranged', "i'm staying home to fight the bastard in my mirror"]]},
+  work:{text:'happy to help', context:'work_colleague', drafts:[
+    ['gross', "i'm taking a shit and calling it a consultation"],
+    ['roast', "your promotion was a fucking clerical error"],
+    ['shock', "i've had food poisoning with better follow-up"],
+    ['raunchy', "i've faked orgasms with more convincing enthusiasm"],
+    ['deranged', "i named a hemorrhoid after you. both useless assholes"]]},
+  dating:{text:'you seem nice', context:'dating', drafts:[
+    ['shock', "you make celibacy look like a fucking promotion"],
+    ['roast', "my vibrator has a warmer personality"],
+    ['gross', "i've had rashes with more sexual chemistry"],
+    ['raunchy', "my dick just filed a restraining order"],
+    ['deranged', "i'd rather shit in my hands and clap"]]}
 };
-let current={sent:examples.friends.text,draft:examples.friends.drafts[0][1],lane:examples.friends.drafts[0][0],share_url:null};
-let theme='imessage_dark',imageFile=null,videoFile=null,videoURL=null,busy=false,renderVersion=0,lastPayload=null,lastExample=null,toastTimer,request=null;
-const canvas=$('share-canvas');
-try { if(localStorage.getItem('adult_shock_ok')==='1'){$('adult').checked=true;$('consent-row').hidden=true;} }catch{}
-function notify(message){$('toast').textContent=message;$('toast').hidden=false;clearTimeout(toastTimer);toastTimer=setTimeout(()=>$('toast').hidden=true,3500);}
-function download(blob,name){const url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(url),60000);}
-async function copy(text){try{await navigator.clipboard.writeText(text);notify('Copied. Your restraint remains intact.');}catch{notify('Copy isn’t available here. Select the text and copy it.');}}
-function resetVideo(){if(videoURL)URL.revokeObjectURL(videoURL);videoURL=null;videoFile=null;$('video-ready').hidden=true;}
-async function render(){const version=++renderVersion;imageFile=null;$('share-image').disabled=true;$('save-image').disabled=true;resetVideo();drawCard(canvas,current,theme);canvas.setAttribute('aria-label',`Text: ${current.sent}. Unsent draft: ${current.draft}`);$('canvas-description').textContent=`${current.sent} — almost sent: ${current.draft}`;
-  try{const blob=await canvasBlob(canvas);if(version!==renderVersion)return;imageFile=new File([blob],'almost-sent-story.png',{type:'image/png'});$('share-image').disabled=false;$('save-image').disabled=false;}catch{$('export-status').textContent='Could not prepare this image. Try another style.';}}
-function selectResult(index){const result=lastPayload.results[index];current={sent:lastPayload.input_text,draft:result.unsent_text,lane:result.lane_display,share_url:result.share_url};document.querySelectorAll('.result-card').forEach((el,i)=>{el.classList.toggle('selected',i===index);el.querySelector('.select-card').setAttribute('aria-pressed',String(i===index));el.querySelector('.select-card').textContent=i===index?'Selected':'Use this draft';});render();}
-function showResults(payload,isExample=false){lastPayload=payload;$('results').hidden=false;$('results-eyebrow').textContent=isExample?'ILLUSTRATIVE EXAMPLE':'THE DRAFTS';$('preview-kind').textContent=isExample?'EXAMPLE':'YOUR DRAFT';$('subtext').textContent='';$('subtext').hidden=true;$('timing').textContent=isExample?'Written example · not a live generation':`Generated in ${(payload.latency_ms/1000).toFixed(1)}s`;
-  $('result-grid').replaceChildren();payload.results.forEach((result,index)=>{const article=document.createElement('article');article.className='result-card';const label=document.createElement('p');label.className='lane-label';label.textContent=result.lane_display;const text=document.createElement('p');text.className='result-text';text.textContent=result.unsent_text;const actions=document.createElement('div');actions.className='card-actions';const choose=document.createElement('button');choose.type='button';choose.className='select-card';choose.textContent='Use this draft';choose.addEventListener('click',()=>selectResult(index));const copyButton=document.createElement('button');copyButton.type='button';copyButton.textContent='Copy';copyButton.setAttribute('aria-label',`Copy ${result.lane_display} draft`);copyButton.addEventListener('click',()=>copy(result.unsent_text));actions.append(choose,copyButton);
-    if(result.share_url){const link=document.createElement('button');link.type='button';link.textContent='Link';link.title='Copy a link containing this text and draft. Anyone with it can view it for 7 days.';link.setAttribute('aria-label',`Copy share link for ${result.lane_display}`);link.addEventListener('click',()=>copy(result.share_url));actions.append(link);}
-    article.append(label,text,actions);$('result-grid').append(article);});selectResult(0);
+const displayLane = id => id[0].toUpperCase() + id.slice(1);
+const rounds = new Map();
+function exampleRound(key) {
+  const cacheKey = `example:${key}`;
+  if (!rounds.has(cacheKey)) {
+    const ex = examples[key];
+    rounds.set(cacheKey, createRound({input_text:ex.text, results:ex.drafts.map(([lane, text], i) => ({id:`example-${key}-${i}`, lane, lane_display:displayLane(lane), unsent_text:text, share_url:null}))}, true));
+  }
+  return rounds.get(cacheKey);
 }
-function example(key){if(busy)return;const ex=examples[key];lastExample=key;$('text').value=ex.text;$('context').value=ex.context;updateCount();$('error-message').hidden=true;showResults({input_text:ex.text,results:ex.drafts.map(([lane,text],i)=>({id:`example-${i}`,lane_display:lane,unsent_text:text,share_url:null}))},true);}
-function updateCount(){$('char-count').textContent=`${$('text').value.length} / 300`;}
-$('text').addEventListener('input',updateCount);document.querySelectorAll('[data-example]').forEach(b=>b.addEventListener('click',()=>example(b.dataset.example)));$('nav-example').addEventListener('click',()=>{example('friends');$('results').scrollIntoView({behavior:'smooth',block:'start'});});
-document.querySelectorAll('[data-theme]').forEach(b=>b.addEventListener('click',()=>{theme=b.dataset.theme;document.querySelectorAll('[data-theme]').forEach(x=>x.setAttribute('aria-pressed',String(x===b)));render();}));
-function setBusy(value){busy=value;$('generate-button').disabled=value;$('try-again').disabled=value;$('generate-button').querySelector('span').textContent=value?'Finding the line you can’t send…':'Find the unsent drafts';$('text').readOnly=value;$('context').disabled=value;$('generation-status').hidden=!value;document.querySelectorAll('[data-example],#nav-example').forEach(b=>b.disabled=value);}
-async function submit(event){event?.preventDefault();if(busy)return;const text=$('text').value.trim();if(!text){$('text').focus();return;}if(!$('adult').checked){$('error-message').textContent='Confirm you’re 18+ before opening the writing room.';$('error-message').hidden=false;$('adult').focus();return;}
-  try{localStorage.setItem('adult_shock_ok','1');}catch{}$('consent-row').hidden=true;$('error-message').hidden=true;$('results').hidden=true;$('preview-kind').textContent=lastPayload&&!lastExample?'PREVIOUS DRAFT':'EXAMPLE';setBusy(true);$('status-copy').textContent='Typing something inadvisable…';let progress=setTimeout(()=>$('status-copy').textContent='Still making questionable choices…',3000);let progress2=setTimeout(()=>$('status-copy').textContent='The writer is taking a moment…',9000);request=new AbortController();const timeout=setTimeout(()=>request.abort(),35000);
-  try{const res=await fetch('/api/generate',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({text,context_hint:$('context').value,platform_format:theme==='slack'?'slack':'imessage'}),signal:request.signal});const payload=await res.json();
-    if(!res.ok||payload.status==='error')throw new Error(payload.error||'The writing room is unavailable. Try again.');
-    if(payload.status==='sensitive'||payload.status==='blocked'){const message=payload.status==='sensitive'?'This sounds serious, so we’re leaving comedy out of it. Check in with someone you trust. If someone is in immediate danger, contact local emergency services.':'This text is outside the room’s boundaries. Try an everyday social situation.';throw new Error(message);}
-    if(payload.status!=='success'||!Array.isArray(payload.results)||payload.results.length!==3)throw new Error('The room returned an incomplete round. Please try again.');lastExample=null;showResults(payload);$('results').focus({preventScroll:true});$('results').scrollIntoView({behavior:'smooth',block:'start'});
-  }catch(err){$('error-message').textContent=err.name==='AbortError'?'That took too long. Please try again.':err.message;$('error-message').hidden=false;}finally{clearTimeout(timeout);clearTimeout(progress);clearTimeout(progress2);setBusy(false);request=null;}}
-$('generator').addEventListener('submit',submit);$('try-again').addEventListener('click',submit);
-$('save-image').addEventListener('click',()=>{if(imageFile){download(imageFile,imageFile.name);notify('Saved. Add it to your story.');}});
-$('share-image').addEventListener('click',async()=>{if(!imageFile)return;try{if(navigator.canShare?.({files:[imageFile]})){await navigator.share({files:[imageFile],title:'Almost Sent'});}else{download(imageFile,imageFile.name);notify('Image saved. Upload it to your story.');}}catch(err){if(err.name!=='AbortError'){download(imageFile,imageFile.name);notify('Sharing wasn’t available, so the image was saved.');}}});
-$('export-video').addEventListener('click',async()=>{const button=$('export-video');button.disabled=true;$('export-status').textContent='Preparing your 4-second video…';const card={...current},selectedTheme=theme,version=renderVersion;try{const blob=await recordVideo(card,selectedTheme,p=>{$('export-status').textContent=`Rendering your video… ${Math.round(p*100)}%`;});if(version!==renderVersion){$('export-status').textContent='The draft changed. Export the current card when you’re ready.';return;}resetVideo();const ext=blob.type.includes('mp4')?'mp4':'webm';videoFile=new File([blob],`almost-sent.${ext}`,{type:blob.type});videoURL=URL.createObjectURL(blob);$('video-download').href=videoURL;$('video-download').download=videoFile.name;$('video-download').textContent=`Download ${ext.toUpperCase()}`;$('video-ready').hidden=false;$('share-video').hidden=!navigator.canShare?.({files:[videoFile]});$('export-status').textContent=ext==='mp4'?'Your video is ready.':'This browser exports WebM. The image also works for stories.';}catch(err){$('export-status').textContent=err.message;}finally{button.disabled=false;}});
-$('share-video').addEventListener('click',async()=>{if(!videoFile)return;try{await navigator.share({files:[videoFile],title:'Almost Sent'});}catch(err){if(err.name!=='AbortError')notify('Use Download video to save it instead.');}});
-window.addEventListener('pagehide',()=>{request?.abort();if(videoURL)URL.revokeObjectURL(videoURL);});
-render();
+let round = exampleRound('friends');
+let current, theme = 'imessage_dark', imageFile = null, videoFile = null, videoURL = null;
+let busy = false, exportBusy = false, renderVersion = 0, toastTimer, request = null, dialogResolve = null;
+const canvas = $('share-canvas'), walletKey = 'almostsent_demo_tokens_v1';
+const wallet = {balance:INITIAL_DEMO_TOKENS};
+try {
+  const saved = localStorage.getItem(walletKey), balance = Number(saved);
+  if (saved !== null && Number.isInteger(balance) && balance >= 0 && balance <= 100000) wallet.balance = balance;
+  if (localStorage.getItem('adult_shock_ok') === '1') { $('adult').checked = true; $('consent-row').hidden = true; }
+} catch {}
+function updateWallet() {
+  $('open-wallet').textContent = `${wallet.balance} demo tokens`;
+  $('token-balance').textContent = `${wallet.balance} demo tokens available`;
+  try { localStorage.setItem(walletKey, String(wallet.balance)); } catch {}
+}
+function notify(message) { $('toast').textContent = message; $('toast').hidden = false; clearTimeout(toastTimer); toastTimer = setTimeout(() => $('toast').hidden = true, 4000); }
+function download(blob, name) { const url = URL.createObjectURL(blob), a = document.createElement('a'); a.href = url; a.download = name; a.click(); setTimeout(() => URL.revokeObjectURL(url), 60000); }
+async function copy(text) {
+  try { await navigator.clipboard.writeText(text); notify('Copied. The group chat awaits.'); }
+  catch { notify('Copy isn’t available here. Select the text and copy it.'); }
+}
+function openTokens(action = null) {
+  $('token-title').textContent = action ? 'Keep going?' : 'Try the token flow.';
+  $('token-description').textContent = action === 'reveal' ? 'Reveal the next deleted draft for 1 demo token.' : action === 'card' ? 'Unlock this share card for 1 demo token. All styles, image and video exports, and re-exports are included.' : 'Two reveals and one share card per text are free. Each extra reveal or card uses 1 demo token.';
+  $('confirm-token').hidden = !action;
+  $('confirm-token').disabled = wallet.balance < 1;
+  updateWallet();
+  $('token-dialog').showModal();
+  return new Promise(resolve => { dialogResolve = resolve; });
+}
+$('token-dialog').addEventListener('close', () => { dialogResolve?.(false); dialogResolve = null; });
+$('confirm-token').addEventListener('click', () => {
+  if (wallet.balance < 1) return;
+  const resolve = dialogResolve; dialogResolve = null; $('token-dialog').close(); resolve?.(true);
+});
+$('refill-tokens').addEventListener('click', () => { wallet.balance = Math.min(100000, wallet.balance + 5); updateWallet(); $('confirm-token').disabled = false; notify('Added 5 free demo tokens. No charge.'); });
+$('open-wallet').addEventListener('click', () => openTokens());
+function updateExportButtons() {
+  $('save-image').disabled = !imageFile || exportBusy || busy;
+  $('share-image').disabled = !imageFile || exportBusy || busy;
+  $('export-video').disabled = exportBusy || busy;
+}
+function updateCardCost() {
+  const cost = cardCost(round, current.id);
+  $('card-cost').textContent = round.cards.has(current.id) ? 'Card unlocked. All styles and re-exports included.' : cost ? 'New share card: 1 demo token. All styles included.' : 'First share card free. All styles included.';
+}
+function resetVideo() { if (videoURL) URL.revokeObjectURL(videoURL); videoURL = null; videoFile = null; $('video-ready').hidden = true; }
+async function render() {
+  const version = ++renderVersion; imageFile = null; updateExportButtons(); resetVideo();
+  drawCard(canvas, current, theme);
+  canvas.setAttribute('aria-label', `They sent: ${current.sent}. They almost sent: ${current.draft}`);
+  $('canvas-description').textContent = `They sent: ${current.sent} — they almost sent: ${current.draft}`;
+  $('preview-kind').textContent = round.isExample ? 'EXAMPLE' : 'THEIR DELETED DRAFT';
+  updateCardCost();
+  try {
+    const blob = await canvasBlob(canvas); if (version !== renderVersion) return;
+    imageFile = new File([blob], 'almost-sent-story.png', {type:'image/png'}); updateExportButtons();
+  } catch { $('export-status').textContent = 'Could not prepare this image. Try another style.'; }
+}
+function selectResult(index) {
+  if (index >= round.revealed) return;
+  round.selected = index;
+  const result = round.payload.results[index];
+  current = {id:result.id, sent:round.payload.input_text, draft:result.unsent_text, lane:result.lane_display, share_url:result.share_url};
+  renderResults(); render();
+}
+function renderResults() {
+  const result = round.payload.results[round.selected];
+  $('results-eyebrow').textContent = round.isExample ? 'ILLUSTRATIVE EXAMPLE' : 'THE PART THEY DELETED';
+  $('timing').textContent = round.isExample ? 'Written example · not a live generation' : `Generated in ${(round.payload.latency_ms / 1000).toFixed(1)}s`;
+  $('reveal-tabs').replaceChildren();
+  round.payload.results.slice(0, round.revealed).forEach((item, index) => {
+    const b = document.createElement('button'); b.type = 'button'; b.textContent = `${index + 1}. ${item.lane_display}`;
+    b.setAttribute('aria-pressed', String(index === round.selected)); b.addEventListener('click', () => selectResult(index)); $('reveal-tabs').append(b);
+  });
+  const article = document.createElement('article'); article.className = 'result-card selected';
+  const label = document.createElement('p'); label.className = 'lane-label'; label.textContent = `${result.lane_display.toUpperCase()} · ${round.selected + 1} OF 5`;
+  const text = document.createElement('p'); text.className = 'result-text'; text.textContent = result.unsent_text;
+  const actions = document.createElement('div'); actions.className = 'card-actions';
+  const show = document.createElement('button'); show.type = 'button'; show.textContent = 'See share card'; show.addEventListener('click', () => $('share-studio').scrollIntoView({behavior:'smooth', block:'start'}));
+  const copyButton = document.createElement('button'); copyButton.type = 'button'; copyButton.textContent = 'Copy text'; copyButton.addEventListener('click', () => copy(result.unsent_text)); actions.append(show, copyButton);
+  if (result.share_url) {
+    const link = document.createElement('button'); link.type = 'button'; link.textContent = 'Share link'; link.title = 'Anyone with the link can view this text and draft for seven days. Uses this card’s unlock.';
+    link.addEventListener('click', () => exportAction(async () => copy(current.share_url))); actions.append(link);
+  }
+  article.append(label, text, actions); $('result-grid').replaceChildren(article);
+  const cost = revealCost(round);
+  $('reveal-next').hidden = cost === null; $('reveal-next').disabled = busy;
+  $('reveal-next').textContent = cost === 0 ? 'One more · free' : 'Reveal another · 1 token';
+  $('reveal-note').textContent = cost === null ? 'All five drafts revealed.' : cost === 0 ? 'One more reveal is on us.' : `${5 - round.revealed} still deleted. 1 demo token per reveal.`;
+  $('locked-lanes').replaceChildren();
+  if (cost !== null) {
+    const p = document.createElement('p'); p.textContent = 'Still deleted:'; $('locked-lanes').append(p);
+    round.payload.results.slice(round.revealed).forEach(item => { const tag = document.createElement('span'); tag.textContent = item.lane_display; $('locked-lanes').append(tag); });
+  }
+}
+function showRound(nextRound) { round = nextRound; $('results').hidden = false; selectResult(round.selected); }
+$('reveal-next').addEventListener('click', async () => {
+  const target = round, cost = revealCost(target); if (busy || cost === null) return;
+  if (cost && !await openTokens('reveal')) return;
+  if (target !== round || busy) return;
+  try { revealNext(target, wallet); updateWallet(); selectResult(target.selected); $('result-grid').scrollIntoView({behavior:'smooth', block:'center'}); }
+  catch (err) { notify(err.message); }
+});
+function example(key) {
+  if (busy) return; const ex = examples[key]; $('text').value = ex.text; $('context').value = ex.context; updateCount(); $('error-message').hidden = true; showRound(exampleRound(key));
+}
+function updateCount() { $('char-count').textContent = `${$('text').value.length} / 300`; }
+$('text').addEventListener('input', updateCount);
+document.querySelectorAll('[data-example]').forEach(b => b.addEventListener('click', () => example(b.dataset.example)));
+$('nav-example').addEventListener('click', () => { example('friends'); $('results').scrollIntoView({behavior:'smooth', block:'start'}); });
+document.querySelectorAll('[data-theme]').forEach(b => b.addEventListener('click', () => {
+  theme = b.dataset.theme; document.querySelectorAll('[data-theme]').forEach(x => x.setAttribute('aria-pressed', String(x === b))); render();
+}));
+function setBusy(value) {
+  busy = value; $('generate-button').disabled = value; $('try-again').disabled = value; $('reveal-next').disabled = value;
+  $('generate-button').querySelector('span').textContent = value ? 'What did they delete…' : 'See what they almost sent';
+  $('text').readOnly = value; $('context').disabled = value; $('generation-status').hidden = !value;
+  document.querySelectorAll('[data-example],#nav-example').forEach(b => b.disabled = value); updateExportButtons();
+}
+async function submit(event) {
+  event?.preventDefault(); if (busy) return; const text = $('text').value.trim(); if (!text) { $('text').focus(); return; }
+  if (!$('adult').checked) { $('error-message').textContent = 'Confirm you’re 18+ before revealing a draft.'; $('error-message').hidden = false; $('adult').focus(); return; }
+  try { localStorage.setItem('adult_shock_ok', '1'); } catch {}
+  $('consent-row').hidden = true; $('error-message').hidden = true;
+  const cacheKey = JSON.stringify([text.normalize('NFKC').toLowerCase().replace(/\s+/g, ' '), $('context').value]);
+  if (rounds.has(cacheKey)) { showRound(rounds.get(cacheKey)); $('results').scrollIntoView({behavior:'smooth', block:'start'}); return; }
+  $('results').hidden = true; setBusy(true); $('status-copy').textContent = 'Typing something inadvisable…';
+  const progress = setTimeout(() => $('status-copy').textContent = 'Still making questionable choices…', 3000);
+  const progress2 = setTimeout(() => $('status-copy').textContent = 'The writer is taking a moment…', 9000);
+  request = new AbortController(); const timeout = setTimeout(() => request.abort(), 35000);
+  try {
+    const res = await fetch('/api/generate', {method:'POST', headers:{'Content-Type':'application/json'}, body:JSON.stringify({text, context_hint:$('context').value, platform_format:theme === 'slack' ? 'slack' : 'imessage'}), signal:request.signal});
+    const payload = await res.json();
+    if (!res.ok || payload.status === 'error') throw new Error(payload.error || 'The writing room is unavailable. Try again.');
+    if (payload.status === 'sensitive' || payload.status === 'blocked') throw new Error(payload.status === 'sensitive' ? 'This sounds serious, so we’re leaving comedy out of it. Check in with someone you trust. If someone is in immediate danger, contact local emergency services.' : 'This text is outside the room’s boundaries. Try an everyday social situation.');
+    if (payload.status !== 'success') throw new Error('The room returned an incomplete round. Please try again.');
+    const nextRound = createRound(payload); rounds.set(cacheKey, nextRound); showRound(nextRound);
+    $('results').focus({preventScroll:true}); $('results').scrollIntoView({behavior:'smooth', block:'start'});
+  } catch (err) { $('error-message').textContent = err.name === 'AbortError' ? 'That took too long. Please try again.' : err.message; $('error-message').hidden = false; }
+  finally { clearTimeout(timeout); clearTimeout(progress); clearTimeout(progress2); setBusy(false); request = null; }
+}
+$('generator').addEventListener('submit', submit);
+$('try-again').addEventListener('click', () => { $('text').focus(); $('text').select(); $('generator').scrollIntoView({behavior:'smooth', block:'center'}); });
+async function authorizeCard(target, card) {
+  if (cardCost(target, card.id) && !await openTokens('card')) return false;
+  if (target !== round || current.id !== card.id || busy) return false;
+  unlockCard(target, wallet, card.id); updateWallet(); updateCardCost(); return true;
+}
+async function exportAction(action) {
+  if (exportBusy || busy) return; exportBusy = true; updateExportButtons(); const target = round, card = {...current};
+  try { if (await authorizeCard(target, card)) await action(); }
+  catch (err) { if (err.name !== 'AbortError') notify(err.message || 'Could not export this card. Try again.'); }
+  finally { exportBusy = false; updateExportButtons(); }
+}
+$('save-image').addEventListener('click', () => { const file = imageFile; if (file) exportAction(() => { download(file, file.name); notify('Saved. This card stays unlocked.'); }); });
+$('share-image').addEventListener('click', () => {
+  const file = imageFile; if (!file) return;
+  exportAction(async () => {
+    try { if (navigator.canShare?.({files:[file]})) await navigator.share({files:[file], title:'Almost Sent'}); else { download(file, file.name); notify('Image saved. Upload it to your story.'); } }
+    catch (err) { if (err.name !== 'AbortError') { download(file, file.name); notify('Sharing wasn’t available, so the image was saved.'); } }
+  });
+});
+$('export-video').addEventListener('click', async () => {
+  if (exportBusy || busy) return; exportBusy = true; updateExportButtons();
+  $('export-status').textContent = 'Preparing the 4-second video…'; const card = {...current}, selectedTheme = theme, version = renderVersion, target = round;
+  try {
+    const blob = await recordVideo(card, selectedTheme, p => { $('export-status').textContent = `Rendering the video… ${Math.round(p * 100)}%`; });
+    if (version !== renderVersion || target !== round) { $('export-status').textContent = 'The draft changed. Export the current card when you’re ready.'; return; }
+    if (!await authorizeCard(target, card)) { $('export-status').textContent = 'Export canceled. No tokens used.'; return; }
+    resetVideo(); const ext = blob.type.includes('mp4') ? 'mp4' : 'webm'; videoFile = new File([blob], `almost-sent.${ext}`, {type:blob.type}); videoURL = URL.createObjectURL(blob);
+    $('video-download').href = videoURL; $('video-download').download = videoFile.name; $('video-download').textContent = `Download ${ext.toUpperCase()}`; $('video-ready').hidden = false;
+    $('share-video').hidden = !navigator.canShare?.({files:[videoFile]}); $('export-status').textContent = ext === 'mp4' ? 'Video ready. Re-exports are included.' : 'Video ready as WebM. This card’s image export is included too.';
+  } catch (err) { $('export-status').textContent = err.message; }
+  finally { exportBusy = false; updateExportButtons(); }
+});
+$('share-video').addEventListener('click', async () => { if (!videoFile) return; try { await navigator.share({files:[videoFile], title:'Almost Sent'}); } catch (err) { if (err.name !== 'AbortError') notify('Use Download video to save it instead.'); } });
+window.addEventListener('pagehide', () => { request?.abort(); if (videoURL) URL.revokeObjectURL(videoURL); });
+updateWallet(); selectResult(0);

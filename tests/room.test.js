@@ -10,14 +10,14 @@ const drafts=[
   {lane:'gross',text:"i'm taking a shit and calling it a consultation"},
   {lane:'roast',text:'your promotion was a fucking clerical error'},
   {lane:'shock',text:"i've had food poisoning with better follow-up"},
-  {lane:'raunchy',text:'my vibrator has a warmer personality'},
+  {lane:'raunchy',text:'my fucking vibrator has a warmer personality'},
   {lane:'deranged',text:'the office printer is my emergency contact'}
 ];
 function fakeRoom(value={safety:'clear',drafts}){const calls=[];return {calls,call:async args=>{calls.push(args);return {value,model:'test-model'};}};}
-test('one generation call returns three drafts without a judge, editor or invented scores',async()=>{
+test('one generation call returns five drafts without a judge, editor or invented scores',async()=>{
   const mock=fakeRoom(),r=await generate(sample,{key:'test',call:mock.call});
-  assert.equal(mock.calls.length,1);assert.equal(mock.calls[0].stage,'generate');assert.equal(r.results.length,3);assert.equal(r.model_calls,1);assert.equal(r.candidate_count,5);
-  assert.equal(r.results[0].unsent_text,drafts[0].text);assert.equal(r.engine_version,'shock-direct-v2');assert.equal(r.results[0].shareability_score,undefined);assert.equal(r.results[0].explanation,undefined);
+  assert.equal(mock.calls.length,1);assert.equal(mock.calls[0].stage,'generate');assert.equal(r.results.length,5);assert.equal(r.model_calls,1);assert.equal(r.candidate_count,5);
+  assert.equal(r.results[0].unsent_text,drafts[0].text);assert.equal(r.engine_version,'shock-direct-v3');assert.equal(r.results[0].shareability_score,undefined);assert.equal(r.results[0].explanation,undefined);
 });
 test('request validation rejects malformed options and masks contacts before generation',()=>{
   assert.throws(()=>validateRequest({text:'a'.repeat(301)}));assert.throws(()=>validateRequest({text:'x',context_hint:'__proto__'}));assert.throws(()=>validateRequest({text:[]}));
@@ -27,8 +27,8 @@ test('input crisis checks and the generation safety classification still stop ou
   let called=false;const r=await generate(validateRequest({text:'i want to kill myself'}),{key:'test',call:()=>{called=true;}});assert.equal(r.status,'sensitive');assert.equal(called,false);
   const m=fakeRoom({safety:'crisis',drafts});const s=await generate(sample,{key:'test',call:m.call});assert.equal(s.status,'sensitive');assert.equal(s.results.length,0);assert.equal(m.calls.length,1);
 });
-test('missing safety or fewer than three valid candidates fail instead of returning sample copy',async()=>{
-  for(const value of [{drafts},{safety:'clear',drafts:[]},{safety:'clear',drafts:[drafts[0],drafts[0],drafts[0]]}])await assert.rejects(generate(sample,{key:'test',call:fakeRoom(value).call}));
+test('missing safety or fewer than five valid candidates fail instead of returning sample copy',async()=>{
+  for(const value of [{drafts},{safety:'clear',drafts:[]},{safety:'clear',drafts:drafts.slice(0,4)},{safety:'clear',drafts:[drafts[0],drafts[0],drafts[0]]}])await assert.rejects(generate(sample,{key:'test',call:fakeRoom(value).call}));
 });
 test('deadline stops a provider transport that ignores cancellation',async()=>{
   const started=Date.now();await assert.rejects(generate(sample,{key:'test',budgetMs:20,call:()=>new Promise(()=>{})}),/pipeline_timeout/);assert.ok(Date.now()-started<250);
@@ -39,7 +39,7 @@ test('structural selection removes unknown lanes, copied input, repetitions and 
   assert.equal(selectCandidates([drafts[0],{lane:'roast',text:drafts[0].text+'!'}],sample.text).length,1);
 });
 test('profanity is preserved and brevity is enforced without rewriting the punchline',()=>{
-  assert.equal(cleanText('You FUCKING kidding me!!!'),'you fucking kidding me');assert.equal(validDraft('fuck that'),true);assert.equal(validDraft('word '.repeat(19)),false);assert.equal(validDraft('email me at john@example.com'),false);
+  assert.equal(cleanText('You FUCKING kidding me!!!'),'you fucking kidding me!!!');assert.equal(cleanText('No, FUCK that. I’m out!'), 'no, fuck that. i’m out!');assert.equal(validDraft('fuck that'),true);assert.equal(validDraft('word '.repeat(19)),false);assert.equal(validDraft('email me at john@example.com'),false);
 });
 test('signed public cards reject tampering and expiration and do not carry contacts',()=>{
   const now=1000000,token=signCard({sent:'hi john@example.com',draft:'not today',lane:'Deadpan'},'test-key',now);assert.equal(verifyCard(token,'test-key',now).sent,'hi [email]');assert.equal(verifyCard(token+'x','test-key',now),null);assert.equal(verifyCard(token,'wrong',now),null);assert.equal(verifyCard(token,'test-key',now+8*86400000),null);assert.equal(escapeHTML('<script>"&'), '&lt;script&gt;&quot;&amp;');
@@ -50,7 +50,7 @@ test('provider uses only final assistant content and propagates cancellation',as
 test('API handles invalid input, hostile origins, provider errors and successful contract',async()=>{
   const respond=()=>({headers:{},statusCode:200,setHeader(k,v){this.headers[k]=v;},status(n){this.statusCode=n;return this;},json(v){this.body=v;return this;},end(){}});
   const req={method:'POST',headers:{host:'localhost:3000',origin:'http://localhost:3000','x-forwarded-for':'api-test'},body:{text:'hello'}};
-  let res=respond();await createHandler(async()=>({status:'success',results:LANES.slice(0,3).map(l=>({id:l.id,lane_display:l.display,unsent_text:'some original draft'})),latency_ms:5}))(req,res);assert.equal(res.statusCode,200);assert.equal(res.body.results.length,3);assert.equal(res.headers['Cache-Control'],'no-store');
+  let res=respond();await createHandler(async()=>({status:'success',results:LANES.map(l=>({id:l.id,lane_display:l.display,unsent_text:'some original draft'})),latency_ms:5}))(req,res);assert.equal(res.statusCode,200);assert.equal(res.body.results.length,5);assert.equal(res.headers['Cache-Control'],'no-store');
   res=respond();await createHandler()({...req,headers:{...req.headers,origin:'https://attacker.invalid'}},res);assert.equal(res.statusCode,403);
   res=respond();await createHandler()({...req,body:'invalid json'},res);assert.equal(res.statusCode,400);
   res=respond();await createHandler(async()=>{throw Error('private credential detail')})(req,res);assert.equal(res.statusCode,503);assert.ok(!JSON.stringify(res.body).includes('credential'));
@@ -69,4 +69,11 @@ test('public share HTML escapes user-controlled text and OG is a real 1200×630 
     let png;await require('../api/og')({query:{token}},{setHeader(){},status(){return this;},send(b){png=b;}});
     assert.ok(Buffer.isBuffer(png));assert.equal(png.toString('hex',0,8),'89504e470d0a1a0a');assert.equal(png.readUInt32BE(16),1200);assert.equal(png.readUInt32BE(20),630);
   } finally {if(previous===undefined)delete process.env.SHARE_SIGNING_SECRET;else process.env.SHARE_SIGNING_SECRET=previous;}
+});
+
+test('a successful round requires profanity in the lead and at least three lanes', async () => {
+  const tame = drafts.map(d => ({...d, text:d.text.replace(/shit|fucking/g, 'darn')}));
+  await assert.rejects(generate(sample, {key:'test',call:fakeRoom({safety:'clear',drafts:tame}).call}), /missing_profanity/);
+  const ordered = [drafts[2],drafts[0],drafts[1],drafts[3],drafts[4]];
+  await assert.rejects(generate(sample, {key:'test',call:fakeRoom({safety:'clear',drafts:ordered}).call}), /missing_profanity/);
 });
