@@ -14,6 +14,8 @@ Owner direction, December 18, 2026: **shock and awe**. The intended reaction is 
 
 No model can guarantee a particular emotional reaction on every request. The product objective is a consistently high share-worthy rate, measured by real ratings and sharing—not model self-scores. An HTTP 200, passing tests or more profanity does not establish that the joke works.
 
+Three owner-written examples from the project conversation are now supplied as tone references in `lib/room/taste-examples.json`. They are user-provided targets, not claims of validated audience response.
+
 Calibration examples must include the exact original text, exact generated draft, model/prompt version, human reaction and share/no-share decision. Store genuinely owner-approved examples separately from generated candidates and illustrative website samples. Do not label samples as approved without that feedback. The previously saved rating exports contain rating labels but omit the actual generated drafts, so they cannot serve as a reliable few-shot corpus by themselves.
 
 Future model and prompt experiments should hold this creative direction fixed. Change one variable and retain all first-attempt outputs, including failures. A later redesign should not silently replace shock with subtle humor.
