@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="robots" content="noindex,nofollow"><meta name="referrer" content="no-referrer">
+  <title>Almost Sent · Shock test</title>
+  <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="./review.css"><script type="module" src="./app.mjs"></script>
+</head>
+<body>
+  <header><a class="brand" href="/">almost sent<span>.</span></a><span class="badge">OWNER REVIEW · 18+</span></header>
+  <main>
+    <p class="eyebrow">THE SHOCK TEST</p><h1>Would you show<br>someone <em>this?</em></h1>
+    <p class="intro">25 fresh texts. The first result the app actually returned. No picked favorites, no rerolls, no AI quality scores.</p>
+    <p class="intro">Rate the impact and whether you’d share it. We’re testing shock, disgust and embarrassment—not just a laugh.</p>
+    <p id="load-status" role="status">Loading the batch…</p>
+    <section id="review" hidden aria-label="Rate the first result">
+      <div class="progress-row"><span id="case-count"></span><span id="rated-count"></span></div>
+      <progress id="progress" max="25" value="0" aria-label="Rating progress"></progress>
+      <div class="case-nav"><label for="case-select">Jump to a text</label><select id="case-select"></select></div>
+      <article class="draft-card" tabindex="-1" id="draft-card">
+        <p class="label">THEY SENT</p><p id="sent-text" class="sent"></p>
+        <p class="label coral">THEY ALMOST SENT</p><p id="draft-text" class="draft"></p>
+        <p id="failed-result" class="failure" hidden></p>
+      </article>
+      <div id="rating-controls">
+        <fieldset><legend>Did it get a reaction?</legend><div class="choices impact" id="impact-options"></div></fieldset>
+        <fieldset><legend>Would you screenshot or share this?</legend><div class="choices" id="share-options"></div></fieldset>
+        <fieldset><legend>What reaction? <span>Optional</span></legend><div class="choices chips" id="reaction-options"></div></fieldset>
+        <fieldset><legend>What missed? <span>Optional</span></legend><div class="choices chips" id="flag-options"></div></fieldset>
+        <label class="notes-label" for="notes">Your edit or note <span>Optional</span></label>
+        <textarea id="notes" rows="2" maxlength="2000" placeholder="Keep the setup, cut the last insult…"></textarea>
+        <button type="button" id="clear-rating">Clear this rating</button>
+      </div>
+      <div class="navigation"><button type="button" id="previous">← Previous</button><button type="button" class="primary" id="next">Next →</button></div>
+      <p id="save-status" role="status" aria-live="polite"></p>
+      <details><summary>About this batch</summary><p id="batch-info"></p><p>Only the first reveal is being rated. Every returned candidate and failed request is retained in the batch. A failed request stays visible and does not count as a rated joke.</p><p>Ratings stay in this browser. Export anytime—even after only a few ratings—and send the file back in chat. Nothing is uploaded automatically.</p></details>
+      <section class="export-panel" aria-labelledby="export-title"><h2 id="export-title">Send back what you’ve rated.</h2><p>The export includes the original text, exact result, version, and your ratings together.</p><div class="export-actions"><button type="button" class="primary" id="export-json">Export ratings · JSON</button><button type="button" id="export-csv">CSV</button><button type="button" id="copy-ratings">Copy for chat</button></div><textarea id="copy-fallback" aria-label="Ratings to copy" rows="8" readonly hidden></textarea></section>
+    </section>
+  </main>
+  <footer>Fictional adult comedy. Rate it bluntly.</footer>
+</body>
+</html>
