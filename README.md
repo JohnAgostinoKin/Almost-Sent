@@ -2,7 +2,7 @@
 
 ## Current rebuild (December 2026)
 
-The app generates five short, outrageous fictional discarded drafts through one generation call, showing the strongest first. One more reveal is free; the remaining three use demo tokens. Shock, roast, gross, deranged and raunchy comedy are the fixed creative direction. There is no separate comedy judge or editor. Story images, browser video export and signed share cards remain. See the [creative contract](docs/product-direction.md).
+The app generates five short, outrageous fictional discarded drafts through one generation call plus a sender-perspective check, showing the strongest profane result first. One more reveal is free; the remaining three use demo tokens. Shock, roast, gross, deranged and raunchy comedy are the fixed creative direction. There is no comedy judge or tone editor. All five drafts must pass the original-sender check; failed roles get one targeted repair and recheck before any reveal. Story images, browser video export and signed share cards remain. See the [creative contract](docs/product-direction.md).
 
 Start here: [rebuild architecture, configuration and limitations](docs/rebuild.md).
 

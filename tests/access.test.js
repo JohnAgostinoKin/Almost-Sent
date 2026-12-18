@@ -1,6 +1,6 @@
 const {test} = require('node:test');
 const assert = require('node:assert/strict');
-const payload = {results:['shock','roast','gross','deranged','raunchy'].map((lane,i) => ({id:`draft-${i}`,lane}))};
+const payload = {perspective_contract:'original_sender_before_sent_message_v1',results:['shock','roast','gross','deranged','raunchy'].map((lane,i) => ({id:`draft-${i}`,lane,speaker_role:'original_sender',perspective_checked:true}))};
 
 test('two reveals are free, the remaining three debit exactly once, and an empty wallet cannot reveal', async () => {
   const {createRound,revealCost,revealNext} = await import('../assets/access.mjs');
@@ -36,4 +36,12 @@ test('new texts have independent allowances and incomplete rounds are rejected',
   assert.equal(b.revealed,1);assert.equal(cardCost(b,'draft-0'),0);
   assert.throws(() => createRound({results:payload.results.slice(0,3)}));
   assert.throws(() => createRound({results:Array(5).fill(payload.results[0])}));
+});
+
+test('unverified old rounds or one wrong speaker cannot be revealed or charged', async () => {
+  const {createRound}=await import('../assets/access.mjs');
+  assert.throws(()=>createRound({...payload,perspective_contract:undefined}));
+  assert.throws(()=>createRound({...payload,results:payload.results.map((d,i)=>i===1?{...d,speaker_role:'recipient'}:d)}));
+  assert.throws(()=>createRound({...payload,results:payload.results.map((d,i)=>i===4?{...d,perspective_checked:false}:d)}));
+  assert.equal(createRound(payload).revealed,1);
 });

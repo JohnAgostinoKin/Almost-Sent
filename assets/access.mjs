@@ -2,6 +2,7 @@
 export const INITIAL_DEMO_TOKENS = 5;
 export function createRound(payload, isExample = false) {
   if (!Array.isArray(payload.results) || payload.results.length !== 5 || new Set(payload.results.map(r => r.lane)).size !== 5) throw new Error('The room returned an incomplete round. Please try again.');
+  if (!isExample && (payload.perspective_contract !== 'original_sender_before_sent_message_v1' || payload.results.some(r => r.speaker_role !== 'original_sender' || r.perspective_checked !== true))) throw new Error('These drafts need a fresh sender check. Generate this text again.');
   return {payload, isExample, revealed:1, selected:0, cards:new Set()};
 }
 export function revealCost(round) { return round.revealed >= round.payload.results.length ? null : round.revealed < 2 ? 0 : 1; }

@@ -4,9 +4,9 @@ Owner direction, December 18, 2026: **shock and awe**. The intended reaction is 
 
 - Short, outrageous adult comedy: shock, savage roasts, gross-out humor, deranged thoughts and raunchy innuendo.
 - Aim for 4–12 words. Hard ceiling: 18. One turn, then stop. No explanatory tail or extra insult after the payoff.
-- Preserve the product format: original polite text → fictional draft the same sender deleted. A reply to that sender is a format error.
+- Preserve the product format: original polite text → fictional draft the same sender deleted. A reply to that sender is a blocking format error, in every reveal slot. All five candidates are independent alternatives from the original sender before the sent text existed, never alternating turns. Preserve who asks, answers, apologizes, receives an apology, gives a birthday wish, and receives it.
 - The prompt requires uncensored profanity in the lead draft and at least three of the five candidates. Code leads with the highest-ranked profane option, preserving the remaining order; it does not rewrite a joke or reject a complete round for missing the three-of-five target. Politeness, psychological insight and aesthetic polish are not quality goals for the joke.
-- A separate model must not rewrite or score away the impact. There is no comedy judge or punch-up-editor call in the live route.
+- There is no comedy judge or punch-up editor. A narrow perspective check verifies all five candidates against the original sender and same moment before sending. It can trigger one targeted rewrite only for role errors, followed by a recheck; it does not score taste or polish approved drafts.
 - Structural checks catch invalid payloads, copied input, excessive length, unknown lanes, repeated candidates and contact details. Existing content boundaries and crisis handling remain separate from taste.
 - Keep the new interface, card styles, signed share links and video exports.
 - The viewer is surprised by what **they** might have deleted. Hero, input, cards and buttons must use that perspective, never congratulate the viewer for their own restraint.

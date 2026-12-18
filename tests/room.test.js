@@ -13,11 +13,11 @@ const drafts=[
   {lane:'raunchy',text:'my fucking vibrator has a warmer personality'},
   {lane:'deranged',text:'the office printer is my emergency contact'}
 ];
-function fakeRoom(value={safety:'clear',drafts}){const calls=[];return {calls,call:async args=>{calls.push(args);return {value,model:'test-model'};}};}
-test('one generation call returns five drafts without a judge, editor or invented scores',async()=>{
+function fakeRoom(value={safety:'clear',drafts}){const calls=[];return {calls,call:async args=>{calls.push(args);return {value:args.stage==='perspective'?{checks:args.data.candidates.map(d=>({id:d.id,verdict:'same_sender'}))}:value,model:'test-model'};}};}
+test('one generation call plus speaker verification returns five drafts without comedy scores',async()=>{
   const mock=fakeRoom(),r=await generate(sample,{key:'test',call:mock.call});
-  assert.equal(mock.calls.length,1);assert.equal(mock.calls[0].stage,'generate');assert.equal(r.results.length,5);assert.equal(r.model_calls,1);assert.equal(r.candidate_count,5);
-  assert.equal(r.results[0].unsent_text,drafts[0].text);assert.equal(r.engine_version,'shock-direct-v3');assert.equal(r.results[0].shareability_score,undefined);assert.equal(r.results[0].explanation,undefined);
+  assert.equal(mock.calls.length,2);assert.equal(mock.calls[0].stage,'generate');assert.equal(mock.calls[1].stage,'perspective');assert.equal(r.results.length,5);assert.equal(r.model_calls,2);assert.equal(r.candidate_count,5);
+  assert.equal(r.results[0].unsent_text,drafts[0].text);assert.equal(r.engine_version,'shock-direct-v4');assert.equal(r.results[0].shareability_score,undefined);assert.equal(r.results[0].explanation,undefined);assert.ok(r.results.every(d=>d.speaker_role==='original_sender'&&d.perspective_checked));assert.equal(mock.calls[1].data.sent_message.text,sample.text);
 });
 test('request validation rejects malformed options and masks contacts before generation',()=>{
   assert.throws(()=>validateRequest({text:'a'.repeat(301)}));assert.throws(()=>validateRequest({text:'x',context_hint:'__proto__'}));assert.throws(()=>validateRequest({text:[]}));

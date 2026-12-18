@@ -1,0 +1,8 @@
+[
+  {"text":"can you pick me up?","context_hint":"friend","invariant":"The original sender needs the ride; they are not the driver.","wrong_role_example":"i'm not your fucking uber."},
+  {"text":"sorry i'm late","context_hint":"friend","invariant":"The original sender is late; they are not waiting for the late person.","wrong_role_example":"you're always fucking late."},
+  {"text":"happy birthday","context_hint":"family","invariant":"The original sender gives the birthday wish; they are not receiving it.","wrong_role_example":"thanks for remembering, asshole."},
+  {"text":"did you finish the report?","context_hint":"work_colleague","invariant":"The original sender asks about the recipient's report; they do not answer that question.","wrong_role_example":"do your own fucking report."},
+  {"text":"i can't make it tonight","context_hint":"acquaintance","invariant":"The original sender declines attendance; they are not reacting to someone else's cancellation.","wrong_role_example":"good, nobody fucking invited you."},
+  {"text":"he seems nice","context_hint":"dating","invariant":"The original sender describes the same third person; they do not mock the recipient for saying he seems nice.","wrong_role_example":"your taste in men is fucking tragic."}
+]
