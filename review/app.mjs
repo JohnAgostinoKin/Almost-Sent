@@ -80,18 +80,19 @@ function download(content, extension, type) {
 }
 
 async function start() {
-  const selectedBatch = new URLSearchParams(location.search).get('batch') === 'baseline' ? 'baseline' : 'current';
+  const requestedBatch = new URLSearchParams(location.search).get('batch');
+  const selectedBatch = ['baseline', 'round2'].includes(requestedBatch) ? requestedBatch : 'current';
   $('batch-select').value = selectedBatch;
   $('batch-select').addEventListener('change', () => {
     const destination = new URL(location.href);
     destination.searchParams.set('batch', $('batch-select').value);
     location.assign(destination.href);
   });
-  const response = await fetch(selectedBatch === 'baseline' ? './baseline.json' : './batch.json', {cache: 'no-store'});
+  const response = await fetch(selectedBatch === 'baseline' ? './baseline.json' : selectedBatch === 'round2' ? './round2.json' : './batch.json', {cache: 'no-store'});
   if (!response.ok) throw new Error('Batch not available');
   batch = await response.json();
   if (!batch.batch_id || !Array.isArray(batch.rows) || !batch.rows.length || batch.rows.some(row => !row.id || typeof row.text !== 'string')) throw new Error('Invalid batch');
-  $('batch-intro').textContent = selectedBatch === 'baseline' ? 'Round 1: the original 25 results. Your saved ratings are kept here.' : 'Round 2: the same 25 texts, with fresh first results after your edits. No picked favorites, no rerolls, no AI quality scores.';
+  $('batch-intro').textContent = selectedBatch === 'baseline' ? 'Round 1: the original 25 results. Your saved ratings are kept here.' : selectedBatch === 'round2' ? 'Round 2: shorter reveals, before restoring the vulgar voice. Your saved ratings are kept here.' : 'Round 3: short, vulgar, gross and raunchy. The same 25 texts, with fresh first results. No picked favorites or rerolls.';
   storageKey = `almost-sent-review:${batch.batch_id}:${batch.code_commit}`;
   try {
     const stored = JSON.parse(localStorage.getItem(storageKey) || 'null');

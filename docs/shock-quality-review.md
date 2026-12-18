@@ -54,3 +54,17 @@ Validation: 32 automated tests passed; preview and production-mode builds passed
 The owner explicitly requested: “Keep them short, but bring back the profanity, grossness, vullgarity, etc”. The v6 brief restores strong profanity naturally inside at least three of five drafts and stronger gross/raunchy lane definitions. The 3–9-word target, hard 14-word maximum, original-sender contract and stop-at-payoff rule remain. A stronger nonprofane reveal is not automatically demoted.
 
 The v5 observation of 25/25 Shock leads motivated separating writing order from reveal order. The writer receives shuffled lane order, produces all five, and supplies an explicit complete ranking. Code validates a strict five-lane permutation before role checks, then orders the verified/repaired candidates with that ranking. A chosen lead cannot bypass sender repair. There is no new model, taste judge or generation retry. A ranking does not prove quality; live output and owner ratings must assess it.
+
+### v6 first-attempt live verification
+
+Source commit `10438a0c5d46ecd9fc6d6fa8a4d60627f594e734`, unchanged writer `google/gemini-3.8-flash`. Round 3 used the same 25 inputs once each: 24 successes and 1 provider failure, retained without retry (text-15, `provider_unavailable`). All 120 returned drafts satisfied the 14-word ceiling, five-lane contract and strict explicit reveal permutation, and carry the sender verification marker. These are structural checks, not proof that every semantic judgment is correct.
+
+- Mean first reveal: 8.67 words; maximum first reveal: 13; maximum across all drafts: 14.
+- Profanity by the same word-family regex: 10/24 first reveals, compared with 1/25 in v5. Across all candidates: 34/120, compared with 14/125 in v5. The regex misses some crude bodily vocabulary and is not a taste score.
+- Lead categories: 8 shock, 10 raunchy, 5 gross, 1 roast. No hardcoded category rotation or profanity-based promotion was used.
+- 2/24 successful rounds met the prompt's at-least-three-profane-drafts target. This confirms the direction shifted, not universal adherence.
+- 9 candidates received the existing bounded sender repair; no generation or quality retries were added.
+
+The batch now has shorter, more vulgar output and several leading categories. Shareability and jaw-drop quality still need owner ratings. Original feedback and both prior rounds are retained. The review defaults to Round 3; Round 1 and Round 2 remain selectable with separate saved ratings. Production is unchanged.
+
+Validation: 35 automated tests passed, including strict ranking rejection, a raunchy winner independent of draft array order, and sender repair of a chosen lead. The review tests, preview build, production-mode build exclusion and diff check were rerun for the completed data and three-round review page.

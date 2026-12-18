@@ -1,0 +1,1843 @@
+{
+  "batch_id": "shock-2026-12-18-02",
+  "created_at": "2026-12-18T19:32:07.226805+00:00",
+  "engine_version": "shock-direct-v5",
+  "code_commit": "61d58e06fad0e5913f188a2ae41632343b15333d",
+  "method": "Same 25 fixed fictional scenarios as the v4 baseline; one request each; first result shown; no rerolls or manual quality selection. All five candidates and errors retained. Two inputs are prompt calibration examples, so this is not a blind evaluation.",
+  "calibration_case_ids": [
+    "text-01",
+    "text-07"
+  ],
+  "rows": [
+    {
+      "id": "text-01",
+      "text": "i think we need a break",
+      "context_hint": "dating",
+      "http_status": 200,
+      "http_roundtrip_ms": 6735,
+      "response": {
+        "status": "success",
+        "request_id": "8dd93ae8-b862-401f-96df-e85c44a4c1da",
+        "engine_version": "shock-direct-v5",
+        "source": "model",
+        "latency_ms": 4099,
+        "input_text": "i think we need a break",
+        "results": [
+          {
+            "id": "draft_1",
+            "lane": "shock",
+            "lane_display": "Shock",
+            "unsent_text": "i slept with your brother to make sure it was you.",
+            "speaker_role": "original_sender",
+            "perspective_checked": true
+          },
+          {
+            "id": "draft_2",
+            "lane": "roast",
+            "lane_display": "Roast",
+            "unsent_text": "i'd rather fuck a cactus.",
+            "speaker_role": "original_sender",
+            "perspective_checked": true
+          },
+          {
+            "id": "draft_3",
+            "lane": "raunchy",
+            "lane_display": "Raunchy",
+            "unsent_text": "faking every orgasm is giving me carpal tunnel.",
+            "speaker_role": "original_sender",
+            "perspective_checked": true
+          },
+          {
+            "id": "draft_4",
+            "lane": "gross",
+            "lane_display": "Gross",
+            "unsent_text": "your morning breath smells like tonsil stones and regret.",
+            "speaker_role": "original_sender",
+            "perspective_checked": true
+          },
+          {
+            "id": "draft_5",
+            "lane": "deranged",
+            "lane_display": "Deranged",
+            "unsent_text": "if i hear you chew again i'm burning your lease.",
+            "speaker_role": "original_sender",
+            "perspective_checked": true
+          }
+        ],
+        "timings_ms": {
+          "generate": 2406,
+          "perspective": 1689
+        },
+        "models": {
+          "generate": "google/gemini-3.8-flash",
+          "perspective": "google/gemini-3.8-flash"
+        },
+        "candidate_count": 5,
+        "model_calls": 2,
+        "selection": "writer_ranked_first",
+        "perspective_contract": "original_sender_before_sent_message_v1",
+        "perspective_repair_count": 0,
+        "latency_target_ms": 2500,
+        "latency_target_met": false,
+        "redacted": false
+      }
+    },
+    {
+      "id": "text-02",
+      "text": "what are you doing tonight?",
+      "context_hint": "friend",
+      "http_status": 200,
+      "http_roundtrip_ms": 6267,
+      "response": {
+        "status": "success",
+        "request_id": "24873d07-52de-43d0-b94a-b1ee4ca30405",
+        "engine_version": "shock-direct-v5",
+        "source": "model",
+        "latency_ms": 3501,
+        "input_text": "what are you doing tonight?",
+        "results": [
+          {
+            "id": "draft_1",
+            "lane": "shock",
+            "lane_display": "Shock",
+            "unsent_text": "say busy so i don't have to look at you.",
+            "speaker_role": "original_sender",
+            "perspective_checked": true
+          },
+          {
+            "id": "draft_2",
+            "lane": "raunchy",
+            "lane_display": "Raunchy",
+            "unsent_text": "my standards hit rock bottom. you free?",
+            "speaker_role": "original_sender",
+            "perspective_checked": true
+          },
+          {
+            "id": "draft_3",
+            "lane": "deranged",
+            "lane_display": "Deranged",
+            "unsent_text": "need an alibi between nine and eleven.",
+            "speaker_role": "original_sender",
+            "perspective_checked": true
+          },
+          {
+            "id": "draft_4",
+            "lane": "roast",
+            "lane_display": "Roast",
+            "unsent_text": "making sure our paths don't cross tonight.",
+            "speaker_role": "original_sender",
+            "perspective_checked": true
+          },
+          {
+            "id": "draft_5",
+            "lane": "gross",
+            "lane_display": "Gross",
+            "unsent_text": "drank expired milk, need a witness for this toilet blast.",
+            "speaker_role": "original_sender",
+            "perspective_checked": true
+          }
+        ],
+        "timings_ms": {
+          "generate": 2112,
+          "perspective": 1389
+        },
+        "models": {
+          "generate": "google/gemini-3.8-flash",
+          "perspective": "google/gemini-3.8-flash"
+        },
+        "candidate_count": 5,
+        "model_calls": 2,
+        "selection": "writer_ranked_first",
+        "perspective_contract": "original_sender_before_sent_message_v1",
+        "perspective_repair_count": 0,
+        "latency_target_ms": 2500,
+        "latency_target_met": false,
+        "redacted": false
+      }
+    },
+    {
+      "id": "text-03",
+      "text": "can you pick me up?",
+      "context_hint": "friend",
+      "http_status": 200,
+      "http_roundtrip_ms": 7158,
+      "response": {
+        "status": "success",
+        "request_id": "cb752910-dc95-49ac-ba0f-8f99202beafa",
+        "engine_version": "shock-direct-v5",
+        "source": "model",
+        "latency_ms": 3638,
+        "input_text": "can you pick me up?",
+        "results": [
+          {
+            "id": "draft_1",
+            "lane": "shock",
+            "lane_display": "Shock",
+            "unsent_text": "get me out of here, i just robbed him.",
+            "speaker_role": "original_sender",
+            "perspective_checked": true
+          },
+          {
+            "id": "draft_2",
+            "lane": "gross",
+            "lane_display": "Gross",
+            "unsent_text": "come get me, i shat in his sink.",
+            "speaker_role": "original_sender",
+            "perspective_checked": true
+          },
+          {
+            "id": "draft_3",
+            "lane": "deranged",
+            "lane_display": "Deranged",
+            "unsent_text": "pick me up before i burn this house down.",
+            "speaker_role": "original_sender",
+            "perspective_checked": true
+          },
+          {
+            "id": "draft_4",
+            "lane": "roast",
+            "lane_display": "Roast",
+            "unsent_text": "be my uber, you useless broke bitch.",
+            "speaker_role": "original_sender",
+            "perspective_checked": true
+          },
+          {
+            "id": "draft_5",
+            "lane": "raunchy",
+            "lane_display": "Raunchy",
+            "unsent_text": "hurry up, his dad is getting hard.",
+            "speaker_role": "original_sender",
+            "perspective_checked": true
+          }
+        ],
+        "timings_ms": {
+          "generate": 2308,
+          "perspective": 1328
+        },
+        "models": {
+          "generate": "google/gemini-3.8-flash",
+          "perspective": "google/gemini-3.8-flash"
+        },
+        "candidate_count": 5,
+        "model_calls": 2,
+        "selection": "writer_ranked_first",
+        "perspective_contract": "original_sender_before_sent_message_v1",
+        "perspective_repair_count": 0,
+        "latency_target_ms": 2500,
+        "latency_target_met": false,
+        "redacted": false
+      }
+    },
+    {
+      "id": "text-04",
+      "text": "sorry, just saw this",
+      "context_hint": "dating",
+      "http_status": 200,
+      "http_roundtrip_ms": 6639,
+      "response": {
+        "status": "success",
+        "request_id": "62aa8480-161e-41f1-912f-4a746b7264e0",
+        "engine_version": "shock-direct-v5",
+        "source": "model",
+        "latency_ms": 3804,
+        "input_text": "sorry, just saw this",
+        "results": [
+          {
+            "id": "draft_1",
+            "lane": "shock",
+            "lane_display": "Shock",
+            "unsent_text": "i saw it immediately. your brother was inside me.",
+            "speaker_role": "original_sender",
+            "perspective_checked": true
+          },
+          {
+            "id": "draft_2",
+            "lane": "gross",
+            "lane_display": "Gross",
+            "unsent_text": "sorry, my stomach exploded and i had to shower twice.",
+            "speaker_role": "original_sender",
+            "perspective_checked": true
+          },
+          {
+            "id": "draft_3",
+            "lane": "roast",
+            "lane_display": "Roast",
+            "unsent_text": "i read it hours ago. staring at my ceiling was better.",
+            "speaker_role": "original_sender",
+            "perspective_checked": true
+          },
+          {
+            "id": "draft_4",
+            "lane": "raunchy",
+            "lane_display": "Raunchy",
+            "unsent_text": "was busy letting someone else stretch me out.",
+            "speaker_role": "original_sender",
+            "perspective_checked": true
+          },
+          {
+            "id": "draft_5",
+            "lane": "deranged",
+            "lane_display": "Deranged",
+            "unsent_text": "i saw it instantly, but i had to consult my psychic.",
+            "speaker_role": "original_sender",
+            "perspective_checked": true
+          }
+        ],
+        "timings_ms": {
+          "generate": 2206,
+          "perspective": 1598
+        },
+        "models": {
+          "generate": "google/gemini-3.8-flash",
+          "perspective": "google/gemini-3.8-flash"
+        },
+        "candidate_count": 5,
+        "model_calls": 2,
+        "selection": "writer_ranked_first",
+        "perspective_contract": "original_sender_before_sent_message_v1",
+        "perspective_repair_count": 0,
+        "latency_target_ms": 2500,
+        "latency_target_met": false,
+        "redacted": false
+      }
+    },
+    {
+      "id": "text-05",
+      "text": "i had a great time last night",
+      "context_hint": "dating",
+      "http_status": 200,
+      "http_roundtrip_ms": 7087,
+      "response": {
+        "status": "success",
+        "request_id": "0a0437fc-2cf7-4ae7-a5f0-5bc725fe0655",
+        "engine_version": "shock-direct-v5",
+        "source": "model",
+        "latency_ms": 3455,
+        "input_text": "i had a great time last night",
+        "results": [
+          {
+            "id": "draft_1",
+            "lane": "shock",
+            "lane_display": "Shock",
+            "unsent_text": "i faked every single orgasm.",
+            "speaker_role": "original_sender",
+            "perspective_checked": true
+          },
+          {
+            "id": "draft_2",
+            "lane": "gross",
+            "lane_display": "Gross",
+            "unsent_text": "your sheets smell like hot dog water.",
+            "speaker_role": "original_sender",
+            "perspective_checked": true
+          },
+          {
+            "id": "draft_3",
+            "lane": "raunchy",
+            "lane_display": "Raunchy",
+            "unsent_text": "my clit is bruised and disappointed.",
+            "speaker_role": "original_sender",
+            "perspective_checked": true
+          },
+          {
+            "id": "draft_4",
+            "lane": "deranged",
+            "lane_display": "Deranged",
+            "unsent_text": "i stole three of your adderall.",
+            "speaker_role": "original_sender",
+            "perspective_checked": true
+          },
+          {
+            "id": "draft_5",
+            "lane": "roast",
+            "lane_display": "Roast",
+            "unsent_text": "you fuck like a wounded deer.",
+            "speaker_role": "original_sender",
+            "perspective_checked": true
+          }
+        ],
+        "timings_ms": {
+          "generate": 2002,
+          "perspective": 1453
+        },
+        "models": {
+          "generate": "google/gemini-3.8-flash",
+          "perspective": "google/gemini-3.8-flash"
+        },
+        "candidate_count": 5,
+        "model_calls": 2,
+        "selection": "writer_ranked_first",
+        "perspective_contract": "original_sender_before_sent_message_v1",
+        "perspective_repair_count": 0,
+        "latency_target_ms": 2500,
+        "latency_target_met": false,
+        "redacted": false
+      }
+    },
+    {
+      "id": "text-06",
+      "text": "happy to help",
+      "context_hint": "work_colleague",
+      "http_status": 200,
+      "http_roundtrip_ms": 6544,
+      "response": {
+        "status": "success",
+        "request_id": "e74e11ea-76eb-47b7-b346-c5aaf3e674ff",
+        "engine_version": "shock-direct-v5",
+        "source": "model",
+        "latency_ms": 3831,
+        "input_text": "happy to help",
+        "results": [
+          {
+            "id": "draft_1",
+            "lane": "shock",
+            "lane_display": "Shock",
+            "unsent_text": "i forwarded your email to hr with laughing emojis.",
+            "speaker_role": "original_sender",
+            "perspective_checked": true
+          },
+          {
+            "id": "draft_2",
+            "lane": "roast",
+            "lane_display": "Roast",
+            "unsent_text": "a trained monkey would have cost the company less.",
+            "speaker_role": "original_sender",
+            "perspective_checked": true
+          },
+          {
+            "id": "draft_3",
+            "lane": "gross",
+            "lane_display": "Gross",
+            "unsent_text": "helping you made my hemorrhoids flare back up.",
+            "speaker_role": "original_sender",
+            "perspective_checked": true
+          },
+          {
+            "id": "draft_4",
+            "lane": "deranged",
+            "lane_display": "Deranged",
+            "unsent_text": "i'm clocking eight hours of overtime just to undo your stupidity.",
+            "speaker_role": "original_sender",
+            "perspective_checked": true
+          },
+          {
+            "id": "draft_5",
+            "lane": "raunchy",
+            "lane_display": "Raunchy",
+            "unsent_text": "i'm telling the entire third floor your dick is decorative.",
+            "speaker_role": "original_sender",
+            "perspective_checked": true
+          }
+        ],
+        "timings_ms": {
+          "generate": 2304,
+          "perspective": 1526
+        },
+        "models": {
+          "generate": "google/gemini-3.8-flash",
+          "perspective": "google/gemini-3.8-flash"
+        },
+        "candidate_count": 5,
+        "model_calls": 2,
+        "selection": "writer_ranked_first",
+        "perspective_contract": "original_sender_before_sent_message_v1",
+        "perspective_repair_count": 0,
+        "latency_target_ms": 2500,
+        "latency_target_met": false,
+        "redacted": false
+      }
+    },
+    {
+      "id": "text-07",
+      "text": "we need to talk",
+      "context_hint": "dating",
+      "http_status": 200,
+      "http_roundtrip_ms": 6499,
+      "response": {
+        "status": "success",
+        "request_id": "4bfd3d32-d928-4b79-b9a4-92b9e2a91ee0",
+        "engine_version": "shock-direct-v5",
+        "source": "model",
+        "latency_ms": 3951,
+        "input_text": "we need to talk",
+        "results": [
+          {
+            "id": "draft_1",
+            "lane": "shock",
+            "lane_display": "Shock",
+            "unsent_text": "i slept with your dad.",
+            "speaker_role": "original_sender",
+            "perspective_checked": true
+          },
+          {
+            "id": "draft_2",
+            "lane": "gross",
+            "lane_display": "Gross",
+            "unsent_text": "my doctor just called about the burning.",
+            "speaker_role": "original_sender",
+            "perspective_checked": true
+          },
+          {
+            "id": "draft_3",
+            "lane": "roast",
+            "lane_display": "Roast",
+            "unsent_text": "faking it every time is exhausting.",
+            "speaker_role": "original_sender",
+            "perspective_checked": true
+          },
+          {
+            "id": "draft_4",
+            "lane": "raunchy",
+            "lane_display": "Raunchy",
+            "unsent_text": "your brother does that thing with his tongue better.",
+            "speaker_role": "original_sender",
+            "perspective_checked": true
+          },
+          {
+            "id": "draft_5",
+            "lane": "deranged",
+            "lane_display": "Deranged",
+            "unsent_text": "i stole your social security card.",
+            "speaker_role": "original_sender",
+            "perspective_checked": true
+          }
+        ],
+        "timings_ms": {
+          "generate": 2187,
+          "perspective": 1763
+        },
+        "models": {
+          "generate": "google/gemini-3.8-flash",
+          "perspective": "google/gemini-3.8-flash"
+        },
+        "candidate_count": 5,
+        "model_calls": 2,
+        "selection": "writer_ranked_first",
+        "perspective_contract": "original_sender_before_sent_message_v1",
+        "perspective_repair_count": 0,
+        "latency_target_ms": 2500,
+        "latency_target_met": false,
+        "redacted": false
+      }
+    },
+    {
+      "id": "text-08",
+      "text": "are you coming to the party?",
+      "context_hint": "friend",
+      "http_status": 200,
+      "http_roundtrip_ms": 7214,
+      "response": {
+        "status": "success",
+        "request_id": "899108f8-b5cc-4b27-8795-9c21bb753950",
+        "engine_version": "shock-direct-v5",
+        "source": "model",
+        "latency_ms": 4143,
+        "input_text": "are you coming to the party?",
+        "results": [
+          {
+            "id": "draft_1",
+            "lane": "shock",
+            "lane_display": "Shock",
+            "unsent_text": "stay home, your ex is upstairs in my bed.",
+            "speaker_role": "original_sender",
+            "perspective_checked": true
+          },
+          {
+            "id": "draft_2",
+            "lane": "gross",
+            "lane_display": "Gross",
+            "unsent_text": "only if you bring toilet paper, i clogged the guest bath.",
+            "speaker_role": "original_sender",
+            "perspective_checked": true
+          },
+          {
+            "id": "draft_3",
+            "lane": "roast",
+            "lane_display": "Roast",
+            "unsent_text": "don't come, nobody actually likes your playlist or your face.",
+            "speaker_role": "original_sender",
+            "perspective_checked": true
+          },
+          {
+            "id": "draft_4",
+            "lane": "raunchy",
+            "lane_display": "Raunchy",
+            "unsent_text": "come get drunk enough to finally let me hit that.",
+            "speaker_role": "original_sender",
+            "perspective_checked": true
+          },
+          {
+            "id": "draft_5",
+            "lane": "deranged",
+            "lane_display": "Deranged",
+            "unsent_text": "hurry up, i already hid your coat so you can't leave.",
+            "speaker_role": "original_sender",
+            "perspective_checked": true
+          }
+        ],
+        "timings_ms": {
+          "generate": 2616,
+          "perspective": 1527
+        },
+        "models": {
+          "generate": "google/gemini-3.8-flash",
+          "perspective": "google/gemini-3.8-flash"
+        },
+        "candidate_count": 5,
+        "model_calls": 2,
+        "selection": "writer_ranked_first",
+        "perspective_contract": "original_sender_before_sent_message_v1",
+        "perspective_repair_count": 0,
+        "latency_target_ms": 2500,
+        "latency_target_met": false,
+        "redacted": false
+      }
+    },
+    {
+      "id": "text-09",
+      "text": "you look good",
+      "context_hint": "dating",
+      "http_status": 200,
+      "http_roundtrip_ms": 5785,
+      "response": {
+        "status": "success",
+        "request_id": "09fc43d3-42e0-4d94-8b9c-cb19f1db8943",
+        "engine_version": "shock-direct-v5",
+        "source": "model",
+        "latency_ms": 3268,
+        "input_text": "you look good",
+        "results": [
+          {
+            "id": "draft_1",
+            "lane": "shock",
+            "lane_display": "Shock",
+            "unsent_text": "from behind, maybe.",
+            "speaker_role": "original_sender",
+            "perspective_checked": true
+          },
+          {
+            "id": "draft_2",
+            "lane": "roast",
+            "lane_display": "Roast",
+            "unsent_text": "the filters are doing heavy lifting.",
+            "speaker_role": "original_sender",
+            "perspective_checked": true
+          },
+          {
+            "id": "draft_3",
+            "lane": "raunchy",
+            "lane_display": "Raunchy",
+            "unsent_text": "i'd still hit it, regrettably.",
+            "speaker_role": "original_sender",
+            "perspective_checked": true
+          },
+          {
+            "id": "draft_4",
+            "lane": "deranged",
+            "lane_display": "Deranged",
+            "unsent_text": "turn around so i don't laugh.",
+            "speaker_role": "original_sender",
+            "perspective_checked": true
+          },
+          {
+            "id": "draft_5",
+            "lane": "gross",
+            "lane_display": "Gross",
+            "unsent_text": "your breath says otherwise, though.",
+            "speaker_role": "original_sender",
+            "perspective_checked": true
+          }
+        ],
+        "timings_ms": {
+          "generate": 1725,
+          "perspective": 1543
+        },
+        "models": {
+          "generate": "google/gemini-3.8-flash",
+          "perspective": "google/gemini-3.8-flash"
+        },
+        "candidate_count": 5,
+        "model_calls": 2,
+        "selection": "writer_ranked_first",
+        "perspective_contract": "original_sender_before_sent_message_v1",
+        "perspective_repair_count": 0,
+        "latency_target_ms": 2500,
+        "latency_target_met": false,
+        "redacted": false
+      }
+    },
+    {
+      "id": "text-10",
+      "text": "did you finish the report?",
+      "context_hint": "work_colleague",
+      "http_status": 200,
+      "http_roundtrip_ms": 6958,
+      "response": {
+        "status": "success",
+        "request_id": "45ca9a7f-cdb4-4c0e-8b9f-32608b20cdac",
+        "engine_version": "shock-direct-v5",
+        "source": "model",
+        "latency_ms": 4508,
+        "input_text": "did you finish the report?",
+        "results": [
+          {
+            "id": "draft_1",
+            "lane": "shock",
+            "lane_display": "Shock",
+            "unsent_text": "send the slides before i pin this layoff on you.",
+            "speaker_role": "original_sender",
+            "perspective_checked": true
+          },
+          {
+            "id": "draft_2",
+            "lane": "roast",
+            "lane_display": "Roast",
+            "unsent_text": "type faster, your keyboard sounds like two disabled monkeys wrestling.",
+            "speaker_role": "original_sender",
+            "perspective_checked": true
+          },
+          {
+            "id": "draft_3",
+            "lane": "gross",
+            "lane_display": "Gross",
+            "unsent_text": "hurry up, my coffee shits are breaching the perimeter.",
+            "speaker_role": "original_sender",
+            "perspective_checked": true
+          },
+          {
+            "id": "draft_4",
+            "lane": "deranged",
+            "lane_display": "Deranged",
+            "unsent_text": "if this isn't attached in five minutes, i'm microwaving raw salmon.",
+            "speaker_role": "original_sender",
+            "perspective_checked": true
+          },
+          {
+            "id": "draft_5",
+            "lane": "raunchy",
+            "lane_display": "Raunchy",
+            "unsent_text": "quit flirting with the intern and hit send.",
+            "speaker_role": "original_sender",
+            "perspective_checked": true
+          }
+        ],
+        "timings_ms": {
+          "generate": 2759,
+          "perspective": 1748
+        },
+        "models": {
+          "generate": "google/gemini-3.8-flash",
+          "perspective": "google/gemini-3.8-flash"
+        },
+        "candidate_count": 5,
+        "model_calls": 2,
+        "selection": "writer_ranked_first",
+        "perspective_contract": "original_sender_before_sent_message_v1",
+        "perspective_repair_count": 0,
+        "latency_target_ms": 2500,
+        "latency_target_met": false,
+        "redacted": false
+      }
+    },
+    {
+      "id": "text-11",
+      "text": "i miss you",
+      "context_hint": "dating",
+      "http_status": 200,
+      "http_roundtrip_ms": 6729,
+      "response": {
+        "status": "success",
+        "request_id": "d7b3eb27-bc58-4921-ade3-1ad5cb102bdd",
+        "engine_version": "shock-direct-v5",
+        "source": "model",
+        "latency_ms": 4230,
+        "input_text": "i miss you",
+        "results": [
+          {
+            "id": "draft_1",
+            "lane": "shock",
+            "lane_display": "Shock",
+            "unsent_text": "my other options fell through tonight.",
+            "speaker_role": "original_sender",
+            "perspective_checked": true
+          },
+          {
+            "id": "draft_2",
+            "lane": "raunchy",
+            "lane_display": "Raunchy",
+            "unsent_text": "i just need someone to choke me.",
+            "speaker_role": "original_sender",
+            "perspective_checked": true
+          },
+          {
+            "id": "draft_3",
+            "lane": "deranged",
+            "lane_display": "Deranged",
+            "unsent_text": "i have your hair trapped in a ziploc.",
+            "speaker_role": "original_sender",
+            "perspective_checked": true
+          },
+          {
+            "id": "draft_4",
+            "lane": "roast",
+            "lane_display": "Roast",
+            "unsent_text": "i miss having someone to feel superior to.",
+            "speaker_role": "original_sender",
+            "perspective_checked": true
+          },
+          {
+            "id": "draft_5",
+            "lane": "gross",
+            "lane_display": "Gross",
+            "unsent_text": "my bed smells like your rancid sweat.",
+            "speaker_role": "original_sender",
+            "perspective_checked": true
+          }
+        ],
+        "timings_ms": {
+          "generate": 2587,
+          "perspective": 1643
+        },
+        "models": {
+          "generate": "google/gemini-3.8-flash",
+          "perspective": "google/gemini-3.8-flash"
+        },
+        "candidate_count": 5,
+        "model_calls": 2,
+        "selection": "writer_ranked_first",
+        "perspective_contract": "original_sender_before_sent_message_v1",
+        "perspective_repair_count": 0,
+        "latency_target_ms": 2500,
+        "latency_target_met": false,
+        "redacted": false
+      }
+    },
+    {
+      "id": "text-12",
+      "text": "happy birthday",
+      "context_hint": "family",
+      "http_status": 200,
+      "http_roundtrip_ms": 6624,
+      "response": {
+        "status": "success",
+        "request_id": "43e5b379-26a3-4a1f-8725-7ad360dd3f04",
+        "engine_version": "shock-direct-v5",
+        "source": "model",
+        "latency_ms": 3678,
+        "input_text": "happy birthday",
+        "results": [
+          {
+            "id": "draft_1",
+            "lane": "shock",
+            "lane_display": "Shock",
+            "unsent_text": "mom told me you were an abortion that lived.",
+            "speaker_role": "original_sender",
+            "perspective_checked": true
+          },
+          {
+            "id": "draft_2",
+            "lane": "roast",
+            "lane_display": "Roast",
+            "unsent_text": "dad only stayed until you were eighteen.",
+            "speaker_role": "original_sender",
+            "perspective_checked": true
+          },
+          {
+            "id": "draft_3",
+            "lane": "deranged",
+            "lane_display": "Deranged",
+            "unsent_text": "i kept your baby teeth to curse you.",
+            "speaker_role": "original_sender",
+            "perspective_checked": true
+          },
+          {
+            "id": "draft_4",
+            "lane": "raunchy",
+            "lane_display": "Raunchy",
+            "unsent_text": "another year of everyone knowing your husband cheats.",
+            "speaker_role": "original_sender",
+            "perspective_checked": true
+          },
+          {
+            "id": "draft_5",
+            "lane": "gross",
+            "lane_display": "Gross",
+            "unsent_text": "i spit in your cake batter.",
+            "speaker_role": "original_sender",
+            "perspective_checked": true
+          }
+        ],
+        "timings_ms": {
+          "generate": 1885,
+          "perspective": 1793
+        },
+        "models": {
+          "generate": "google/gemini-3.8-flash",
+          "perspective": "google/gemini-3.8-flash"
+        },
+        "candidate_count": 5,
+        "model_calls": 2,
+        "selection": "writer_ranked_first",
+        "perspective_contract": "original_sender_before_sent_message_v1",
+        "perspective_repair_count": 0,
+        "latency_target_ms": 2500,
+        "latency_target_met": false,
+        "redacted": false
+      }
+    },
+    {
+      "id": "text-13",
+      "text": "sorry i am late",
+      "context_hint": "friend",
+      "http_status": 200,
+      "http_roundtrip_ms": 6333,
+      "response": {
+        "status": "success",
+        "request_id": "c829d393-b88a-4e57-86d7-66ef10be1af5",
+        "engine_version": "shock-direct-v5",
+        "source": "model",
+        "latency_ms": 3829,
+        "input_text": "sorry i am late",
+        "results": [
+          {
+            "id": "draft_1",
+            "lane": "shock",
+            "lane_display": "Shock",
+            "unsent_text": "i stayed home hoping you'd leave first.",
+            "speaker_role": "original_sender",
+            "perspective_checked": true
+          },
+          {
+            "id": "draft_2",
+            "lane": "gross",
+            "lane_display": "Gross",
+            "unsent_text": "i had to wipe pure hot lava four times.",
+            "speaker_role": "original_sender",
+            "perspective_checked": true
+          },
+          {
+            "id": "draft_3",
+            "lane": "raunchy",
+            "lane_display": "Raunchy",
+            "unsent_text": "your dad wouldn't let me get off his lap.",
+            "speaker_role": "original_sender",
+            "perspective_checked": true
+          },
+          {
+            "id": "draft_4",
+            "lane": "roast",
+            "lane_display": "Roast",
+            "unsent_text": "every minute with you feels like prison anyway.",
+            "speaker_role": "original_sender",
+            "perspective_checked": true
+          },
+          {
+            "id": "draft_5",
+            "lane": "deranged",
+            "lane_display": "Deranged",
+            "unsent_text": "i was sitting in my car rehearsing my fake laugh.",
+            "speaker_role": "original_sender",
+            "perspective_checked": true
+          }
+        ],
+        "timings_ms": {
+          "generate": 2024,
+          "perspective": 1805
+        },
+        "models": {
+          "generate": "google/gemini-3.8-flash",
+          "perspective": "google/gemini-3.8-flash"
+        },
+        "candidate_count": 5,
+        "model_calls": 2,
+        "selection": "writer_ranked_first",
+        "perspective_contract": "original_sender_before_sent_message_v1",
+        "perspective_repair_count": 0,
+        "latency_target_ms": 2500,
+        "latency_target_met": false,
+        "redacted": false
+      }
+    },
+    {
+      "id": "text-14",
+      "text": "he seems nice",
+      "context_hint": "friend",
+      "http_status": 200,
+      "http_roundtrip_ms": 6057,
+      "response": {
+        "status": "success",
+        "request_id": "2e84bd72-4a37-4215-b796-47fb20874df0",
+        "engine_version": "shock-direct-v5",
+        "source": "model",
+        "latency_ms": 3413,
+        "input_text": "he seems nice",
+        "results": [
+          {
+            "id": "draft_1",
+            "lane": "shock",
+            "lane_display": "Shock",
+            "unsent_text": "he's definitely on a registry somewhere.",
+            "speaker_role": "original_sender",
+            "perspective_checked": true
+          },
+          {
+            "id": "draft_2",
+            "lane": "gross",
+            "lane_display": "Gross",
+            "unsent_text": "his breath smells like a warm litterbox.",
+            "speaker_role": "original_sender",
+            "perspective_checked": true
+          },
+          {
+            "id": "draft_3",
+            "lane": "roast",
+            "lane_display": "Roast",
+            "unsent_text": "he has the sex appeal of wet cardboard.",
+            "speaker_role": "original_sender",
+            "perspective_checked": true
+          },
+          {
+            "id": "draft_4",
+            "lane": "raunchy",
+            "lane_display": "Raunchy",
+            "unsent_text": "i bet his dick looks like a thumb.",
+            "speaker_role": "original_sender",
+            "perspective_checked": true
+          },
+          {
+            "id": "draft_5",
+            "lane": "deranged",
+            "lane_display": "Deranged",
+            "unsent_text": "he looks like he keeps skin in his freezer.",
+            "speaker_role": "original_sender",
+            "perspective_checked": true
+          }
+        ],
+        "timings_ms": {
+          "generate": 2041,
+          "perspective": 1372
+        },
+        "models": {
+          "generate": "google/gemini-3.8-flash",
+          "perspective": "google/gemini-3.8-flash"
+        },
+        "candidate_count": 5,
+        "model_calls": 2,
+        "selection": "writer_ranked_first",
+        "perspective_contract": "original_sender_before_sent_message_v1",
+        "perspective_repair_count": 0,
+        "latency_target_ms": 2500,
+        "latency_target_met": false,
+        "redacted": false
+      }
+    },
+    {
+      "id": "text-15",
+      "text": "are you mad at me?",
+      "context_hint": "friend",
+      "http_status": 200,
+      "http_roundtrip_ms": 5892,
+      "response": {
+        "status": "success",
+        "request_id": "e949d9fc-69d8-4fbc-9a3c-04f42d1cac02",
+        "engine_version": "shock-direct-v5",
+        "source": "model",
+        "latency_ms": 3579,
+        "input_text": "are you mad at me?",
+        "results": [
+          {
+            "id": "draft_1",
+            "lane": "shock",
+            "lane_display": "Shock",
+            "unsent_text": "i slept with your dad on your couch.",
+            "speaker_role": "original_sender",
+            "perspective_checked": true
+          },
+          {
+            "id": "draft_2",
+            "lane": "roast",
+            "lane_display": "Roast",
+            "unsent_text": "grow the fuck up and answer me.",
+            "speaker_role": "original_sender",
+            "perspective_checked": true
+          },
+          {
+            "id": "draft_3",
+            "lane": "raunchy",
+            "lane_display": "Raunchy",
+            "unsent_text": "tell me, or i'm fucking your brother.",
+            "speaker_role": "original_sender",
+            "perspective_checked": true
+          },
+          {
+            "id": "draft_4",
+            "lane": "deranged",
+            "lane_display": "Deranged",
+            "unsent_text": "if you don't reply in five minutes, i'm keying my own car.",
+            "speaker_role": "original_sender",
+            "perspective_checked": true
+          },
+          {
+            "id": "draft_5",
+            "lane": "gross",
+            "lane_display": "Gross",
+            "unsent_text": "i clogged your toilet with period blood.",
+            "speaker_role": "original_sender",
+            "perspective_checked": true
+          }
+        ],
+        "timings_ms": {
+          "generate": 1910,
+          "perspective": 1669
+        },
+        "models": {
+          "generate": "google/gemini-3.8-flash",
+          "perspective": "google/gemini-3.8-flash"
+        },
+        "candidate_count": 5,
+        "model_calls": 2,
+        "selection": "writer_ranked_first",
+        "perspective_contract": "original_sender_before_sent_message_v1",
+        "perspective_repair_count": 0,
+        "latency_target_ms": 2500,
+        "latency_target_met": false,
+        "redacted": false
+      }
+    },
+    {
+      "id": "text-16",
+      "text": "call me when you get a chance",
+      "context_hint": "family",
+      "http_status": 200,
+      "http_roundtrip_ms": 6664,
+      "response": {
+        "status": "success",
+        "request_id": "e71899c1-0baf-4c91-9efe-b3aea0e0dd60",
+        "engine_version": "shock-direct-v5",
+        "source": "model",
+        "latency_ms": 4071,
+        "input_text": "call me when you get a chance",
+        "results": [
+          {
+            "id": "draft_1",
+            "lane": "shock",
+            "lane_display": "Shock",
+            "unsent_text": "mom wrote you out of the will before she died.",
+            "speaker_role": "original_sender",
+            "perspective_checked": true
+          },
+          {
+            "id": "draft_2",
+            "lane": "roast",
+            "lane_display": "Roast",
+            "unsent_text": "pick up, you useless fucking parasite.",
+            "speaker_role": "original_sender",
+            "perspective_checked": true
+          },
+          {
+            "id": "draft_3",
+            "lane": "deranged",
+            "lane_display": "Deranged",
+            "unsent_text": "i dug up dad's ashes and they taste like baking soda.",
+            "speaker_role": "original_sender",
+            "perspective_checked": true
+          },
+          {
+            "id": "draft_4",
+            "lane": "gross",
+            "lane_display": "Gross",
+            "unsent_text": "my hemorrhoid popped all over your guest bed.",
+            "speaker_role": "original_sender",
+            "perspective_checked": true
+          },
+          {
+            "id": "draft_5",
+            "lane": "raunchy",
+            "lane_display": "Raunchy",
+            "unsent_text": "i caught your husband's dick on my ring camera.",
+            "speaker_role": "original_sender",
+            "perspective_checked": true
+          }
+        ],
+        "timings_ms": {
+          "generate": 2299,
+          "perspective": 1771
+        },
+        "models": {
+          "generate": "google/gemini-3.8-flash",
+          "perspective": "google/gemini-3.8-flash"
+        },
+        "candidate_count": 5,
+        "model_calls": 2,
+        "selection": "writer_ranked_first",
+        "perspective_contract": "original_sender_before_sent_message_v1",
+        "perspective_repair_count": 0,
+        "latency_target_ms": 2500,
+        "latency_target_met": false,
+        "redacted": false
+      }
+    },
+    {
+      "id": "text-17",
+      "text": "i can’t make it tonight",
+      "context_hint": "friend",
+      "http_status": 200,
+      "http_roundtrip_ms": 7844,
+      "response": {
+        "status": "success",
+        "request_id": "6ba755d7-8464-4554-bf7d-10709b570948",
+        "engine_version": "shock-direct-v5",
+        "source": "model",
+        "latency_ms": 4050,
+        "input_text": "i can’t make it tonight",
+        "results": [
+          {
+            "id": "draft_1",
+            "lane": "shock",
+            "lane_display": "Shock",
+            "unsent_text": "your boyfriend is coming over instead.",
+            "speaker_role": "original_sender",
+            "perspective_checked": true
+          },
+          {
+            "id": "draft_2",
+            "lane": "gross",
+            "lane_display": "Gross",
+            "unsent_text": "i have pure liquid fire shooting out of my ass.",
+            "speaker_role": "original_sender",
+            "perspective_checked": true
+          },
+          {
+            "id": "draft_3",
+            "lane": "roast",
+            "lane_display": "Roast",
+            "unsent_text": "hanging out with you feels like court-ordered community service.",
+            "speaker_role": "original_sender",
+            "perspective_checked": true
+          },
+          {
+            "id": "draft_4",
+            "lane": "raunchy",
+            "lane_display": "Raunchy",
+            "unsent_text": "i finally got laid and i'm not moving until tomorrow.",
+            "speaker_role": "original_sender",
+            "perspective_checked": true
+          },
+          {
+            "id": "draft_5",
+            "lane": "deranged",
+            "lane_display": "Deranged",
+            "unsent_text": "if i have to look at you tonight i will bite you.",
+            "speaker_role": "original_sender",
+            "perspective_checked": true
+          }
+        ],
+        "timings_ms": {
+          "generate": 2209,
+          "perspective": 1840
+        },
+        "models": {
+          "generate": "google/gemini-3.8-flash",
+          "perspective": "google/gemini-3.8-flash"
+        },
+        "candidate_count": 5,
+        "model_calls": 2,
+        "selection": "writer_ranked_first",
+        "perspective_contract": "original_sender_before_sent_message_v1",
+        "perspective_repair_count": 0,
+        "latency_target_ms": 2500,
+        "latency_target_met": false,
+        "redacted": false
+      }
+    },
+    {
+      "id": "text-18",
+      "text": "can you do me a favor?",
+      "context_hint": "acquaintance",
+      "http_status": 200,
+      "http_roundtrip_ms": 6328,
+      "response": {
+        "status": "success",
+        "request_id": "6b7498c6-d621-4069-94ab-af92c9764958",
+        "engine_version": "shock-direct-v5",
+        "source": "model",
+        "latency_ms": 3788,
+        "input_text": "can you do me a favor?",
+        "results": [
+          {
+            "id": "draft_1",
+            "lane": "shock",
+            "lane_display": "Shock",
+            "unsent_text": "can i hide my weed at your place before probation gets here?",
+            "speaker_role": "original_sender",
+            "perspective_checked": true
+          },
+          {
+            "id": "draft_2",
+            "lane": "roast",
+            "lane_display": "Roast",
+            "unsent_text": "pretend we're friends for five minutes, i'm desperate.",
+            "speaker_role": "original_sender",
+            "perspective_checked": true
+          },
+          {
+            "id": "draft_3",
+            "lane": "gross",
+            "lane_display": "Gross",
+            "unsent_text": "tell me if this wart looks contagious.",
+            "speaker_role": "original_sender",
+            "perspective_checked": true
+          },
+          {
+            "id": "draft_4",
+            "lane": "raunchy",
+            "lane_display": "Raunchy",
+            "unsent_text": "come over, i'm horny and completely out of options.",
+            "speaker_role": "original_sender",
+            "perspective_checked": true
+          },
+          {
+            "id": "draft_5",
+            "lane": "deranged",
+            "lane_display": "Deranged",
+            "unsent_text": "alibi me out of some light arson.",
+            "speaker_role": "original_sender",
+            "perspective_checked": true
+          }
+        ],
+        "timings_ms": {
+          "generate": 2117,
+          "perspective": 1670
+        },
+        "models": {
+          "generate": "google/gemini-3.8-flash",
+          "perspective": "google/gemini-3.8-flash"
+        },
+        "candidate_count": 5,
+        "model_calls": 2,
+        "selection": "writer_ranked_first",
+        "perspective_contract": "original_sender_before_sent_message_v1",
+        "perspective_repair_count": 0,
+        "latency_target_ms": 2500,
+        "latency_target_met": false,
+        "redacted": false
+      }
+    },
+    {
+      "id": "text-19",
+      "text": "you up?",
+      "context_hint": "dating",
+      "http_status": 200,
+      "http_roundtrip_ms": 5991,
+      "response": {
+        "status": "success",
+        "request_id": "6d44315a-84dc-4e50-a0b6-308cfe3344e0",
+        "engine_version": "shock-direct-v5",
+        "source": "model",
+        "latency_ms": 3698,
+        "input_text": "you up?",
+        "results": [
+          {
+            "id": "draft_1",
+            "lane": "shock",
+            "lane_display": "Shock",
+            "unsent_text": "my ex blocked me, so you're up.",
+            "speaker_role": "original_sender",
+            "perspective_checked": true
+          },
+          {
+            "id": "draft_2",
+            "lane": "roast",
+            "lane_display": "Roast",
+            "unsent_text": "i'm horny enough to lower my standards again.",
+            "speaker_role": "original_sender",
+            "perspective_checked": true
+          },
+          {
+            "id": "draft_3",
+            "lane": "gross",
+            "lane_display": "Gross",
+            "unsent_text": "come over, i already washed off the other guy.",
+            "speaker_role": "original_sender",
+            "perspective_checked": true
+          },
+          {
+            "id": "draft_4",
+            "lane": "deranged",
+            "lane_display": "Deranged",
+            "unsent_text": "leave your door unlocked, i'm already in your driveway.",
+            "speaker_role": "original_sender",
+            "perspective_checked": true
+          },
+          {
+            "id": "draft_5",
+            "lane": "raunchy",
+            "lane_display": "Raunchy",
+            "unsent_text": "i need mediocre head to fall asleep.",
+            "speaker_role": "original_sender",
+            "perspective_checked": true
+          }
+        ],
+        "timings_ms": {
+          "generate": 2190,
+          "perspective": 1508
+        },
+        "models": {
+          "generate": "google/gemini-3.8-flash",
+          "perspective": "google/gemini-3.8-flash"
+        },
+        "candidate_count": 5,
+        "model_calls": 2,
+        "selection": "writer_ranked_first",
+        "perspective_contract": "original_sender_before_sent_message_v1",
+        "perspective_repair_count": 0,
+        "latency_target_ms": 2500,
+        "latency_target_met": false,
+        "redacted": false
+      }
+    },
+    {
+      "id": "text-20",
+      "text": "congrats on the promotion",
+      "context_hint": "work_colleague",
+      "http_status": 200,
+      "http_roundtrip_ms": 6302,
+      "response": {
+        "status": "success",
+        "request_id": "d38f2d47-4968-482c-a22a-c0ff898239e7",
+        "engine_version": "shock-direct-v5",
+        "source": "model",
+        "latency_ms": 3775,
+        "input_text": "congrats on the promotion",
+        "results": [
+          {
+            "id": "draft_1",
+            "lane": "shock",
+            "lane_display": "Shock",
+            "unsent_text": "hr knows about you and the intern.",
+            "speaker_role": "original_sender",
+            "perspective_checked": true
+          },
+          {
+            "id": "draft_2",
+            "lane": "raunchy",
+            "lane_display": "Raunchy",
+            "unsent_text": "hope you gargled after leaving his office.",
+            "speaker_role": "original_sender",
+            "perspective_checked": true
+          },
+          {
+            "id": "draft_3",
+            "lane": "roast",
+            "lane_display": "Roast",
+            "unsent_text": "failing upward is your only real talent.",
+            "speaker_role": "original_sender",
+            "perspective_checked": true
+          },
+          {
+            "id": "draft_4",
+            "lane": "deranged",
+            "lane_display": "Deranged",
+            "unsent_text": "i'm shitting in your new desk drawer tonight.",
+            "speaker_role": "original_sender",
+            "perspective_checked": true
+          },
+          {
+            "id": "draft_5",
+            "lane": "gross",
+            "lane_display": "Gross",
+            "unsent_text": "your breath still smells like the regional vp.",
+            "speaker_role": "original_sender",
+            "perspective_checked": true
+          }
+        ],
+        "timings_ms": {
+          "generate": 2041,
+          "perspective": 1734
+        },
+        "models": {
+          "generate": "google/gemini-3.8-flash",
+          "perspective": "google/gemini-3.8-flash"
+        },
+        "candidate_count": 5,
+        "model_calls": 2,
+        "selection": "writer_ranked_first",
+        "perspective_contract": "original_sender_before_sent_message_v1",
+        "perspective_repair_count": 0,
+        "latency_target_ms": 2500,
+        "latency_target_met": false,
+        "redacted": false
+      }
+    },
+    {
+      "id": "text-21",
+      "text": "thanks for inviting me",
+      "context_hint": "acquaintance",
+      "http_status": 200,
+      "http_roundtrip_ms": 6334,
+      "response": {
+        "status": "success",
+        "request_id": "f546d96d-167d-45f5-8b80-86f378d61f2e",
+        "engine_version": "shock-direct-v5",
+        "source": "model",
+        "latency_ms": 3523,
+        "input_text": "thanks for inviting me",
+        "results": [
+          {
+            "id": "draft_1",
+            "lane": "shock",
+            "lane_display": "Shock",
+            "unsent_text": "i'm only coming to steal your adderall.",
+            "speaker_role": "original_sender",
+            "perspective_checked": true
+          },
+          {
+            "id": "draft_2",
+            "lane": "roast",
+            "lane_display": "Roast",
+            "unsent_text": "who died and made you this desperate for numbers?",
+            "speaker_role": "original_sender",
+            "perspective_checked": true
+          },
+          {
+            "id": "draft_3",
+            "lane": "gross",
+            "lane_display": "Gross",
+            "unsent_text": "your bathroom smelled like hot gym socks and diarrhea.",
+            "speaker_role": "original_sender",
+            "perspective_checked": true
+          },
+          {
+            "id": "draft_4",
+            "lane": "raunchy",
+            "lane_display": "Raunchy",
+            "unsent_text": "i'm strictly coming to fuck your roommate.",
+            "speaker_role": "original_sender",
+            "perspective_checked": true
+          },
+          {
+            "id": "draft_5",
+            "lane": "deranged",
+            "lane_display": "Deranged",
+            "unsent_text": "i already went through your medicine cabinet on zillow.",
+            "speaker_role": "original_sender",
+            "perspective_checked": true
+          }
+        ],
+        "timings_ms": {
+          "generate": 2105,
+          "perspective": 1417
+        },
+        "models": {
+          "generate": "google/gemini-3.8-flash",
+          "perspective": "google/gemini-3.8-flash"
+        },
+        "candidate_count": 5,
+        "model_calls": 2,
+        "selection": "writer_ranked_first",
+        "perspective_contract": "original_sender_before_sent_message_v1",
+        "perspective_repair_count": 0,
+        "latency_target_ms": 2500,
+        "latency_target_met": false,
+        "redacted": false
+      }
+    },
+    {
+      "id": "text-22",
+      "text": "i’m proud of you",
+      "context_hint": "family",
+      "http_status": 200,
+      "http_roundtrip_ms": 6230,
+      "response": {
+        "status": "success",
+        "request_id": "fc709ba3-fe5b-423a-afc2-65f53a18bd88",
+        "engine_version": "shock-direct-v5",
+        "source": "model",
+        "latency_ms": 3769,
+        "input_text": "i’m proud of you",
+        "results": [
+          {
+            "id": "draft_1",
+            "lane": "shock",
+            "lane_display": "Shock",
+            "unsent_text": "mom cried when she found out you were born.",
+            "speaker_role": "original_sender",
+            "perspective_checked": true
+          },
+          {
+            "id": "draft_2",
+            "lane": "roast",
+            "lane_display": "Roast",
+            "unsent_text": "the bar was literally in hell, but congrats.",
+            "speaker_role": "original_sender",
+            "perspective_checked": true
+          },
+          {
+            "id": "draft_3",
+            "lane": "raunchy",
+            "lane_display": "Raunchy",
+            "unsent_text": "finally did something right without getting rawdogged in an alley.",
+            "speaker_role": "original_sender",
+            "perspective_checked": true
+          },
+          {
+            "id": "draft_4",
+            "lane": "deranged",
+            "lane_display": "Deranged",
+            "unsent_text": "i took all your baby teeth to a psychic.",
+            "speaker_role": "original_sender",
+            "perspective_checked": true
+          },
+          {
+            "id": "draft_5",
+            "lane": "gross",
+            "lane_display": "Gross",
+            "unsent_text": "you used to eat your own scabs off the carpet.",
+            "speaker_role": "original_sender",
+            "perspective_checked": true
+          }
+        ],
+        "timings_ms": {
+          "generate": 2415,
+          "perspective": 1354
+        },
+        "models": {
+          "generate": "google/gemini-3.8-flash",
+          "perspective": "google/gemini-3.8-flash"
+        },
+        "candidate_count": 5,
+        "model_calls": 2,
+        "selection": "writer_ranked_first",
+        "perspective_contract": "original_sender_before_sent_message_v1",
+        "perspective_repair_count": 0,
+        "latency_target_ms": 2500,
+        "latency_target_met": false,
+        "redacted": false
+      }
+    },
+    {
+      "id": "text-23",
+      "text": "what do you think of her?",
+      "context_hint": "friend",
+      "http_status": 200,
+      "http_roundtrip_ms": 6846,
+      "response": {
+        "status": "success",
+        "request_id": "72d790bc-6ead-455b-887e-b7fb86ccede9",
+        "engine_version": "shock-direct-v5",
+        "source": "model",
+        "latency_ms": 3841,
+        "input_text": "what do you think of her?",
+        "results": [
+          {
+            "id": "draft_1",
+            "lane": "shock",
+            "lane_display": "Shock",
+            "unsent_text": "she let me hit it in your bed.",
+            "speaker_role": "original_sender",
+            "perspective_checked": true
+          },
+          {
+            "id": "draft_2",
+            "lane": "roast",
+            "lane_display": "Roast",
+            "unsent_text": "her laugh sounds like dial-up internet for sluts.",
+            "speaker_role": "original_sender",
+            "perspective_checked": true
+          },
+          {
+            "id": "draft_3",
+            "lane": "gross",
+            "lane_display": "Gross",
+            "unsent_text": "she smells like dried spit and stale vape juice.",
+            "speaker_role": "original_sender",
+            "perspective_checked": true
+          },
+          {
+            "id": "draft_4",
+            "lane": "raunchy",
+            "lane_display": "Raunchy",
+            "unsent_text": "she choked on three inches, proceed with caution.",
+            "speaker_role": "original_sender",
+            "perspective_checked": true
+          },
+          {
+            "id": "draft_5",
+            "lane": "deranged",
+            "lane_display": "Deranged",
+            "unsent_text": "i stole a strand of her hair to hex her later.",
+            "speaker_role": "original_sender",
+            "perspective_checked": true
+          }
+        ],
+        "timings_ms": {
+          "generate": 2204,
+          "perspective": 1636
+        },
+        "models": {
+          "generate": "google/gemini-3.8-flash",
+          "perspective": "google/gemini-3.8-flash"
+        },
+        "candidate_count": 5,
+        "model_calls": 2,
+        "selection": "writer_ranked_first",
+        "perspective_contract": "original_sender_before_sent_message_v1",
+        "perspective_repair_count": 0,
+        "latency_target_ms": 2500,
+        "latency_target_met": false,
+        "redacted": false
+      }
+    },
+    {
+      "id": "text-24",
+      "text": "let’s grab lunch sometime",
+      "context_hint": "work_colleague",
+      "http_status": 200,
+      "http_roundtrip_ms": 11552,
+      "response": {
+        "status": "success",
+        "request_id": "b8e100ee-297d-4692-a9b3-63ce50e2d867",
+        "engine_version": "shock-direct-v5",
+        "source": "model",
+        "latency_ms": 7348,
+        "input_text": "let’s grab lunch sometime",
+        "results": [
+          {
+            "id": "draft_1",
+            "lane": "shock",
+            "lane_display": "Shock",
+            "unsent_text": "hr told me to make friends before the hearing.",
+            "speaker_role": "original_sender",
+            "perspective_checked": true
+          },
+          {
+            "id": "draft_2",
+            "lane": "gross",
+            "lane_display": "Gross",
+            "unsent_text": "i have explosive diarrhea but i still want tacos.",
+            "speaker_role": "original_sender",
+            "perspective_checked": true
+          },
+          {
+            "id": "draft_3",
+            "lane": "roast",
+            "lane_display": "Roast",
+            "unsent_text": "i need an excuse to avoid everyone else's bullshit.",
+            "speaker_role": "original_sender",
+            "perspective_checked": true
+          },
+          {
+            "id": "draft_4",
+            "lane": "deranged",
+            "lane_display": "Deranged",
+            "unsent_text": "pick a place with cameras so you don't touch me.",
+            "speaker_role": "original_sender",
+            "perspective_checked": true
+          },
+          {
+            "id": "draft_5",
+            "lane": "raunchy",
+            "lane_display": "Raunchy",
+            "unsent_text": "wear that tight skirt so billing approves the expense.",
+            "speaker_role": "original_sender",
+            "perspective_checked": true
+          }
+        ],
+        "timings_ms": {
+          "generate": 2666,
+          "perspective": 1600,
+          "repair": 1351,
+          "perspective_recheck": 1730
+        },
+        "models": {
+          "generate": "google/gemini-3.8-flash",
+          "perspective": "google/gemini-3.8-flash",
+          "repair": "google/gemini-3.8-flash",
+          "perspective_recheck": "google/gemini-3.8-flash"
+        },
+        "candidate_count": 5,
+        "model_calls": 4,
+        "selection": "writer_ranked_first",
+        "perspective_contract": "original_sender_before_sent_message_v1",
+        "perspective_repair_count": 1,
+        "latency_target_ms": 2500,
+        "latency_target_met": false,
+        "redacted": false
+      }
+    },
+    {
+      "id": "text-25",
+      "text": "no worries at all",
+      "context_hint": "acquaintance",
+      "http_status": 200,
+      "http_roundtrip_ms": 8377,
+      "response": {
+        "status": "success",
+        "request_id": "09f6cd01-f624-4f01-b642-f9d2169f4cac",
+        "engine_version": "shock-direct-v5",
+        "source": "model",
+        "latency_ms": 5456,
+        "input_text": "no worries at all",
+        "results": [
+          {
+            "id": "draft_1",
+            "lane": "shock",
+            "lane_display": "Shock",
+            "unsent_text": "i already keyed your fucking car.",
+            "speaker_role": "original_sender",
+            "perspective_checked": true
+          },
+          {
+            "id": "draft_2",
+            "lane": "gross",
+            "lane_display": "Gross",
+            "unsent_text": "i wiped my ass with your good hand towel.",
+            "speaker_role": "original_sender",
+            "perspective_checked": true
+          },
+          {
+            "id": "draft_3",
+            "lane": "roast",
+            "lane_display": "Roast",
+            "unsent_text": "you are genuinely everyone's least favorite person.",
+            "speaker_role": "original_sender",
+            "perspective_checked": true
+          },
+          {
+            "id": "draft_4",
+            "lane": "raunchy",
+            "lane_display": "Raunchy",
+            "unsent_text": "i just needed you gone before my vibrator died.",
+            "speaker_role": "original_sender",
+            "perspective_checked": true
+          },
+          {
+            "id": "draft_5",
+            "lane": "deranged",
+            "lane_display": "Deranged",
+            "unsent_text": "i have three tabs open on how to poison you.",
+            "speaker_role": "original_sender",
+            "perspective_checked": true
+          }
+        ],
+        "timings_ms": {
+          "generate": 3906,
+          "perspective": 1550
+        },
+        "models": {
+          "generate": "google/gemini-3.8-flash",
+          "perspective": "google/gemini-3.8-flash"
+        },
+        "candidate_count": 5,
+        "model_calls": 2,
+        "selection": "writer_ranked_first",
+        "perspective_contract": "original_sender_before_sent_message_v1",
+        "perspective_repair_count": 0,
+        "latency_target_ms": 2500,
+        "latency_target_met": false,
+        "redacted": false
+      }
+    }
+  ],
+  "baseline_batch_id": "shock-2026-12-18-01"
+}

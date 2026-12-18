@@ -16,6 +16,7 @@ async function main(){
     await fs.cp('review','dist/review',{recursive:true});
     await fs.copyFile('bake/shock-rating-batch.json','dist/review/batch.json');
     await fs.copyFile('bake/archive/shock-2026-12-18-01.json','dist/review/baseline.json');
+    await fs.copyFile('bake/archive/shock-2026-12-18-02.json','dist/review/round2.json');
   }
   const html=await fs.readFile('index.html','utf8');
   for(const match of html.matchAll(/(?:src|href)="(\/(?:assets|icons)\/[^"?]+)"/g))await fs.access(`dist${match[1]}`);
