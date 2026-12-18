@@ -3,7 +3,7 @@ const assert=require('node:assert/strict');
 const {generate,validateRequest}=require('../lib/room/engine');
 const {readPerspectiveChecks}=require('../lib/room/perspective');
 const {createHandler}=require('../api/generate');
-const input=validateRequest({text:'can you pick me up?',context_hint:'friend'});
+const input=validateRequest({text:'can you pick me up?'});
 const drafts=[
   {lane:'gross',text:'come get me, this place smells like wet asshole.'},
   {lane:'roast',text:"i'm not your fucking uber."},
@@ -23,14 +23,14 @@ function fixture({repairVerdict='same_sender',badChecks=false,repairValue,stallS
   }};
 }
 test('a recipient reply in slot two is replaced and independently rechecked before any reveal',async()=>{
-  const mock=fixture(),result=await generate(input,{key:'test',call:mock.call});
+  const mock=fixture(),result=await generate({...input,context_hint:'family',platform_format:'slack'},{key:'test',call:mock.call});
   assert.deepEqual(mock.calls.map(c=>c.stage),['generate','perspective','repair','perspective_recheck']);
   assert.equal(result.results[1].unsent_text,replacement.text);
   assert.equal(result.results[0].unsent_text,drafts[0].text);
   assert.deepEqual(result.results.slice(2).map(d=>d.unsent_text),drafts.slice(2).map(d=>d.text));
   assert.equal(result.perspective_repair_count,1);assert.equal(result.model_calls,4);
   assert.ok(!JSON.stringify(result).includes(drafts[1].text));
-  for(const call of mock.calls){assert.equal(call.data.sent_message.text,input.text);assert.equal(call.data.sent_message.speaker,'original_sender');assert.equal(call.data.draft_scene.time,'before_sent_message');}
+  for(const call of mock.calls){assert.equal(call.data.sent_message.text,input.text);assert.equal(call.data.sent_message.speaker,'original_sender');assert.equal(call.data.draft_scene.time,'before_sent_message');assert.equal(Object.hasOwn(call.data,'relationship_hint'),false);assert.equal(Object.hasOwn(call.data,'context_hint'),false);assert.equal(Object.hasOwn(call.data,'platform'),false);}
   assert.deepEqual(mock.calls[2].data.rejected.map(d=>d.id),['candidate_2']);
   assert.deepEqual(mock.calls[3].data.candidates.map(d=>d.id),['candidate_2']);
 });
@@ -63,7 +63,7 @@ test('owner-reported breakup reply in slot two is never served as the original s
   ];
   const repaired='i need a break because dating you feels like community service.';
   const mock=fixture({draftSet,repairValue:{replacements:[{...replacement,text:repaired}]}});
-  const result=await generate(validateRequest({text,context_hint:'dating'}),{key:'test',call:mock.call});
+  const result=await generate(validateRequest({text}),{key:'test',call:mock.call});
   assert.equal(result.results[1].unsent_text,repaired);assert.ok(!result.results.some(d=>d.unsent_text===wrong));
   assert.equal(mock.calls[1].data.sent_message.text,text);assert.equal(mock.calls[1].data.candidates[1].text,wrong);
   assert.equal(result.perspective_repair_count,1);

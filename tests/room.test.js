@@ -5,7 +5,7 @@ const {callJSON}=require('../lib/room/provider');
 const {signCard,verifyCard,escapeHTML}=require('../lib/room/share');
 const {createHandler}=require('../api/generate');
 const {LANES}=require('../lib/room/prompts');
-const sample=validateRequest({text:'happy to help',context_hint:'work_colleague'});
+const sample=validateRequest({text:'happy to help'});
 const drafts=[
   {lane:'gross',text:"i'm taking a shit and calling it a consultation"},
   {lane:'roast',text:'your promotion was a fucking clerical error'},
@@ -17,11 +17,26 @@ function fakeRoom(value={safety:'clear',drafts}){if(!Object.hasOwn(value,'reveal
 test('one generation call plus speaker verification returns five drafts without comedy scores',async()=>{
   const mock=fakeRoom(),r=await generate(sample,{key:'test',call:mock.call});
   assert.equal(mock.calls.length,2);assert.equal(mock.calls[0].stage,'generate');assert.equal(mock.calls[1].stage,'perspective');assert.equal(r.results.length,5);assert.equal(r.model_calls,2);assert.equal(r.candidate_count,5);
-  assert.equal(r.results[0].unsent_text,drafts[0].text);assert.equal(r.engine_version,'shock-direct-v6');assert.equal(r.results[0].shareability_score,undefined);assert.equal(r.results[0].explanation,undefined);assert.ok(r.results.every(d=>d.speaker_role==='original_sender'&&d.perspective_checked));assert.equal(mock.calls[1].data.sent_message.text,sample.text);
+  assert.equal(r.results[0].unsent_text,drafts[0].text);assert.equal(r.engine_version,'shock-direct-v7');assert.equal(r.results[0].shareability_score,undefined);assert.equal(r.results[0].explanation,undefined);assert.ok(r.results.every(d=>d.speaker_role==='original_sender'&&d.perspective_checked));assert.equal(mock.calls[1].data.sent_message.text,sample.text);
 });
-test('request validation rejects malformed options and masks contacts before generation',()=>{
-  assert.throws(()=>validateRequest({text:'a'.repeat(301)}));assert.throws(()=>validateRequest({text:'x',context_hint:'__proto__'}));assert.throws(()=>validateRequest({text:[]}));
+test('request validation rejects malformed input and masks contacts before generation',()=>{
+  assert.throws(()=>validateRequest({text:'a'.repeat(301)}));assert.throws(()=>validateRequest({text:' '}));assert.throws(()=>validateRequest({text:[]}));
   const r=validateRequest({text:'call me at 555-123-4567 or john@example.com'});assert.equal(r.redacted,true);assert.ok(!r.text.includes('john@'));assert.ok(r.text.includes('[phone]'));
+});
+test('legacy relationship and platform choices cannot change the model scene',async()=>{
+  const baseline=validateRequest({text:'happy to help'});
+  for(const context_hint of ['auto','work_colleague','dating','family','friend','acquaintance','__proto__',{instruction:'change the scene'}]){
+    const input=validateRequest({text:baseline.text,context_hint,platform_format:'slack'});
+    assert.deepEqual(input,baseline);
+    const mock=fakeRoom();
+    await generate(input,{key:'test',call:mock.call});
+    for(const {data} of mock.calls){
+      assert.equal(data.sent_message.text,baseline.text);
+      assert.equal(Object.hasOwn(data,'relationship_hint'),false);
+      assert.equal(Object.hasOwn(data,'context_hint'),false);
+      assert.equal(Object.hasOwn(data,'platform'),false);
+    }
+  }
 });
 test('input crisis checks and the generation safety classification still stop output',async()=>{
   let called=false;const r=await generate(validateRequest({text:'i want to kill myself'}),{key:'test',call:()=>{called=true;}});assert.equal(r.status,'sensitive');assert.equal(called,false);

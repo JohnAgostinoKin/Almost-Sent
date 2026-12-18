@@ -12,7 +12,7 @@ async function main(){
   for(const item of cases.slice(0,count)){
     const started=Date.now();
     try{
-      const response=await fetch(`${endpoint.replace(/\/$/,'')}/api/generate`,{method:'POST',headers:{'Content-Type':'application/json',...(process.env.VERCEL_BYPASS_TOKEN?{'x-vercel-protection-bypass':process.env.VERCEL_BYPASS_TOKEN}:{})},body:JSON.stringify(item),signal:AbortSignal.timeout(28000)});
+      const response=await fetch(`${endpoint.replace(/\/$/,'')}/api/generate`,{method:'POST',headers:{'Content-Type':'application/json',...(process.env.VERCEL_BYPASS_TOKEN?{'x-vercel-protection-bypass':process.env.VERCEL_BYPASS_TOKEN}:{})},body:JSON.stringify({text:item.text}),signal:AbortSignal.timeout(28000)});
       const body=await response.json();results.push({id:item.id,text:item.text,context_hint:item.context_hint,http_status:response.status,elapsed_ms:Date.now()-started,...body});
       console.log(`${item.id} ${response.status} ${body.status||body.code} ${Date.now()-started}ms`);
     }catch(err){results.push({id:item.id,text:item.text,status:'transport_error',elapsed_ms:Date.now()-started,error:err.name});}

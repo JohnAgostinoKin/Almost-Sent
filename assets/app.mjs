@@ -4,19 +4,19 @@ import {TESTING, BUILD} from './release.mjs';
 import {mountFeedback} from './feedback.mjs';
 const $ = id => document.getElementById(id);
 const examples = {
-  friends:{text:"i can't make it tonight", context:'friend', drafts:[
+  friends:{text:"i can't make it tonight", drafts:[
     ['gross', "i'd rather shit in my hands and clap"],
     ['raunchy', "i've faked better orgasms than enthusiasm for this"],
     ['roast', "last time, i left smelling like your dog's asshole"],
     ['shock', "i told my therapist you died. don't fuck this up"],
     ['deranged', "i'm staying home to fight the bastard in my mirror"]]},
-  work:{text:'happy to help', context:'work_colleague', drafts:[
+  work:{text:'happy to help', drafts:[
     ['gross', "i'm taking a shit and calling it a consultation"],
     ['roast', "your promotion was a fucking clerical error"],
     ['shock', "i've had food poisoning with better follow-up"],
     ['raunchy', "i've faked orgasms with more convincing enthusiasm"],
     ['deranged', "i named a hemorrhoid after you. both useless assholes"]]},
-  dating:{text:'you seem nice', context:'dating', drafts:[
+  dating:{text:'you seem nice', drafts:[
     ['shock', "you make celibacy look like a fucking promotion"],
     ['roast', "my vibrator has a warmer personality"],
     ['gross', "i've had rashes with more sexual chemistry"],
@@ -144,7 +144,7 @@ $('reveal-next').addEventListener('click', async () => {
   catch (err) { notify(err.message); }
 });
 function example(key) {
-  if (busy) return; const ex = examples[key]; $('text').value = ex.text; $('context').value = ex.context; updateCount(); $('error-message').hidden = true; showRound(exampleRound(key));
+  if (busy) return; const ex = examples[key]; $('text').value = ex.text; updateCount(); $('error-message').hidden = true; showRound(exampleRound(key));
 }
 function updateCount() { $('char-count').textContent = `${$('text').value.length} / 300`; }
 $('text').addEventListener('input', updateCount);
@@ -156,7 +156,7 @@ document.querySelectorAll('[data-theme]').forEach(b => b.addEventListener('click
 function setBusy(value) {
   busy = value; $('generate-button').disabled = value; $('try-again').disabled = value; $('reveal-next').disabled = value;
   $('generate-button').querySelector('span').textContent = value ? 'What did they delete…' : 'See what they almost sent';
-  $('text').readOnly = value; $('context').disabled = value; $('generation-status').hidden = !value;
+  $('text').readOnly = value; $('generation-status').hidden = !value;
   document.querySelectorAll('[data-example],#nav-example').forEach(b => b.disabled = value); updateExportButtons();
 }
 async function submit(event) {
@@ -164,14 +164,14 @@ async function submit(event) {
   if (!$('adult').checked) { $('error-message').textContent = 'Confirm you’re 18+ before revealing a draft.'; $('error-message').hidden = false; $('adult').focus(); return; }
   try { localStorage.setItem('adult_shock_ok', '1'); } catch {}
   $('consent-row').hidden = true; $('error-message').hidden = true;
-  const cacheKey = JSON.stringify([text.normalize('NFKC').toLowerCase().replace(/\s+/g, ' '), $('context').value]);
+  const cacheKey = JSON.stringify([text.normalize('NFKC').toLowerCase().replace(/\s+/g, ' ')]);
   if (rounds.has(cacheKey)) { showRound(rounds.get(cacheKey)); $('results').scrollIntoView({behavior:'smooth', block:'start'}); return; }
   $('results').hidden = true; setBusy(true); $('status-copy').textContent = 'Typing something inadvisable…';
   const progress = setTimeout(() => $('status-copy').textContent = 'Still making questionable choices…', 3000);
   const progress2 = setTimeout(() => $('status-copy').textContent = 'The writer is taking a moment…', 9000);
   request = new AbortController(); const timeout = setTimeout(() => request.abort(), 35000);
   try {
-    const res = await fetch('/api/generate', {method:'POST', headers:{'Content-Type':'application/json'}, body:JSON.stringify({text, context_hint:$('context').value, platform_format:theme === 'slack' ? 'slack' : 'imessage'}), signal:request.signal});
+    const res = await fetch('/api/generate', {method:'POST', headers:{'Content-Type':'application/json'}, body:JSON.stringify({text}), signal:request.signal});
     const payload = await res.json();
     if (!res.ok || payload.status === 'error') throw new Error(payload.error || 'The writing room is unavailable. Try again.');
     if (payload.status === 'sensitive' || payload.status === 'blocked') throw new Error(payload.status === 'sensitive' ? 'This sounds serious, so we’re leaving comedy out of it. Check in with someone you trust. If someone is in immediate danger, contact local emergency services.' : 'This text is outside the room’s boundaries. Try an everyday social situation.');

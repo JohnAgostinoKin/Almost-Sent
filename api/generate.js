@@ -5,7 +5,7 @@ const { createLimiter } = require('../lib/rateLimit');
 const { RoomError } = require('../lib/room/provider');
 const limited = createLimiter({ windowMs:60000, max:8 });
 const MESSAGES = {
-  invalid_input: 'Paste a text between 1 and 300 characters.', invalid_options: 'Choose one of the listed contexts.',
+  invalid_input: 'Paste a text between 1 and 300 characters.',
   not_configured: 'The writing room is not connected yet. You can explore an example below.',
   pipeline_timeout: 'That one took too long. Try again, or give us a shorter text.',
   not_enough_drafts: 'Not enough drafts made the cut. Try again with a little more context.',

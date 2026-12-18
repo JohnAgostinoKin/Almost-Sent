@@ -1,6 +1,6 @@
 # Outside tester build
 
-The December 18 tester build keeps `shock-direct-v6`: five short, profane, gross, raunchy, shock and roast/deranged alternatives, from the original sender. Target 3–9 words, hard limit 14. No new writing-model experiment or inferred Round 3 owner ratings.
+The current tester build uses `shock-direct-v7`: five short, profane, gross, raunchy, shock and roast/deranged alternatives, from the original sender. Target 3–9 words, hard limit 14. The situation dropdown is removed; generation, sender verification and repair infer context only from the sent text. Card style is visual only. The model and creative direction remain the same; archived Round 3 results still describe v6, and no missing owner ratings have been inferred.
 
 Preview/local builds set `TESTING = true`; production build output explicitly writes false. Testers see one result first and can reveal all five sequentially and export every image/video without spending tokens. The existing token demonstration is retained for production-mode output. No charges or purchase flow.
 
@@ -20,7 +20,7 @@ Review feedback through the existing connected database. Exclude records with th
 
 1. Open the supplied preview access link in a fresh browser session.
 2. Confirm adult acknowledgment, eyebrow, 18+ wordmark, Privacy and House rules.
-3. Generate an everyday fictional text; confirm five same-sender drafts appear sequentially, all free.
+3. Confirm there is no situation dropdown. Generate an everyday fictional text; confirm five same-sender drafts appear sequentially, all free. Examples, resubmission and card-style changes must work without a context control.
 4. Rate one result and wait for the received message. Verify its `shock_feedback` database row before claiming feedback works.
 5. Send the same request twice to check duplicate prevention; confirm a failed save is not labeled received.
 6. Save a story image; confirm the 18+ badge and fictional-draft label. Test native sharing and video on testers’ actual phones.

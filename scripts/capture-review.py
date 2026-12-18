@@ -45,7 +45,7 @@ def main():
         'created_at': datetime.datetime.now(datetime.timezone.utc).isoformat(),
         'engine_version': args.engine,
         'code_commit': args.commit,
-        'method': 'Same 25 fixed fictional scenarios as the v4 baseline; one request each; first result shown; no rerolls or manual quality selection. All five candidates and errors retained. Two inputs are prompt calibration examples, so this is not a blind evaluation.',
+        'method': 'Same 25 fixed fictional scenarios as the v4 baseline; only the text is sent, with historical context labels retained as archival metadata. One request each; first result shown; no rerolls or manual quality selection. All five candidates and errors retained. Two inputs are prompt calibration examples, so this is not a blind evaluation.',
         'calibration_case_ids': ['text-01', 'text-07'],
         'baseline_batch_id': 'shock-2026-12-18-01',
         'rows': [],
@@ -56,7 +56,7 @@ def main():
         if previous_started is not None:
             time.sleep(max(0, 10.5 - (time.monotonic() - previous_started)))
         previous_started = time.monotonic()
-        request = urllib.request.Request(endpoint, data=json.dumps({'text': row['text'], 'context_hint': row['context_hint']}).encode(), headers={'Content-Type': 'application/json', 'Origin': origin}, method='POST')
+        request = urllib.request.Request(endpoint, data=json.dumps({'text': row['text']}).encode(), headers={'Content-Type': 'application/json', 'Origin': origin}, method='POST')
         status = None
         try:
             try:

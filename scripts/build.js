@@ -9,7 +9,7 @@ async function main(){
   for(const name of ['index.html','privacy.html','rules.html','wall.html','admin-entries.html','manifest.webmanifest','og.png','assets','icons'])await fs.cp(name,path.join('dist',name),{recursive:true});
   await fs.copyFile('node_modules/mediabunny/dist/bundles/mediabunny.min.mjs','dist/assets/mediabunny.mjs');
   const testing=process.env.VERCEL_ENV !== 'production';
-  await fs.writeFile('dist/assets/release.mjs',`export const TESTING = ${testing};\nexport const BUILD = 'tester-2026-12-18';\n`);
+  await fs.writeFile('dist/assets/release.mjs',`export const TESTING = ${testing};\nexport const BUILD = 'tester-text-only-v7';\n`);
   // Owner testing lives on previews only; remove any stale generated review files.
   await fs.rm('dist/review',{recursive:true,force:true});
   if(process.env.VERCEL_ENV !== 'production'){

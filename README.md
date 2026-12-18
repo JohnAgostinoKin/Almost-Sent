@@ -6,6 +6,8 @@ The app generates five short, outrageous fictional discarded drafts through one 
 
 Start here: [rebuild architecture, configuration and limitations](docs/rebuild.md).
 
+The situation selector has been removed. Engine `shock-direct-v7` derives situational context only from the sent text; card style is purely visual. Older clients' context/platform fields are ignored. The five comedy lanes, brevity, vulgarity and original-sender check remain the creative contract.
+
 ```bash
 npm ci
 npm test
@@ -86,6 +88,6 @@ Save cards are generated in the browser. Nothing is kept.
 
 ## Outside tester build
 
-Preview builds enable free sequential access to all five drafts and all image/video exports. Production output keeps the existing demo-token flow. The writing engine remains `shock-direct-v6`; this release changes testing access and feedback, not the creative direction.
+Preview builds enable free sequential access to all five drafts and all image/video exports. Production output keeps the existing demo-token flow. The current writing engine is `shock-direct-v7`, which removes manually selected context while retaining the shock-comedy direction.
 
 Each live draft has optional impact/share/flags/note feedback sent by `POST /api/feedback`. The endpoint verifies a seven-day signed provenance token, waits for a successful Supabase events insert, and uses a stable per-browser/request/draft UUID so retries cannot create duplicate rows. It stores `event = shock_feedback` in the existing events table without a schema migration. A failed save stays visibly unconfirmed. No automatic feedback or assumed owner ratings. Preview card-link copying is hidden because recipients may lack preview access; image and video sharing remain available. See `docs/tester-build.md`.
