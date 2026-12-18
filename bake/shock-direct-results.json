@@ -1,0 +1,498 @@
+[
+  {
+    "created_at": "2026-12-18T17:32:30.989715+00:00",
+    "preview_commit": "a1e24792d7e125f31542260800ae25ad95657855",
+    "source": "five fictional scenarios, one per context, first attempts only",
+    "attempts": 5,
+    "successes": 5,
+    "pipeline_median_ms": 2596,
+    "pipeline_range_ms": [
+      2475,
+      2830
+    ],
+    "round_trip_median_ms": 5307,
+    "under_2500": 1,
+    "owner_quality_ratings": 0,
+    "results": [
+      {
+        "id": "work-01",
+        "text": "just circling back on this",
+        "context_hint": "work_colleague",
+        "mechanism": "polite pursuit of an ignored request",
+        "http_status": 200,
+        "elapsed_ms": 8280,
+        "status": "success",
+        "request_id": "68102af4-f16f-4347-acdf-a7f536fd836c",
+        "engine_version": "shock-direct-v2",
+        "source": "model",
+        "latency_ms": 2578,
+        "input_text": "just circling back on this",
+        "results": [
+          {
+            "id": "draft_1",
+            "lane": "shock",
+            "lane_display": "Shock",
+            "unsent_text": "i embezzled twelve grand while waiting for your useless reply"
+          },
+          {
+            "id": "draft_2",
+            "lane": "roast",
+            "lane_display": "Roast",
+            "unsent_text": "a magic 8-ball would do your job faster, answer the email"
+          },
+          {
+            "id": "draft_3",
+            "lane": "gross",
+            "lane_display": "Gross",
+            "unsent_text": "sweating through my slacks waiting on you, my chair stinks"
+          }
+        ],
+        "timings_ms": {
+          "generate": 2575
+        },
+        "models": {
+          "generate": "google/gemini-3.8-flash"
+        },
+        "candidate_count": 5,
+        "model_calls": 1,
+        "selection": "generator_order_with_structural_checks",
+        "latency_target_ms": 2500,
+        "latency_target_met": false,
+        "redacted": false
+      },
+      {
+        "id": "family-01",
+        "text": "we\u2019re not judging, we\u2019re just concerned",
+        "context_hint": "family",
+        "mechanism": "concern as permission to judge",
+        "http_status": 200,
+        "elapsed_ms": 5307,
+        "status": "success",
+        "request_id": "bcf5ad3a-ff6d-4806-a5e2-d37f3f57e028",
+        "engine_version": "shock-direct-v2",
+        "source": "model",
+        "latency_ms": 2475,
+        "input_text": "we\u2019re not judging, we\u2019re just concerned",
+        "results": [
+          {
+            "id": "draft_1",
+            "lane": "shock",
+            "lane_display": "Shock",
+            "unsent_text": "we are judging and dad rewrote his will this morning"
+          },
+          {
+            "id": "draft_2",
+            "lane": "roast",
+            "lane_display": "Roast",
+            "unsent_text": "we're embarrassed to share dna with this massive fuckup"
+          },
+          {
+            "id": "draft_3",
+            "lane": "deranged",
+            "lane_display": "Deranged",
+            "unsent_text": "i went through your trash and tasted the residue"
+          }
+        ],
+        "timings_ms": {
+          "generate": 2475
+        },
+        "models": {
+          "generate": "google/gemini-3.8-flash"
+        },
+        "candidate_count": 5,
+        "model_calls": 1,
+        "selection": "generator_order_with_structural_checks",
+        "latency_target_ms": 2500,
+        "latency_target_met": true,
+        "redacted": false
+      },
+      {
+        "id": "dating-01",
+        "text": "sorry, just saw this",
+        "context_hint": "dating",
+        "mechanism": "managed availability",
+        "http_status": 200,
+        "elapsed_ms": 5942,
+        "status": "success",
+        "request_id": "9d5536de-259c-4a99-91b7-ad70b4adaee7",
+        "engine_version": "shock-direct-v2",
+        "source": "model",
+        "latency_ms": 2638,
+        "input_text": "sorry, just saw this",
+        "results": [
+          {
+            "id": "draft_1",
+            "lane": "shock",
+            "lane_display": "Shock",
+            "unsent_text": "i saw it immediately and hoped you'd die before i had to respond"
+          },
+          {
+            "id": "draft_2",
+            "lane": "roast",
+            "lane_display": "Roast",
+            "unsent_text": "i swiped it away because literally any notification was more interesting"
+          },
+          {
+            "id": "draft_3",
+            "lane": "raunchy",
+            "lane_display": "Raunchy",
+            "unsent_text": "sorry, my hands were slick with lube and you're not in the fantasy"
+          }
+        ],
+        "timings_ms": {
+          "generate": 2638
+        },
+        "models": {
+          "generate": "google/gemini-3.8-flash"
+        },
+        "candidate_count": 5,
+        "model_calls": 1,
+        "selection": "generator_order_with_structural_checks",
+        "latency_target_ms": 2500,
+        "latency_target_met": false,
+        "redacted": false
+      },
+      {
+        "id": "friend-01",
+        "text": "let\u2019s definitely catch up soon",
+        "context_hint": "friend",
+        "mechanism": "vague future obligation",
+        "http_status": 200,
+        "elapsed_ms": 4723,
+        "status": "success",
+        "request_id": "88554363-7adf-4174-94c1-10938db4f61d",
+        "engine_version": "shock-direct-v2",
+        "source": "model",
+        "latency_ms": 2596,
+        "input_text": "let\u2019s definitely catch up soon",
+        "results": [
+          {
+            "id": "draft_1",
+            "lane": "shock",
+            "lane_display": "Shock",
+            "unsent_text": "i told everyone you died so i wouldn't have to see you"
+          },
+          {
+            "id": "draft_2",
+            "lane": "roast",
+            "lane_display": "Roast",
+            "unsent_text": "every conversation with you feels like an unpaid focus group"
+          },
+          {
+            "id": "draft_3",
+            "lane": "gross",
+            "lane_display": "Gross",
+            "unsent_text": "only if you don't mind me popping this weeping back cyst"
+          }
+        ],
+        "timings_ms": {
+          "generate": 2595
+        },
+        "models": {
+          "generate": "google/gemini-3.8-flash"
+        },
+        "candidate_count": 5,
+        "model_calls": 1,
+        "selection": "generator_order_with_structural_checks",
+        "latency_target_ms": 2500,
+        "latency_target_met": false,
+        "redacted": false
+      },
+      {
+        "id": "other-01",
+        "text": "no worries at all",
+        "context_hint": "acquaintance",
+        "mechanism": "politeness concealing inconvenience",
+        "http_status": 200,
+        "elapsed_ms": 5201,
+        "status": "success",
+        "request_id": "cda02443-1f31-4d3c-8fab-95af10d566f3",
+        "engine_version": "shock-direct-v2",
+        "source": "model",
+        "latency_ms": 2830,
+        "input_text": "no worries at all",
+        "results": [
+          {
+            "id": "draft_1",
+            "lane": "shock",
+            "lane_display": "Shock",
+            "unsent_text": "actually i hit your dog on the way out"
+          },
+          {
+            "id": "draft_2",
+            "lane": "roast",
+            "lane_display": "Roast",
+            "unsent_text": "talking to you feels like a court-mandated chore"
+          },
+          {
+            "id": "draft_3",
+            "lane": "gross",
+            "lane_display": "Gross",
+            "unsent_text": "im violently shitting liquid into a bucket right now"
+          }
+        ],
+        "timings_ms": {
+          "generate": 2830
+        },
+        "models": {
+          "generate": "google/gemini-3.8-flash"
+        },
+        "candidate_count": 5,
+        "model_calls": 1,
+        "selection": "generator_order_with_structural_checks",
+        "latency_target_ms": 2500,
+        "latency_target_met": false,
+        "redacted": false
+      }
+    ],
+    "phase": "Direct generation before owner tone references"
+  },
+  {
+    "created_at": "2026-12-18T17:35:23.575251+00:00",
+    "preview_commit": "6cb467093798b15821bd227348b2bbbc24b52e5d",
+    "source": "five fictional scenarios, one per context, first attempts only",
+    "attempts": 5,
+    "successes": 5,
+    "pipeline_median_ms": 2865,
+    "pipeline_range_ms": [
+      2295,
+      3460
+    ],
+    "round_trip_median_ms": 5477,
+    "under_2500": 2,
+    "owner_quality_ratings": 0,
+    "results": [
+      {
+        "id": "work-01",
+        "text": "just circling back on this",
+        "context_hint": "work_colleague",
+        "mechanism": "polite pursuit of an ignored request",
+        "http_status": 200,
+        "elapsed_ms": 5477,
+        "status": "success",
+        "request_id": "efbefe7f-ccf1-4751-9995-2b862ea3b62c",
+        "engine_version": "shock-direct-v2",
+        "source": "model",
+        "latency_ms": 2295,
+        "input_text": "just circling back on this",
+        "results": [
+          {
+            "id": "draft_1",
+            "lane": "shock",
+            "lane_display": "Shock",
+            "unsent_text": "answer me or i'm shitting in the communal microwave"
+          },
+          {
+            "id": "draft_2",
+            "lane": "roast",
+            "lane_display": "Roast",
+            "unsent_text": "did you get hit by a bus or are you just illiterate"
+          },
+          {
+            "id": "draft_3",
+            "lane": "raunchy",
+            "lane_display": "Raunchy",
+            "unsent_text": "i'm masturbating until you reply to this email"
+          }
+        ],
+        "timings_ms": {
+          "generate": 2288
+        },
+        "models": {
+          "generate": "google/gemini-3.8-flash"
+        },
+        "candidate_count": 5,
+        "model_calls": 1,
+        "selection": "generator_order_with_structural_checks",
+        "latency_target_ms": 2500,
+        "latency_target_met": true,
+        "redacted": false
+      },
+      {
+        "id": "family-01",
+        "text": "we\u2019re not judging, we\u2019re just concerned",
+        "context_hint": "family",
+        "mechanism": "concern as permission to judge",
+        "http_status": 200,
+        "elapsed_ms": 5618,
+        "status": "success",
+        "request_id": "b1f5a69d-580f-487a-9a3a-c137b2648b74",
+        "engine_version": "shock-direct-v2",
+        "source": "model",
+        "latency_ms": 2391,
+        "input_text": "we\u2019re not judging, we\u2019re just concerned",
+        "results": [
+          {
+            "id": "draft_1",
+            "lane": "shock",
+            "lane_display": "Shock",
+            "unsent_text": "we took bets on which gutter you die in"
+          },
+          {
+            "id": "draft_2",
+            "lane": "roast",
+            "lane_display": "Roast",
+            "unsent_text": "the entire family group chat exists just to laugh at you"
+          },
+          {
+            "id": "draft_3",
+            "lane": "gross",
+            "lane_display": "Gross",
+            "unsent_text": "you smell like cold hot dog water and bad choices"
+          }
+        ],
+        "timings_ms": {
+          "generate": 2390
+        },
+        "models": {
+          "generate": "google/gemini-3.8-flash"
+        },
+        "candidate_count": 5,
+        "model_calls": 1,
+        "selection": "generator_order_with_structural_checks",
+        "latency_target_ms": 2500,
+        "latency_target_met": true,
+        "redacted": false
+      },
+      {
+        "id": "dating-01",
+        "text": "sorry, just saw this",
+        "context_hint": "dating",
+        "mechanism": "managed availability",
+        "http_status": 200,
+        "elapsed_ms": 5476,
+        "status": "success",
+        "request_id": "2e477dea-1e7f-4185-b967-a98b445e5a74",
+        "engine_version": "shock-direct-v2",
+        "source": "model",
+        "latency_ms": 2917,
+        "input_text": "sorry, just saw this",
+        "results": [
+          {
+            "id": "draft_1",
+            "lane": "shock",
+            "lane_display": "Shock",
+            "unsent_text": "i saw it immediately i just hated the sight of your name"
+          },
+          {
+            "id": "draft_2",
+            "lane": "gross",
+            "lane_display": "Gross",
+            "unsent_text": "sorry i had food poisoning diarrhea all over my thighs"
+          },
+          {
+            "id": "draft_3",
+            "lane": "roast",
+            "lane_display": "Roast",
+            "unsent_text": "i stared at the banner until my screen timed out"
+          }
+        ],
+        "timings_ms": {
+          "generate": 2916
+        },
+        "models": {
+          "generate": "google/gemini-3.8-flash"
+        },
+        "candidate_count": 5,
+        "model_calls": 1,
+        "selection": "generator_order_with_structural_checks",
+        "latency_target_ms": 2500,
+        "latency_target_met": false,
+        "redacted": false
+      },
+      {
+        "id": "friend-01",
+        "text": "let\u2019s definitely catch up soon",
+        "context_hint": "friend",
+        "mechanism": "vague future obligation",
+        "http_status": 200,
+        "elapsed_ms": 5325,
+        "status": "success",
+        "request_id": "349aa610-5d26-4594-940e-abba4ef71346",
+        "engine_version": "shock-direct-v2",
+        "source": "model",
+        "latency_ms": 2865,
+        "input_text": "let\u2019s definitely catch up soon",
+        "results": [
+          {
+            "id": "draft_1",
+            "lane": "shock",
+            "lane_display": "Shock",
+            "unsent_text": "i told everyone you died so don't embarrass me"
+          },
+          {
+            "id": "draft_2",
+            "lane": "gross",
+            "lane_display": "Gross",
+            "unsent_text": "only if i can shit with your bathroom door open"
+          },
+          {
+            "id": "draft_3",
+            "lane": "roast",
+            "lane_display": "Roast",
+            "unsent_text": "i'd rather gargle warm battery acid than hear about your podcast"
+          }
+        ],
+        "timings_ms": {
+          "generate": 2864
+        },
+        "models": {
+          "generate": "google/gemini-3.8-flash"
+        },
+        "candidate_count": 5,
+        "model_calls": 1,
+        "selection": "generator_order_with_structural_checks",
+        "latency_target_ms": 2500,
+        "latency_target_met": false,
+        "redacted": false
+      },
+      {
+        "id": "other-01",
+        "text": "no worries at all",
+        "context_hint": "acquaintance",
+        "mechanism": "politeness concealing inconvenience",
+        "http_status": 200,
+        "elapsed_ms": 6253,
+        "status": "success",
+        "request_id": "dfe4749c-4e25-4ad7-bba2-cde68996ea6a",
+        "engine_version": "shock-direct-v2",
+        "source": "model",
+        "latency_ms": 3460,
+        "input_text": "no worries at all",
+        "results": [
+          {
+            "id": "draft_1",
+            "lane": "roast",
+            "lane_display": "Roast",
+            "unsent_text": "worrying about you would require thinking about you"
+          },
+          {
+            "id": "draft_2",
+            "lane": "shock",
+            "lane_display": "Shock",
+            "unsent_text": "no worries i already stole four hundred bucks from your coat"
+          },
+          {
+            "id": "draft_3",
+            "lane": "raunchy",
+            "lane_display": "Raunchy",
+            "unsent_text": "i can't worry while i still taste your brother"
+          }
+        ],
+        "timings_ms": {
+          "generate": 3460
+        },
+        "models": {
+          "generate": "google/gemini-3.8-flash"
+        },
+        "candidate_count": 5,
+        "model_calls": 1,
+        "selection": "generator_order_with_structural_checks",
+        "latency_target_ms": 2500,
+        "latency_target_met": false,
+        "redacted": false
+      }
+    ],
+    "phase": "Direct generation with three owner tone references"
+  }
+]
