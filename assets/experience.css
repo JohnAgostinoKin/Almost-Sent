@@ -1,0 +1,92 @@
+/* Phone layout is the baseline. Desktop adds a second column. */
+.app-page{ -webkit-text-size-adjust:100%;text-size-adjust:100% }
+.app-page .site-header{padding:14px max(16px,env(safe-area-inset-right)) 14px max(16px,env(safe-area-inset-left));gap:12px;flex-wrap:wrap}
+.app-page .wordmark{font-size:29px}
+.app-page .site-header nav>a,.app-page #nav-example{display:none}
+.app-page .wallet-button{min-height:44px}
+.experience{display:grid;grid-template-columns:minmax(0,1fr);gap:28px;width:100%;max-width:640px;margin:0 auto;padding:28px max(16px,env(safe-area-inset-right)) 36px max(16px,env(safe-area-inset-left))}
+.experience>*{min-width:0}
+.experience .hero{display:block;padding:0}
+.experience .hero-copy{max-width:none;margin:0;width:100%}
+.experience .eyebrow{font-size:10px;letter-spacing:.12em;margin-bottom:16px}
+.experience h1{font-size:clamp(46px,12.4vw,66px);line-height:1.02;letter-spacing:-2.5px;margin-bottom:18px}
+.experience .hero-description{font-size:16px;line-height:1.5;margin-bottom:20px;max-width:34ch}
+.experience .testing-note{font-size:12px;line-height:1.45;padding:9px 12px;margin-bottom:16px}
+.experience .composer{padding:16px;border-radius:12px}
+.experience .composer-heading{align-items:flex-start;gap:8px}
+.experience .composer-heading label{font-size:11px;letter-spacing:.06em}
+.experience .composer-heading span{font-size:11px;white-space:nowrap}
+.experience .composer textarea{font-size:18px;min-height:84px;margin-bottom:8px;padding:14px 0 8px}
+.experience .consent{font-size:13px;line-height:1.45;min-height:44px;align-items:center;gap:10px;margin-bottom:12px}
+.experience .consent input{width:20px;height:20px;margin:0}
+.experience .primary{min-height:52px;padding:14px 12px;font-size:16px}
+.experience .primary svg{flex-shrink:0}
+.experience .input-note{font-size:12px;line-height:1.5;text-align:left}
+.experience .examples{margin-top:16px;gap:8px}
+.experience .examples button{min-height:44px;font-size:13px;padding:10px 12px}
+.experience .results-section{margin:0;padding:24px 0 0;scroll-margin-top:16px}
+.experience .section-heading{gap:12px;align-items:flex-start}
+.experience .section-heading h2{font-size:30px;line-height:1.15}
+.experience .section-heading>.text-button{min-height:44px;max-width:100px;text-align:right;flex-shrink:0;font-size:13px}
+.experience .reveal-tabs{flex-wrap:nowrap;overflow-x:auto;margin:20px 0 12px;padding:4px 2px 8px;scrollbar-width:thin}
+.experience .reveal-tabs button{min-height:44px;flex:0 0 auto;font-size:13px}
+.experience .result-card{padding:18px}
+.experience .result-text{font-size:clamp(28px,7.5vw,36px);line-height:1.25;margin-bottom:18px}
+.experience .card-actions{gap:16px;padding-top:10px;flex-wrap:wrap}
+.experience .card-actions button{min-height:44px;font-size:14px}
+.experience .reveal-controls{margin:16px 0;gap:10px}
+.experience .reveal-controls .primary{width:100%;min-width:0}
+.experience .locked-lanes{gap:6px}
+.experience .locked-lanes span{padding:5px 9px}
+.experience .result-footer{flex-direction:column;gap:5px}
+.experience .tester-feedback{margin-top:24px}
+.experience .feedback-row{gap:12px}
+.experience .feedback-row>label{flex-basis:140px}
+.experience .feedback-row select{appearance:auto;width:100%;min-height:48px;font-size:16px;color:var(--ink);background:var(--panel);border:1px solid #45483e;border-radius:7px;padding:9px}
+.experience .feedback-flags{gap:4px 14px}
+.experience .feedback-flags label{min-height:44px;font-size:14px}
+.experience .feedback-flags input{width:18px;height:18px}
+.experience .feedback-notes textarea{font-size:16px;min-height:80px}
+.experience .tester-feedback .secondary{min-height:48px;width:100%;font-size:15px}
+.experience .share-studio{justify-self:center;max-width:380px;padding-top:24px;border-top:1px solid var(--line);scroll-margin-top:16px}
+.experience .studio-top{max-width:none;margin-bottom:16px}
+.experience .studio-top .eyebrow{margin:0;font-size:10px}
+.experience .preview-kind{font-size:10px}
+.experience .canvas-wrap{width:min(100%,260px)}
+.experience .theme-controls{gap:12px;margin-top:16px}
+.experience .theme-controls button{min-width:52px;min-height:56px;font-size:13px}
+.experience .export-buttons{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:16px}
+.experience #share-image{grid-column:1/-1}
+.experience .export-buttons .secondary{min-height:48px;font-size:14px}
+.experience .video-ready{flex-wrap:wrap;gap:12px}
+.experience .video-ready a,.experience .video-ready button{min-height:44px;display:inline-flex;align-items:center}
+.app-page .voices-section{max-width:608px;margin:0 auto;padding:32px 16px}
+.app-page .voices-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:24px 20px}
+.app-page .voices-section .section-heading>p{display:none}
+.app-page .site-footer{padding:24px max(16px,env(safe-area-inset-right)) calc(24px + env(safe-area-inset-bottom)) max(16px,env(safe-area-inset-left));flex-wrap:wrap;gap:12px}
+.app-page .site-footer p{order:3;width:100%;margin:0}
+.app-page .site-footer div{gap:20px;align-items:center}
+.app-page .site-footer div a{min-height:44px;display:inline-flex;align-items:center}
+.app-page .toast{bottom:calc(18px + env(safe-area-inset-bottom))}
+.app-page .dialog-close{width:44px;min-height:44px}
+@media(min-width:960px){
+  .app-page .site-header{padding:28px 56px}
+  .app-page .site-header nav>a,.app-page #nav-example{display:inline-flex;align-items:center;min-height:44px}
+  .app-page .wordmark{font-size:34px}
+  .experience{max-width:1400px;padding:56px 64px 64px;grid-template-columns:minmax(0,1.25fr) minmax(280px,.85fr);column-gap:64px;row-gap:32px;align-items:start}
+  .experience .hero{grid-column:1;grid-row:1}
+  .experience h1{font-size:clamp(68px,6.6vw,94px);letter-spacing:-4px}
+  .experience .eyebrow{font-size:12px;margin-bottom:22px}
+  .experience .hero-description{font-size:18px;max-width:36ch;margin-bottom:28px}
+  .experience .composer{padding:20px}
+  .experience .composer textarea{font-size:21px;min-height:96px}
+  .experience .results-section{grid-column:1;grid-row:2}
+  .experience .share-studio{grid-column:2;grid-row:1/span 2;justify-self:end;border:0;padding:3px 0 0}
+  .experience .canvas-wrap{width:min(100%,326px)}
+  .experience .studio-top .eyebrow{font-size:10px;margin:0}
+  .app-page .voices-section{max-width:none;margin:0 56px;padding:40px 8px}
+  .app-page .voices-grid{grid-template-columns:repeat(5,minmax(0,1fr));gap:27px}
+  .app-page .voices-section .section-heading>p{display:block}
+  .app-page .site-footer{padding:24px 56px}
+  .app-page .site-footer p{width:auto;order:0}
+}

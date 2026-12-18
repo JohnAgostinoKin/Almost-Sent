@@ -1,0 +1,15 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Almost Sent — responsive layout check</title>
+<style>
+body{margin:16px;background:#e8e8e5;color:#222;font:14px Arial,sans-serif}nav{display:flex;gap:12px;flex-wrap:wrap;margin-bottom:16px}a{color:inherit;padding:10px}iframe{display:block;border:1px solid #777;height:844px;max-width:100%;background:#111210}
+</style>
+<nav aria-label="Preview width"><a href="?width=320">320px</a><a href="?width=390">390px</a><a href="?width=430">430px</a><a href="?width=768">768px</a></nav>
+<p>Responsive layout check only. Phone keyboards, native sharing and device safe areas require a real device.</p>
+<iframe title="Mobile app preview" src="/"></iframe>
+<script>
+const width=Number(new URLSearchParams(location.search).get('width'))||390;
+document.querySelector('iframe').style.width=`${Math.max(320,Math.min(768,width))}px`;
+</script>
+</html>

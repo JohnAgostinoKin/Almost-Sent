@@ -1,0 +1,930 @@
+[
+  {
+    "created_at": "2026-12-18T16:53:31.442189+00:00",
+    "preview_commit": "84ebc932007188c04f27406ba0d37126db0bf001",
+    "source": "five fictional scenarios across four contexts, first attempts",
+    "attempts": 5,
+    "successes": 5,
+    "median_ms": 18464,
+    "max_ms": 23827,
+    "under_2500": 0,
+    "owner_quality_ratings": 0,
+    "results": [
+      {
+        "id": "work-01",
+        "text": "just circling back on this",
+        "context_hint": "work_colleague",
+        "mechanism": "polite pursuit of an ignored request",
+        "http_status": 200,
+        "elapsed_ms": 16399,
+        "status": "success",
+        "request_id": "546c5384-5648-4b43-a9cc-18821b760f91",
+        "engine_version": "relatable-room-v1",
+        "source": "model",
+        "latency_ms": 13780,
+        "subtext_detected": "you are ignoring my deadline and i am trying not to scream through polite corporate jargon",
+        "relationship_context": "Corporate",
+        "input_text": "just circling back on this",
+        "results": [
+          {
+            "id": "draft_1",
+            "lane": "hyper_neurotic",
+            "lane_display": "Overthinker",
+            "unsent_text": "i took out the exclamation mark so you know i'm mad",
+            "shareability_score": 9,
+            "explanation": "Brilliant micro-detail about corporate tone manipulation."
+          },
+          {
+            "id": "draft_2",
+            "lane": "corporate_cynic",
+            "lane_display": "Corporate subtext",
+            "unsent_text": "your green dot is active on slack stop playing with me",
+            "shareability_score": 8.7,
+            "explanation": "Captures the specific modern workplace frustration of seeing a coworker active while ignoring messages."
+          },
+          {
+            "id": "draft_3",
+            "lane": "dry_minimalist",
+            "lane_display": "Deadpan",
+            "unsent_text": "stop making me ask",
+            "shareability_score": 8.2,
+            "explanation": "Distills the emotional toll of constant chasing into four clean words."
+          }
+        ],
+        "timings_ms": {
+          "extract": 2356,
+          "writer_dry_minimalist": 1677,
+          "writer_hyper_neurotic": 1717,
+          "writer_dating_realist": 1843,
+          "writer_corporate_cynic": 1929,
+          "writers_parallel": 1929,
+          "edit": 3191,
+          "judge": 6301
+        },
+        "models": {
+          "extract": "google/gemini-3.8-flash",
+          "writer_dry_minimalist": "google/gemini-3.8-flash",
+          "writer_hyper_neurotic": "google/gemini-3.8-flash",
+          "writer_dating_realist": "google/gemini-3.8-flash",
+          "writer_corporate_cynic": "google/gemini-3.8-flash",
+          "edit": "google/gemini-3.8-flash",
+          "judge": "google/gemini-3.8-flash"
+        },
+        "candidate_count": 12,
+        "writer_failures": 0,
+        "latency_target_ms": 2500,
+        "latency_target_met": false,
+        "redacted": false
+      },
+      {
+        "id": "work-07",
+        "text": "just adding some visibility here",
+        "context_hint": "work_colleague",
+        "mechanism": "adding an audience to apply pressure",
+        "http_status": 200,
+        "elapsed_ms": 17860,
+        "status": "success",
+        "request_id": "5670ed7a-6d00-4249-b2d2-96e407946ccb",
+        "engine_version": "relatable-room-v1",
+        "source": "model",
+        "latency_ms": 11689,
+        "subtext_detected": "i am looping in higher-ups so you cannot ignore or botch this anymore",
+        "relationship_context": "Corporate",
+        "input_text": "just adding some visibility here",
+        "results": [
+          {
+            "id": "draft_1",
+            "lane": "corporate_cynic",
+            "lane_display": "Corporate subtext",
+            "unsent_text": "ccing your boss so you finally answer",
+            "shareability_score": 8.5,
+            "explanation": "Captures the exact tactical reality of the corporate phrase succinctly."
+          },
+          {
+            "id": "draft_2",
+            "lane": "dating_realist",
+            "lane_display": "The realist",
+            "unsent_text": "ccing your boss so you stop acting like my emails are optional",
+            "shareability_score": 8.4,
+            "explanation": "Hits the sharp frustration behind passive-aggressive corporate escalation."
+          },
+          {
+            "id": "draft_3",
+            "lane": "dry_minimalist",
+            "lane_display": "Deadpan",
+            "unsent_text": "tattling to your boss now",
+            "shareability_score": 8,
+            "explanation": "Blunt, humorous, and strips away all corporate euphemism."
+          }
+        ],
+        "timings_ms": {
+          "extract": 2355,
+          "writer_dry_minimalist": 1397,
+          "writer_corporate_cynic": 1497,
+          "writer_hyper_neurotic": 1771,
+          "writer_dating_realist": 1941,
+          "writers_parallel": 1941,
+          "edit": 2856,
+          "judge": 4535
+        },
+        "models": {
+          "extract": "google/gemini-3.8-flash",
+          "writer_dry_minimalist": "google/gemini-3.8-flash",
+          "writer_corporate_cynic": "google/gemini-3.8-flash",
+          "writer_hyper_neurotic": "google/gemini-3.8-flash",
+          "writer_dating_realist": "google/gemini-3.8-flash",
+          "edit": "google/gemini-3.8-flash",
+          "judge": "google/gemini-3.8-flash"
+        },
+        "candidate_count": 12,
+        "writer_failures": 0,
+        "latency_target_ms": 2500,
+        "latency_target_met": false,
+        "redacted": false
+      },
+      {
+        "id": "dating-08",
+        "text": "let\u2019s see where this goes",
+        "context_hint": "dating",
+        "mechanism": "avoiding ownership of direction",
+        "http_status": 200,
+        "elapsed_ms": 18464,
+        "status": "success",
+        "request_id": "e0815484-670b-4c8b-a99d-cc84bb8bbcda",
+        "engine_version": "relatable-room-v1",
+        "source": "model",
+        "latency_ms": 13018,
+        "subtext_detected": "i want to avoid defining the relationship while keeping my options open without committing",
+        "relationship_context": "Dating/Situationship",
+        "input_text": "let\u2019s see where this goes",
+        "results": [
+          {
+            "id": "draft_1",
+            "lane": "dating_realist",
+            "lane_display": "The realist",
+            "unsent_text": "it goes directly to your bed and nowhere in daylight",
+            "shareability_score": 8.4,
+            "explanation": "Vivid, grounded contrast between night and daylight."
+          },
+          {
+            "id": "draft_2",
+            "lane": "corporate_cynic",
+            "lane_display": "Corporate subtext",
+            "unsent_text": "meaning let's hang out until someone better replies",
+            "shareability_score": 8.2,
+            "explanation": "Cuts straight to the underlying cynical motive."
+          },
+          {
+            "id": "draft_3",
+            "lane": "hyper_neurotic",
+            "lane_display": "Overthinker",
+            "unsent_text": "this is just a polite way of saying do not ask for my sunday",
+            "shareability_score": 8,
+            "explanation": "Protecting weekend days is an acute, relatable observation."
+          }
+        ],
+        "timings_ms": {
+          "extract": 2128,
+          "writer_dry_minimalist": 1418,
+          "writer_hyper_neurotic": 1711,
+          "writer_dating_realist": 1889,
+          "writer_corporate_cynic": 2010,
+          "writers_parallel": 2010,
+          "edit": 3277,
+          "judge": 5603
+        },
+        "models": {
+          "extract": "google/gemini-3.8-flash",
+          "writer_dry_minimalist": "google/gemini-3.8-flash",
+          "writer_hyper_neurotic": "google/gemini-3.8-flash",
+          "writer_dating_realist": "google/gemini-3.8-flash",
+          "writer_corporate_cynic": "google/gemini-3.8-flash",
+          "edit": "google/gemini-3.8-flash",
+          "judge": "google/gemini-3.8-flash"
+        },
+        "candidate_count": 12,
+        "writer_failures": 0,
+        "latency_target_ms": 2500,
+        "latency_target_met": false,
+        "redacted": false
+      },
+      {
+        "id": "friend-09",
+        "text": "i\u2019ll stay for one drink",
+        "context_hint": "friend",
+        "mechanism": "negotiating an early exit",
+        "http_status": 200,
+        "elapsed_ms": 23827,
+        "status": "success",
+        "request_id": "fd138c78-ba17-47c4-be96-a1fb90c86500",
+        "engine_version": "relatable-room-v1",
+        "source": "model",
+        "latency_ms": 16861,
+        "subtext_detected": "i want to show up, but i am already looking for an excuse to leave early",
+        "relationship_context": "Friendship",
+        "input_text": "i\u2019ll stay for one drink",
+        "results": [
+          {
+            "id": "draft_1",
+            "lane": "dating_realist",
+            "lane_display": "The realist",
+            "unsent_text": "i already checked the train schedule and i'm not even there yet",
+            "shareability_score": 8.8,
+            "explanation": "Extremely relatable detail about planning an exit before even arriving."
+          },
+          {
+            "id": "draft_2",
+            "lane": "dry_minimalist",
+            "lane_display": "Deadpan",
+            "unsent_text": "keeping my coat on",
+            "shareability_score": 8.7,
+            "explanation": "Punchy, evocative, and perfectly timed."
+          },
+          {
+            "id": "draft_3",
+            "lane": "corporate_cynic",
+            "lane_display": "Corporate subtext",
+            "unsent_text": "putting in my twenty minutes so you can't say i didn't show",
+            "shareability_score": 8.5,
+            "explanation": "Captures the transactional nature of social appearances perfectly."
+          }
+        ],
+        "timings_ms": {
+          "extract": 2676,
+          "writer_corporate_cynic": 1886,
+          "writer_hyper_neurotic": 1929,
+          "writer_dating_realist": 1966,
+          "writer_dry_minimalist": 5840,
+          "writers_parallel": 5841,
+          "edit": 3179,
+          "judge": 5165
+        },
+        "models": {
+          "extract": "google/gemini-3.8-flash",
+          "writer_corporate_cynic": "google/gemini-3.8-flash",
+          "writer_hyper_neurotic": "google/gemini-3.8-flash",
+          "writer_dating_realist": "google/gemini-3.8-flash",
+          "writer_dry_minimalist": "google/gemini-3.8-flash",
+          "edit": "google/gemini-3.8-flash",
+          "judge": "google/gemini-3.8-flash"
+        },
+        "candidate_count": 12,
+        "writer_failures": 0,
+        "latency_target_ms": 2500,
+        "latency_target_met": false,
+        "redacted": false
+      },
+      {
+        "id": "family-10",
+        "text": "just checking that you\u2019re eating enough",
+        "context_hint": "family",
+        "mechanism": "care expressed through food",
+        "http_status": 200,
+        "elapsed_ms": 20244,
+        "status": "success",
+        "request_id": "f8247760-37ed-47d4-a564-ba3b480c58f2",
+        "engine_version": "relatable-room-v1",
+        "source": "model",
+        "latency_ms": 14441,
+        "subtext_detected": "i want an excuse to check in and subtly manage your basic adult functioning",
+        "relationship_context": "Family",
+        "input_text": "just checking that you\u2019re eating enough",
+        "results": [
+          {
+            "id": "draft_1",
+            "lane": "hyper_neurotic",
+            "lane_display": "Overthinker",
+            "unsent_text": "tell me what you had so i can mentally add vegetables to it",
+            "shareability_score": 9,
+            "explanation": "Extremely specific and relatable maternal anxiety about nutrition."
+          },
+          {
+            "id": "draft_2",
+            "lane": "corporate_cynic",
+            "lane_display": "Corporate subtext",
+            "unsent_text": "just checking in on my thirty-year investment",
+            "shareability_score": 8.8,
+            "explanation": "The thirty-year investment framing fits parental surveillance perfectly."
+          },
+          {
+            "id": "draft_3",
+            "lane": "dating_realist",
+            "lane_display": "The realist",
+            "unsent_text": "pretending this is about food so i don't seem like i'm monitoring you",
+            "shareability_score": 8.4,
+            "explanation": "Directly states the hidden monitoring motive with sharp self-awareness."
+          }
+        ],
+        "timings_ms": {
+          "extract": 2139,
+          "writer_corporate_cynic": 1890,
+          "writer_hyper_neurotic": 1948,
+          "writer_dry_minimalist": 1993,
+          "writer_dating_realist": 2845,
+          "writers_parallel": 2846,
+          "edit": 3043,
+          "judge": 6413
+        },
+        "models": {
+          "extract": "google/gemini-3.8-flash",
+          "writer_corporate_cynic": "google/gemini-3.8-flash",
+          "writer_hyper_neurotic": "google/gemini-3.8-flash",
+          "writer_dry_minimalist": "google/gemini-3.8-flash",
+          "writer_dating_realist": "google/gemini-3.8-flash",
+          "edit": "google/gemini-3.8-flash",
+          "judge": "google/gemini-3.8-flash"
+        },
+        "candidate_count": 12,
+        "writer_failures": 0,
+        "latency_target_ms": 2500,
+        "latency_target_met": false,
+        "redacted": false
+      }
+    ],
+    "revision_label": "Initial implementation"
+  },
+  {
+    "created_at": "2026-12-18T17:02:19.247434+00:00",
+    "preview_commit": "94760fb98d1c7715d2e78caaddb158fc2c403134",
+    "source": "five fictional scenarios, one per context, first attempts only",
+    "attempts": 5,
+    "successes": 3,
+    "pipeline_median_ms": 10254,
+    "pipeline_range_ms": [
+      10107,
+      10596
+    ],
+    "round_trip_median_ms": 15372,
+    "under_2500": 0,
+    "owner_quality_ratings": 0,
+    "results": [
+      {
+        "id": "work-01",
+        "text": "just circling back on this",
+        "context_hint": "work_colleague",
+        "mechanism": "polite pursuit of an ignored request",
+        "http_status": 503,
+        "elapsed_ms": 21293,
+        "status": "error",
+        "code": "pipeline_timeout",
+        "error": "That one took too long. Try again, or give us a shorter text."
+      },
+      {
+        "id": "dating-01",
+        "text": "sorry, just saw this",
+        "context_hint": "dating",
+        "mechanism": "managed availability",
+        "http_status": 200,
+        "elapsed_ms": 15857,
+        "status": "success",
+        "request_id": "5ef7c54f-6487-4bec-a541-c6ca261ac8cb",
+        "engine_version": "relatable-room-v1",
+        "source": "model",
+        "latency_ms": 10254,
+        "subtext_detected": "i saw this hours ago but did not have the energy or interest to reply until now",
+        "relationship_context": "Dating/Situationship",
+        "input_text": "sorry, just saw this",
+        "results": [
+          {
+            "id": "draft_1",
+            "lane": "corporate_cynic",
+            "lane_display": "Corporate subtext",
+            "unsent_text": "read this from my lock screen at noon",
+            "shareability_score": 9,
+            "explanation": "Hyper-specific, iconic modern behavior captures reality."
+          },
+          {
+            "id": "draft_2",
+            "lane": "dry_minimalist",
+            "lane_display": "Deadpan",
+            "unsent_text": "i saw it immediately",
+            "shareability_score": 8.5,
+            "explanation": "Clean, blunt inversion of the lie."
+          },
+          {
+            "id": "draft_3",
+            "lane": "dating_realist",
+            "lane_display": "The realist",
+            "unsent_text": "i have seven hours of screen time today and just ignored you",
+            "shareability_score": 8.4,
+            "explanation": "Screen time metric makes the evasion undeniable."
+          }
+        ],
+        "timings_ms": {
+          "extract": 1917,
+          "writer_dry_minimalist": 1507,
+          "writer_corporate_cynic": 1812,
+          "writer_hyper_neurotic": 1821,
+          "writer_dating_realist": 1894,
+          "writers_parallel": 1895,
+          "edit": 3085,
+          "judge": 3356
+        },
+        "models": {
+          "extract": "google/gemini-3.8-flash",
+          "writer_dry_minimalist": "google/gemini-3.8-flash",
+          "writer_corporate_cynic": "google/gemini-3.8-flash",
+          "writer_hyper_neurotic": "google/gemini-3.8-flash",
+          "writer_dating_realist": "google/gemini-3.8-flash",
+          "edit": "google/gemini-3.8-flash",
+          "judge": "google/gemini-3.8-flash"
+        },
+        "candidate_count": 12,
+        "writer_failures": 0,
+        "latency_target_ms": 2500,
+        "latency_target_met": false,
+        "redacted": false
+      },
+      {
+        "id": "friend-01",
+        "text": "let\u2019s definitely catch up soon",
+        "context_hint": "friend",
+        "mechanism": "vague future obligation",
+        "http_status": 200,
+        "elapsed_ms": 14702,
+        "status": "success",
+        "request_id": "6f906e50-fb06-4bb4-8550-e235dd63d37e",
+        "engine_version": "relatable-room-v1",
+        "source": "model",
+        "latency_ms": 10596,
+        "subtext_detected": "neither of us is actually going to schedule this, but it feels polite to say",
+        "relationship_context": "Friendship",
+        "input_text": "let\u2019s definitely catch up soon",
+        "results": [
+          {
+            "id": "draft_1",
+            "lane": "corporate_cynic",
+            "lane_display": "Corporate subtext",
+            "unsent_text": "see you at whoever gets married next",
+            "shareability_score": 8.4,
+            "explanation": "Sharply captures modern adult friendship drift."
+          },
+          {
+            "id": "draft_2",
+            "lane": "hyper_neurotic",
+            "lane_display": "Overthinker",
+            "unsent_text": "we're going to say this to each other until one of us dies",
+            "shareability_score": 8.1,
+            "explanation": "Bleak and universally recognizable subtext."
+          },
+          {
+            "id": "draft_3",
+            "lane": "dating_realist",
+            "lane_display": "The realist",
+            "unsent_text": "added definitely so we both feel good about doing nothing",
+            "shareability_score": 7.7,
+            "explanation": "Pinpoints the performative emphasis perfectly."
+          }
+        ],
+        "timings_ms": {
+          "extract": 2001,
+          "writer_hyper_neurotic": 1410,
+          "writer_dry_minimalist": 1452,
+          "writer_corporate_cynic": 1628,
+          "writer_dating_realist": 2306,
+          "writers_parallel": 2307,
+          "edit": 2807,
+          "judge": 3480
+        },
+        "models": {
+          "extract": "google/gemini-3.8-flash",
+          "writer_hyper_neurotic": "google/gemini-3.8-flash",
+          "writer_dry_minimalist": "google/gemini-3.8-flash",
+          "writer_corporate_cynic": "google/gemini-3.8-flash",
+          "writer_dating_realist": "google/gemini-3.8-flash",
+          "edit": "google/gemini-3.8-flash",
+          "judge": "google/gemini-3.8-flash"
+        },
+        "candidate_count": 12,
+        "writer_failures": 0,
+        "latency_target_ms": 2500,
+        "latency_target_met": false,
+        "redacted": false
+      },
+      {
+        "id": "family-01",
+        "text": "we\u2019re not judging, we\u2019re just concerned",
+        "context_hint": "family",
+        "mechanism": "concern as permission to judge",
+        "http_status": 503,
+        "elapsed_ms": 17239,
+        "status": "error",
+        "code": "invalid_model_response",
+        "error": "The writing room lost its train of thought. Please try again."
+      },
+      {
+        "id": "other-01",
+        "text": "no worries at all",
+        "context_hint": "acquaintance",
+        "mechanism": "politeness concealing inconvenience",
+        "http_status": 200,
+        "elapsed_ms": 15372,
+        "status": "success",
+        "request_id": "98ad8f26-7c41-4a5d-a269-c01afdfb63a4",
+        "engine_version": "relatable-room-v1",
+        "source": "model",
+        "latency_ms": 10107,
+        "subtext_detected": "there are actually slight worries, but maintaining social politeness is more important right now",
+        "relationship_context": "Acquaintance",
+        "input_text": "no worries at all",
+        "results": [
+          {
+            "id": "draft_1",
+            "lane": "dating_realist",
+            "lane_display": "The realist",
+            "unsent_text": "i am mildly annoyed but deeply committed to seeming chill",
+            "shareability_score": 8.6,
+            "explanation": "Perfect balance of chill facade and annoyance."
+          },
+          {
+            "id": "draft_2",
+            "lane": "corporate_cynic",
+            "lane_display": "Corporate subtext",
+            "unsent_text": "some worries actually but neither of us has the energy",
+            "shareability_score": 8.4,
+            "explanation": "Accurately captures the polite low-energy dynamic."
+          },
+          {
+            "id": "draft_3",
+            "lane": "hyper_neurotic",
+            "lane_display": "Overthinker",
+            "unsent_text": "already paced around my kitchen over this but sounds good",
+            "shareability_score": 8,
+            "explanation": "Vivid physical detail of private stress."
+          }
+        ],
+        "timings_ms": {
+          "extract": 1582,
+          "writer_dry_minimalist": 1814,
+          "writer_dating_realist": 1915,
+          "writer_corporate_cynic": 2116,
+          "writer_hyper_neurotic": 2311,
+          "writers_parallel": 2311,
+          "edit": 3059,
+          "judge": 3155
+        },
+        "models": {
+          "extract": "google/gemini-3.8-flash",
+          "writer_dry_minimalist": "google/gemini-3.8-flash",
+          "writer_dating_realist": "google/gemini-3.8-flash",
+          "writer_corporate_cynic": "google/gemini-3.8-flash",
+          "writer_hyper_neurotic": "google/gemini-3.8-flash",
+          "edit": "google/gemini-3.8-flash",
+          "judge": "google/gemini-3.8-flash"
+        },
+        "candidate_count": 12,
+        "writer_failures": 0,
+        "latency_target_ms": 2500,
+        "latency_target_met": false,
+        "redacted": false
+      }
+    ],
+    "revision_label": "Compact judge before reliability fixes"
+  },
+  {
+    "created_at": "2026-12-18T17:05:33.662373+00:00",
+    "preview_commit": "471fda90768b271becce522cab4f7e9e65bc1faf",
+    "source": "five fictional scenarios, one per context, first attempts on this revision",
+    "attempts": 5,
+    "successes": 5,
+    "pipeline_median_ms": 10629,
+    "pipeline_range_ms": [
+      10197,
+      12414
+    ],
+    "round_trip_median_ms": 14454,
+    "under_2500": 0,
+    "owner_quality_ratings": 0,
+    "results": [
+      {
+        "id": "work-01",
+        "text": "just circling back on this",
+        "context_hint": "work_colleague",
+        "mechanism": "polite pursuit of an ignored request",
+        "http_status": 200,
+        "elapsed_ms": 13643,
+        "status": "success",
+        "request_id": "ea0d2a27-cca8-41a8-9a58-efd25ed887a5",
+        "engine_version": "relatable-room-v1",
+        "source": "model",
+        "latency_ms": 10197,
+        "subtext_detected": "you ignored my previous message, and i need you to do your job immediately",
+        "relationship_context": "Corporate",
+        "input_text": "just circling back on this",
+        "results": [
+          {
+            "id": "draft_1",
+            "lane": "corporate_cynic",
+            "lane_display": "Corporate subtext",
+            "unsent_text": "thanks for making me be the annoying person who follows up",
+            "shareability_score": 8.4,
+            "explanation": "Resonates deeply with follow-up fatigue."
+          },
+          {
+            "id": "draft_2",
+            "lane": "dating_realist",
+            "lane_display": "The realist",
+            "unsent_text": "giving you until noon before i start adding bosses to cc",
+            "shareability_score": 8.3,
+            "explanation": "Tangible corporate escalation threat."
+          },
+          {
+            "id": "draft_3",
+            "lane": "dry_minimalist",
+            "lane_display": "Deadpan",
+            "unsent_text": "stop making me ask",
+            "shareability_score": 8.1,
+            "explanation": "Concise and captures the exact annoyance."
+          }
+        ],
+        "timings_ms": {
+          "extract": 2073,
+          "writer_hyper_neurotic": 1888,
+          "writer_corporate_cynic": 1964,
+          "writer_dry_minimalist": 2052,
+          "writer_dating_realist": 2077,
+          "writers_parallel": 2084,
+          "edit": 2733,
+          "judge": 3267
+        },
+        "models": {
+          "extract": "google/gemini-3.8-flash",
+          "writer_hyper_neurotic": "google/gemini-3.8-flash",
+          "writer_corporate_cynic": "google/gemini-3.8-flash",
+          "writer_dry_minimalist": "google/gemini-3.8-flash",
+          "writer_dating_realist": "google/gemini-3.8-flash",
+          "edit": "google/gemini-3.8-flash",
+          "judge": "google/gemini-3.8-flash"
+        },
+        "candidate_count": 12,
+        "writer_failures": 0,
+        "latency_target_ms": 2500,
+        "latency_target_met": false,
+        "redacted": false
+      },
+      {
+        "id": "family-01",
+        "text": "we\u2019re not judging, we\u2019re just concerned",
+        "context_hint": "family",
+        "mechanism": "concern as permission to judge",
+        "http_status": 200,
+        "elapsed_ms": 15284,
+        "status": "success",
+        "request_id": "a45497a7-3365-4ee9-a9e3-1f7c3714e4a7",
+        "engine_version": "relatable-room-v1",
+        "source": "model",
+        "latency_ms": 12350,
+        "subtext_detected": "we are completely judging your choices, but wrapping it in concern makes us untouchable",
+        "relationship_context": "Family",
+        "input_text": "we\u2019re not judging, we\u2019re just concerned",
+        "results": [
+          {
+            "id": "draft_1",
+            "lane": "dating_realist",
+            "lane_display": "The realist",
+            "unsent_text": "we already discussed you at dinner and the consensus is bad",
+            "shareability_score": 8.5,
+            "explanation": "Captures brutal family dinner consensus perfectly."
+          },
+          {
+            "id": "draft_2",
+            "lane": "hyper_neurotic",
+            "lane_display": "Overthinker",
+            "unsent_text": "we muted the tv so everyone could listen to me send this",
+            "shareability_score": 8.4,
+            "explanation": "Vivid detail of muting the television."
+          },
+          {
+            "id": "draft_3",
+            "lane": "dry_minimalist",
+            "lane_display": "Deadpan",
+            "unsent_text": "we already talked without you",
+            "shareability_score": 8.2,
+            "explanation": "Blunt, cutting summary of family exclusion."
+          }
+        ],
+        "timings_ms": {
+          "extract": 1918,
+          "writer_dry_minimalist": 1155,
+          "writer_hyper_neurotic": 1959,
+          "writer_dating_realist": 2091,
+          "writer_corporate_cynic": 4502,
+          "writers_parallel": 4502,
+          "edit": 3257,
+          "judge": 2673
+        },
+        "models": {
+          "extract": "google/gemini-3.8-flash",
+          "writer_dry_minimalist": "google/gemini-3.8-flash",
+          "writer_hyper_neurotic": "google/gemini-3.8-flash",
+          "writer_dating_realist": "google/gemini-3.8-flash",
+          "edit": "google/gemini-3.8-flash",
+          "judge": "google/gemini-3.8-flash"
+        },
+        "candidate_count": 9,
+        "writer_failures": 1,
+        "latency_target_ms": 2500,
+        "latency_target_met": false,
+        "redacted": false
+      },
+      {
+        "id": "dating-01",
+        "text": "sorry, just saw this",
+        "context_hint": "dating",
+        "mechanism": "managed availability",
+        "http_status": 200,
+        "elapsed_ms": 14033,
+        "status": "success",
+        "request_id": "ec4e0510-be25-4a1a-9f78-cd7c8e657274",
+        "engine_version": "relatable-room-v1",
+        "source": "model",
+        "latency_ms": 10629,
+        "subtext_detected": "i saw this hours ago but did not have the energy or desire to respond",
+        "relationship_context": "Dating/Situationship",
+        "input_text": "sorry, just saw this",
+        "results": [
+          {
+            "id": "draft_1",
+            "lane": "dating_realist",
+            "lane_display": "The realist",
+            "unsent_text": "saw it immediately and spent the afternoon deciding if i liked you enough to type",
+            "shareability_score": 8.8,
+            "explanation": "Painfully accurate evaluation of lukewarm interest."
+          },
+          {
+            "id": "draft_2",
+            "lane": "dry_minimalist",
+            "lane_display": "Deadpan",
+            "unsent_text": "i watched it pop up",
+            "shareability_score": 8.7,
+            "explanation": "Blunt minimalism delivers high impact."
+          },
+          {
+            "id": "draft_3",
+            "lane": "corporate_cynic",
+            "lane_display": "Corporate subtext",
+            "unsent_text": "i looked at the banner four hours ago and waited until i got bored",
+            "shareability_score": 8.5,
+            "explanation": "Captures situationship apathy with brutal precision."
+          }
+        ],
+        "timings_ms": {
+          "extract": 2623,
+          "writer_dry_minimalist": 1565,
+          "writer_dating_realist": 2068,
+          "writer_hyper_neurotic": 2147,
+          "writer_corporate_cynic": 2265,
+          "writers_parallel": 2265,
+          "edit": 2219,
+          "judge": 3522
+        },
+        "models": {
+          "extract": "google/gemini-3.8-flash",
+          "writer_dry_minimalist": "google/gemini-3.8-flash",
+          "writer_dating_realist": "google/gemini-3.8-flash",
+          "writer_hyper_neurotic": "google/gemini-3.8-flash",
+          "writer_corporate_cynic": "google/gemini-3.8-flash",
+          "edit": "google/gemini-3.8-flash",
+          "judge": "google/gemini-3.8-flash"
+        },
+        "candidate_count": 12,
+        "writer_failures": 0,
+        "latency_target_ms": 2500,
+        "latency_target_met": false,
+        "redacted": false
+      },
+      {
+        "id": "friend-01",
+        "text": "let\u2019s definitely catch up soon",
+        "context_hint": "friend",
+        "mechanism": "vague future obligation",
+        "http_status": 200,
+        "elapsed_ms": 14454,
+        "status": "success",
+        "request_id": "1ea0ecf1-5a9d-44b4-ae0c-44dced3bca44",
+        "engine_version": "relatable-room-v1",
+        "source": "model",
+        "latency_ms": 10623,
+        "subtext_detected": "i value you theoretically, but neither of us has the energy to actually schedule this",
+        "relationship_context": "Friendship",
+        "input_text": "let\u2019s definitely catch up soon",
+        "results": [
+          {
+            "id": "draft_1",
+            "lane": "corporate_cynic",
+            "lane_display": "Corporate subtext",
+            "unsent_text": "see you at mutual friends weddings until we die",
+            "shareability_score": 8.8,
+            "explanation": "Painfully accurate portrayal of modern adult friendships."
+          },
+          {
+            "id": "draft_2",
+            "lane": "hyper_neurotic",
+            "lane_display": "Overthinker",
+            "unsent_text": "see you when one of us feels guilty enough to reply to an instagram story",
+            "shareability_score": 8.8,
+            "explanation": "Very specific modern social media relationship dynamic."
+          },
+          {
+            "id": "draft_3",
+            "lane": "dating_realist",
+            "lane_display": "The realist",
+            "unsent_text": "see you at trader joe\u2019s in two years",
+            "shareability_score": 8.5,
+            "explanation": "Vivid, specific, highly relatable accidental encounter."
+          }
+        ],
+        "timings_ms": {
+          "extract": 2018,
+          "writer_corporate_cynic": 1712,
+          "writer_dating_realist": 1853,
+          "writer_hyper_neurotic": 2141,
+          "writer_dry_minimalist": 2254,
+          "writers_parallel": 2256,
+          "edit": 2838,
+          "judge": 3510
+        },
+        "models": {
+          "extract": "google/gemini-3.8-flash",
+          "writer_corporate_cynic": "google/gemini-3.8-flash",
+          "writer_dating_realist": "google/gemini-3.8-flash",
+          "writer_hyper_neurotic": "google/gemini-3.8-flash",
+          "writer_dry_minimalist": "google/gemini-3.8-flash",
+          "edit": "google/gemini-3.8-flash",
+          "judge": "google/gemini-3.8-flash"
+        },
+        "candidate_count": 12,
+        "writer_failures": 0,
+        "latency_target_ms": 2500,
+        "latency_target_met": false,
+        "redacted": false
+      },
+      {
+        "id": "other-01",
+        "text": "no worries at all",
+        "context_hint": "acquaintance",
+        "mechanism": "politeness concealing inconvenience",
+        "http_status": 200,
+        "elapsed_ms": 15800,
+        "status": "success",
+        "request_id": "645ea847-130c-4591-955d-6f659b4c42ac",
+        "engine_version": "relatable-room-v1",
+        "source": "model",
+        "latency_ms": 12414,
+        "subtext_detected": "there are, in fact, worries, but polite social convention demands pretending otherwise",
+        "relationship_context": "Acquaintance",
+        "input_text": "no worries at all",
+        "results": [
+          {
+            "id": "draft_1",
+            "lane": "hyper_neurotic",
+            "lane_display": "Overthinker",
+            "unsent_text": "typed an exclamation mark then deleted it so you know i noticed",
+            "shareability_score": 9,
+            "explanation": "Brilliant, precise observation of text micro-mechanics."
+          },
+          {
+            "id": "draft_2",
+            "lane": "corporate_cynic",
+            "lane_display": "Corporate subtext",
+            "unsent_text": "some worries actually but we don't know each other well enough for that",
+            "shareability_score": 8.5,
+            "explanation": "Captures acquaintance boundary dynamics accurately."
+          },
+          {
+            "id": "draft_3",
+            "lane": "dry_minimalist",
+            "lane_display": "Deadpan",
+            "unsent_text": "holding this against you quietly",
+            "shareability_score": 8.2,
+            "explanation": "Dry and honest translation of hidden subtext."
+          }
+        ],
+        "timings_ms": {
+          "extract": 2011,
+          "writer_dry_minimalist": 1526,
+          "writer_hyper_neurotic": 1920,
+          "writer_corporate_cynic": 2034,
+          "writer_dating_realist": 4501,
+          "writers_parallel": 4503,
+          "edit": 2817,
+          "judge": 3082
+        },
+        "models": {
+          "extract": "google/gemini-3.8-flash",
+          "writer_dry_minimalist": "google/gemini-3.8-flash",
+          "writer_hyper_neurotic": "google/gemini-3.8-flash",
+          "writer_corporate_cynic": "google/gemini-3.8-flash",
+          "edit": "google/gemini-3.8-flash",
+          "judge": "google/gemini-3.8-flash"
+        },
+        "candidate_count": 9,
+        "writer_failures": 1,
+        "latency_target_ms": 2500,
+        "latency_target_met": false,
+        "redacted": false
+      }
+    ],
+    "revision_label": "Final tested engine"
+  }
+]

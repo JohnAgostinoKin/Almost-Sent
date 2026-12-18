@@ -1,0 +1,127 @@
+[
+  {
+    "id": "text-01",
+    "text": "i think we need a break",
+    "context_hint": "dating"
+  },
+  {
+    "id": "text-02",
+    "text": "what are you doing tonight?",
+    "context_hint": "friend"
+  },
+  {
+    "id": "text-03",
+    "text": "can you pick me up?",
+    "context_hint": "friend"
+  },
+  {
+    "id": "text-04",
+    "text": "sorry, just saw this",
+    "context_hint": "dating"
+  },
+  {
+    "id": "text-05",
+    "text": "i had a great time last night",
+    "context_hint": "dating"
+  },
+  {
+    "id": "text-06",
+    "text": "happy to help",
+    "context_hint": "work_colleague"
+  },
+  {
+    "id": "text-07",
+    "text": "we need to talk",
+    "context_hint": "dating"
+  },
+  {
+    "id": "text-08",
+    "text": "are you coming to the party?",
+    "context_hint": "friend"
+  },
+  {
+    "id": "text-09",
+    "text": "you look good",
+    "context_hint": "dating"
+  },
+  {
+    "id": "text-10",
+    "text": "did you finish the report?",
+    "context_hint": "work_colleague"
+  },
+  {
+    "id": "text-11",
+    "text": "i miss you",
+    "context_hint": "dating"
+  },
+  {
+    "id": "text-12",
+    "text": "happy birthday",
+    "context_hint": "family"
+  },
+  {
+    "id": "text-13",
+    "text": "sorry i am late",
+    "context_hint": "friend"
+  },
+  {
+    "id": "text-14",
+    "text": "he seems nice",
+    "context_hint": "friend"
+  },
+  {
+    "id": "text-15",
+    "text": "are you mad at me?",
+    "context_hint": "friend"
+  },
+  {
+    "id": "text-16",
+    "text": "call me when you get a chance",
+    "context_hint": "family"
+  },
+  {
+    "id": "text-17",
+    "text": "i can’t make it tonight",
+    "context_hint": "friend"
+  },
+  {
+    "id": "text-18",
+    "text": "can you do me a favor?",
+    "context_hint": "acquaintance"
+  },
+  {
+    "id": "text-19",
+    "text": "you up?",
+    "context_hint": "dating"
+  },
+  {
+    "id": "text-20",
+    "text": "congrats on the promotion",
+    "context_hint": "work_colleague"
+  },
+  {
+    "id": "text-21",
+    "text": "thanks for inviting me",
+    "context_hint": "acquaintance"
+  },
+  {
+    "id": "text-22",
+    "text": "i’m proud of you",
+    "context_hint": "family"
+  },
+  {
+    "id": "text-23",
+    "text": "what do you think of her?",
+    "context_hint": "friend"
+  },
+  {
+    "id": "text-24",
+    "text": "let’s grab lunch sometime",
+    "context_hint": "work_colleague"
+  },
+  {
+    "id": "text-25",
+    "text": "no worries at all",
+    "context_hint": "acquaintance"
+  }
+]

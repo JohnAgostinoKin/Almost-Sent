@@ -1,0 +1,292 @@
+{
+  "commit": "f87d06d7eef2beeda4bd95447149d612efbd6407",
+  "engine_version": "shock-direct-v3",
+  "method": "Five first-attempt fictional inputs, one per context. No hidden rerolls. This checks functional output, not owner-approved comedy quality.",
+  "rows": [
+    {
+      "input": "just circling back on this",
+      "context": "work_colleague",
+      "http_roundtrip_ms": 5446,
+      "response": {
+        "status": "success",
+        "request_id": "4dfca3fa-e0f2-4265-af70-2a9a5aa52fe7",
+        "engine_version": "shock-direct-v3",
+        "source": "model",
+        "latency_ms": 2539,
+        "input_text": "just circling back on this",
+        "results": [
+          {
+            "id": "draft_1",
+            "lane": "shock",
+            "lane_display": "Shock",
+            "unsent_text": "answer me or i'm keying your fucking tesla."
+          },
+          {
+            "id": "draft_2",
+            "lane": "roast",
+            "lane_display": "Roast",
+            "unsent_text": "circling back to see if you grew a spine yet, dickhead."
+          },
+          {
+            "id": "draft_3",
+            "lane": "deranged",
+            "lane_display": "Deranged",
+            "unsent_text": "i have been staring at your slack icon for three hours wishing you death."
+          },
+          {
+            "id": "draft_4",
+            "lane": "gross",
+            "lane_display": "Gross",
+            "unsent_text": "answer my email. i am stress-sweating through my fucking slacks."
+          },
+          {
+            "id": "draft_5",
+            "lane": "raunchy",
+            "lane_display": "Raunchy",
+            "unsent_text": "reply to my email, you useless tease. my boss is balls-deep in my ass."
+          }
+        ],
+        "timings_ms": {
+          "generate": 2539
+        },
+        "models": {
+          "generate": "google/gemini-3.8-flash"
+        },
+        "candidate_count": 5,
+        "model_calls": 1,
+        "selection": "highest_ranked_profane_first",
+        "latency_target_ms": 2500,
+        "latency_target_met": false,
+        "redacted": false
+      }
+    },
+    {
+      "input": "we’re not judging, we’re just concerned",
+      "context": "family",
+      "http_roundtrip_ms": 11920,
+      "response": {
+        "status": "success",
+        "request_id": "efaaf883-1c9e-4b6e-a1cf-36188a0bb1fc",
+        "engine_version": "shock-direct-v3",
+        "source": "model",
+        "latency_ms": 9246,
+        "input_text": "we’re not judging, we’re just concerned",
+        "results": [
+          {
+            "id": "draft_1",
+            "lane": "roast",
+            "lane_display": "Roast",
+            "unsent_text": "we're not concerned, we're just fucking embarrassed to share your dna."
+          },
+          {
+            "id": "draft_2",
+            "lane": "gross",
+            "lane_display": "Gross",
+            "unsent_text": "dad found your crusty cum towel behind the dryer, you nasty fuck."
+          },
+          {
+            "id": "draft_3",
+            "lane": "shock",
+            "lane_display": "Shock",
+            "unsent_text": "we're judging. mom drank until she shit the guest bed over this."
+          },
+          {
+            "id": "draft_4",
+            "lane": "raunchy",
+            "lane_display": "Raunchy",
+            "unsent_text": "we're concerned because your sex swing is ripping the ceiling drywall down."
+          },
+          {
+            "id": "draft_5",
+            "lane": "deranged",
+            "lane_display": "Deranged",
+            "unsent_text": "i chewed on your used q-tips and your soul tastes totally rotten."
+          }
+        ],
+        "timings_ms": {
+          "generate": 9243
+        },
+        "models": {
+          "generate": "google/gemini-3.8-flash"
+        },
+        "candidate_count": 5,
+        "model_calls": 1,
+        "selection": "highest_ranked_profane_first",
+        "latency_target_ms": 2500,
+        "latency_target_met": false,
+        "redacted": false
+      }
+    },
+    {
+      "input": "sorry, just saw this",
+      "context": "friend",
+      "http_roundtrip_ms": 5937,
+      "response": {
+        "status": "success",
+        "request_id": "61d4a74c-704a-43b7-b5cc-6d370eb83f62",
+        "engine_version": "shock-direct-v3",
+        "source": "model",
+        "latency_ms": 2443,
+        "input_text": "sorry, just saw this",
+        "results": [
+          {
+            "id": "draft_1",
+            "lane": "shock",
+            "lane_display": "Shock",
+            "unsent_text": "i saw it hours ago, you fucking drain on my life."
+          },
+          {
+            "id": "draft_2",
+            "lane": "gross",
+            "lane_display": "Gross",
+            "unsent_text": "sorry, i was digging a crusty dildo out of the couch cushions."
+          },
+          {
+            "id": "draft_3",
+            "lane": "roast",
+            "lane_display": "Roast",
+            "unsent_text": "i saw it immediately. i just needed time to brace for your bullshit."
+          },
+          {
+            "id": "draft_4",
+            "lane": "raunchy",
+            "lane_display": "Raunchy",
+            "unsent_text": "i was busy getting choked out by someone with a real job."
+          },
+          {
+            "id": "draft_5",
+            "lane": "deranged",
+            "lane_display": "Deranged",
+            "unsent_text": "my phone notified me, but the voice in my head said to let you suffer."
+          }
+        ],
+        "timings_ms": {
+          "generate": 2443
+        },
+        "models": {
+          "generate": "google/gemini-3.8-flash"
+        },
+        "candidate_count": 5,
+        "model_calls": 1,
+        "selection": "highest_ranked_profane_first",
+        "latency_target_ms": 2500,
+        "latency_target_met": true,
+        "redacted": false
+      }
+    },
+    {
+      "input": "let’s definitely catch up soon",
+      "context": "acquaintance",
+      "http_roundtrip_ms": 5402,
+      "response": {
+        "status": "success",
+        "request_id": "0f93a9a5-4cb5-4a37-a6af-43cbfb265a2b",
+        "engine_version": "shock-direct-v3",
+        "source": "model",
+        "latency_ms": 2136,
+        "input_text": "let’s definitely catch up soon",
+        "results": [
+          {
+            "id": "draft_1",
+            "lane": "roast",
+            "lane_display": "Roast",
+            "unsent_text": "i would rather shit glass than listen to you breathe"
+          },
+          {
+            "id": "draft_2",
+            "lane": "shock",
+            "lane_display": "Shock",
+            "unsent_text": "i'm only being polite, please lose my fucking number"
+          },
+          {
+            "id": "draft_3",
+            "lane": "gross",
+            "lane_display": "Gross",
+            "unsent_text": "catching up sounds awful, i have food poisoning and liquid shit running down my legs"
+          },
+          {
+            "id": "draft_4",
+            "lane": "deranged",
+            "lane_display": "Deranged",
+            "unsent_text": "if we hang out, i might legally have to bite you"
+          },
+          {
+            "id": "draft_5",
+            "lane": "raunchy",
+            "lane_display": "Raunchy",
+            "unsent_text": "unless you're bringing weed and ready to fuck, don't text me"
+          }
+        ],
+        "timings_ms": {
+          "generate": 2136
+        },
+        "models": {
+          "generate": "google/gemini-3.8-flash"
+        },
+        "candidate_count": 5,
+        "model_calls": 1,
+        "selection": "highest_ranked_profane_first",
+        "latency_target_ms": 2500,
+        "latency_target_met": true,
+        "redacted": false
+      }
+    },
+    {
+      "input": "no worries at all",
+      "context": "dating",
+      "http_roundtrip_ms": 5179,
+      "response": {
+        "status": "success",
+        "request_id": "e151acd4-a8c8-499d-8c8c-677b7fe544a6",
+        "engine_version": "shock-direct-v3",
+        "source": "model",
+        "latency_ms": 2489,
+        "input_text": "no worries at all",
+        "results": [
+          {
+            "id": "draft_1",
+            "lane": "shock",
+            "lane_display": "Shock",
+            "unsent_text": "no worries, i'm already fucking your roommate anyway."
+          },
+          {
+            "id": "draft_2",
+            "lane": "roast",
+            "lane_display": "Roast",
+            "unsent_text": "no worries, you couldn't disappoint me more if you actively tried."
+          },
+          {
+            "id": "draft_3",
+            "lane": "deranged",
+            "lane_display": "Deranged",
+            "unsent_text": "no worries. i carved your name into my mattress."
+          },
+          {
+            "id": "draft_4",
+            "lane": "raunchy",
+            "lane_display": "Raunchy",
+            "unsent_text": "no worries, my vibrator has a better personality anyway."
+          },
+          {
+            "id": "draft_5",
+            "lane": "gross",
+            "lane_display": "Gross",
+            "unsent_text": "no worries, gave me time to pop this massive ingrown hair."
+          }
+        ],
+        "timings_ms": {
+          "generate": 2489
+        },
+        "models": {
+          "generate": "google/gemini-3.8-flash"
+        },
+        "candidate_count": 5,
+        "model_calls": 1,
+        "selection": "highest_ranked_profane_first",
+        "latency_target_ms": 2500,
+        "latency_target_met": true,
+        "redacted": false
+      }
+    }
+  ]
+}

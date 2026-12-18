@@ -1,17 +1,51 @@
 {
   "rewrites": [
-    { "source": "/", "destination": "/index.html" },
-    { "source": "/privacy", "destination": "/privacy.html" },
-    { "source": "/rules", "destination": "/rules.html" },
-    { "source": "/wall", "destination": "/wall.html" },
-    { "source": "/admin/entries", "destination": "/admin-entries.html" }
+    {
+      "source": "/c/:token",
+      "destination": "/api/card?token=:token"
+    },
+    {
+      "source": "/",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/privacy",
+      "destination": "/privacy.html"
+    },
+    {
+      "source": "/rules",
+      "destination": "/rules.html"
+    },
+    {
+      "source": "/wall",
+      "destination": "/wall.html"
+    },
+    {
+      "source": "/admin/entries",
+      "destination": "/admin-entries.html"
+    }
   ],
   "functions": {
-    "api/cron/precompute.js": { "maxDuration": 300 }
+    "api/generate.js": {
+      "maxDuration": 30
+    },
+    "api/draft.js": {
+      "maxDuration": 30
+    },
+    "api/og.js": {
+      "maxDuration": 30
+    }
   },
   "crons": [
-    { "path": "/api/cron/precompute", "schedule": "0 8 * * *" },
-    { "path": "/api/cron/cleanup", "schedule": "0 9 * * *" },
-    { "path": "/api/draft?ping=1", "schedule": "*/5 * * * *" }
-  ]
+    {
+      "path": "/api/cron/cleanup",
+      "schedule": "0 9 * * *"
+    },
+    {
+      "path": "/api/draft?ping=1",
+      "schedule": "*/5 * * * *"
+    }
+  ],
+  "buildCommand": "npm run build",
+  "outputDirectory": "dist"
 }
