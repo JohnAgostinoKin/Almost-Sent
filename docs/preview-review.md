@@ -1,4 +1,6 @@
-# Preview review — December 18, 2026
+# Historical relatable-pipeline review — December 18, 2026
+
+Superseded by the owner’s shock-and-awe direction and `shock-direct-v2`. Retained as development evidence, not current output or performance.
 
 The rebuild is on `codex/relatable-rebuild`, draft PR #4. Production has not changed. The new comedy direction follows the design brief: plausible discarded drafts, social tells and short admissions. These outputs are fictional.
 

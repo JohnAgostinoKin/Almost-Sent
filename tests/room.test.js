@@ -1,53 +1,45 @@
 const {test}=require('node:test');
 const assert=require('node:assert/strict');
-const {generate,validateRequest,rankCandidates,cleanText,validDraft}=require('../lib/room/engine');
+const {generate,validateRequest,selectCandidates,cleanText,validDraft}=require('../lib/room/engine');
 const {callJSON}=require('../lib/room/provider');
 const {signCard,verifyCard,escapeHTML}=require('../lib/room/share');
 const {createHandler}=require('../api/generate');
 const {LANES}=require('../lib/room/prompts');
-const sample=validateRequest({text:'let’s catch up soon',context_hint:'friend'});
-function fakeRoom(overrides={}) {
-  const calls=[];let active=0,peak=0;
-  const call=async args=>{
-    calls.push(args.stage);
-    if(overrides[args.stage])return overrides[args.stage](args);
-    let value;
-    if(args.stage==='extract')value={relationship_context:'Friendship',surface_meaning:'meet soon',hidden_subtext:'avoid making a specific plan',power_dynamic:'mutual deflection',key_trigger_word:'soon',safety:'clear'};
-    else if(args.stage.startsWith('writer_')){active++;peak=Math.max(peak,active);await new Promise(r=>setTimeout(r,3));active--;const lane=args.stage.slice(7);value={drafts:lane==='dry_minimalist'?['let’s keep this hypothetical','i prefer our imaginary plans','please forget this by tomorrow']:[`i gave ${lane} exactly one afternoon`,`my ${lane} calendar is a polite fiction`,`i keep ${lane} pencilled in permanently`]};}
-    else if(args.stage==='edit')value={drafts:args.data.drafts.map(d=>({id:d.id,text:d.text}))};
-    else value={ratings:args.data.drafts.map(d=>({id:d.id,safe:true,fits:true,relatability:8,specificity:7,aesthetic_polish:9,non_cringe:8,explanation:'A plausible avoidance admission.'}))};
-    return {value,model:'test-model'};
-  };return {call,calls,get peak(){return peak;}};
-}
-test('complete four-stage room runs writers concurrently and returns three distinct lanes',async()=>{
-  const mock=fakeRoom();const r=await generate(sample,{key:'test',call:mock.call});
-  assert.equal(mock.peak,4);assert.equal(mock.calls.length,7);assert.equal(r.results.length,3);assert.equal(new Set(r.results.map(d=>d.lane)).size,3);assert.equal(r.candidate_count,12);assert.equal(r.source,'model');assert.equal(r.results[0].shareability_score,7.9);
+const sample=validateRequest({text:'happy to help',context_hint:'work_colleague'});
+const drafts=[
+  {lane:'gross',text:"i'm taking a shit and calling it a consultation"},
+  {lane:'roast',text:'your promotion was a fucking clerical error'},
+  {lane:'shock',text:"i've had food poisoning with better follow-up"},
+  {lane:'raunchy',text:'my vibrator has a warmer personality'},
+  {lane:'deranged',text:'the office printer is my emergency contact'}
+];
+function fakeRoom(value={safety:'clear',drafts}){const calls=[];return {calls,call:async args=>{calls.push(args);return {value,model:'test-model'};}};}
+test('one generation call returns three drafts without a judge, editor or invented scores',async()=>{
+  const mock=fakeRoom(),r=await generate(sample,{key:'test',call:mock.call});
+  assert.equal(mock.calls.length,1);assert.equal(mock.calls[0].stage,'generate');assert.equal(r.results.length,3);assert.equal(r.model_calls,1);assert.equal(r.candidate_count,5);
+  assert.equal(r.results[0].unsent_text,drafts[0].text);assert.equal(r.engine_version,'shock-direct-v2');assert.equal(r.results[0].shareability_score,undefined);assert.equal(r.results[0].explanation,undefined);
 });
-test('request validation rejects malformed options and masks contacts before model work',()=>{
+test('request validation rejects malformed options and masks contacts before generation',()=>{
   assert.throws(()=>validateRequest({text:'a'.repeat(301)}));assert.throws(()=>validateRequest({text:'x',context_hint:'__proto__'}));assert.throws(()=>validateRequest({text:[]}));
   const r=validateRequest({text:'call me at 555-123-4567 or john@example.com'});assert.equal(r.redacted,true);assert.ok(!r.text.includes('john@'));assert.ok(r.text.includes('[phone]'));
 });
-test('hard safety stop never invokes a writer and semantic crisis stops after extraction',async()=>{
+test('input crisis checks and the generation safety classification still stop output',async()=>{
   let called=false;const r=await generate(validateRequest({text:'i want to kill myself'}),{key:'test',call:()=>{called=true;}});assert.equal(r.status,'sensitive');assert.equal(called,false);
-  const m=fakeRoom({extract:async()=>({value:{safety:'crisis'}})});const s=await generate(sample,{key:'test',call:m.call});assert.equal(s.status,'sensitive');assert.deepEqual(m.calls,['extract']);
+  const m=fakeRoom({safety:'crisis',drafts});const s=await generate(sample,{key:'test',call:m.call});assert.equal(s.status,'sensitive');assert.equal(s.results.length,0);assert.equal(m.calls.length,1);
 });
-test('missing safety and failed judge fail closed instead of showing unjudged copy',async()=>{
-  const m=fakeRoom({judge:async()=>({value:{ratings:[]}})});await assert.rejects(generate(sample,{key:'test',call:m.call}),/not_enough_drafts/);
-  const n=fakeRoom({extract:async()=>({value:{relationship_context:'Friendship'}})});await assert.rejects(generate(sample,{key:'test',call:n.call}),/invalid_model_response/);
+test('missing safety or fewer than three valid candidates fail instead of returning sample copy',async()=>{
+  for(const value of [{drafts},{safety:'clear',drafts:[]},{safety:'clear',drafts:[drafts[0],drafts[0],drafts[0]]}])await assert.rejects(generate(sample,{key:'test',call:fakeRoom(value).call}));
 });
-test('one failed writer can use other lanes; deadline aborts a transport that ignores signals',async()=>{
-  const m=fakeRoom({writer_corporate_cynic:async()=>{throw Error('failed')}});const r=await generate(sample,{key:'test',call:m.call});assert.equal(r.results.length,3);assert.equal(r.writer_failures,1);
-  const slow=fakeRoom({writer_corporate_cynic:()=>new Promise(()=>{})});const partial=await generate(sample,{key:'test',call:slow.call,writerBudgetMs:20});assert.equal(partial.results.length,3);assert.equal(partial.writer_failures,1);
+test('deadline stops a provider transport that ignores cancellation',async()=>{
   const started=Date.now();await assert.rejects(generate(sample,{key:'test',budgetMs:20,call:()=>new Promise(()=>{})}),/pipeline_timeout/);assert.ok(Date.now()-started<250);
 });
-test('judge rejects unknown, duplicate, unsafe, out-of-range and wrong-speaker results',()=>{
-  const candidates=[{id:'a',lane:'dry_minimalist',text:'let’s keep this hypothetical'},{id:'b',lane:'hyper_neurotic',text:'other'}];
-  const good={id:'a',safe:true,fits:true,relatability:9,specificity:8,aesthetic_polish:9,non_cringe:8,explanation:'specific'};
-  assert.equal(rankCandidates(candidates,[['a',true,true,9,8,9,8,'specific']])[0].shareability_score,8.6);assert.equal(rankCandidates(candidates,[['a','true',true,9,8,9,8,'specific']]).length,0);assert.equal(rankCandidates(candidates,[good]).length,1);assert.equal(rankCandidates(candidates,[good,good]).length,0);
-  for(const change of [{safe:false},{fits:false},{relatability:11},{specificity:'9'},{id:'unknown'}])assert.equal(rankCandidates(candidates,[{...good,...change}]).length,0);
+test('structural selection removes unknown lanes, copied input, repetitions and overlong text',()=>{
+  const bad=[{lane:'unknown',text:'a different draft'},{lane:'shock',text:'happy to help'},{lane:'roast',text:'word '.repeat(19)},...drafts.slice(0,2)];
+  assert.equal(selectCandidates(bad,sample.text).length,2);
+  assert.equal(selectCandidates([drafts[0],{lane:'roast',text:drafts[0].text+'!'}],sample.text).length,1);
 });
-test('cadence preserves a complete short draft and enforces deadpan boundaries',()=>{
-  assert.equal(cleanText('Honestly, I meant next year!!!'),'i meant next year');assert.equal(validDraft('one two three','dry_minimalist'),true);assert.equal(validDraft('one two','dry_minimalist'),false);assert.equal(validDraft('one two three?','dry_minimalist'),false);assert.equal(validDraft('word '.repeat(25),'hyper_neurotic'),false);
+test('profanity is preserved and brevity is enforced without rewriting the punchline',()=>{
+  assert.equal(cleanText('You FUCKING kidding me!!!'),'you fucking kidding me');assert.equal(validDraft('fuck that'),true);assert.equal(validDraft('word '.repeat(19)),false);assert.equal(validDraft('email me at john@example.com'),false);
 });
 test('signed public cards reject tampering and expiration and do not carry contacts',()=>{
   const now=1000000,token=signCard({sent:'hi john@example.com',draft:'not today',lane:'Deadpan'},'test-key',now);assert.equal(verifyCard(token,'test-key',now).sent,'hi [email]');assert.equal(verifyCard(token+'x','test-key',now),null);assert.equal(verifyCard(token,'wrong',now),null);assert.equal(verifyCard(token,'test-key',now+8*86400000),null);assert.equal(escapeHTML('<script>"&'), '&lt;script&gt;&quot;&amp;');

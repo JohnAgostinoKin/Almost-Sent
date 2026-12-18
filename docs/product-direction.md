@@ -1,0 +1,19 @@
+# Almost Sent creative contract
+
+Owner direction, December 18, 2026: **shock and awe**. The intended reaction is an out-loud “I can't believe they said that,” followed by showing someone else. This supersedes the earlier brief's subtle, relatable-comedy emphasis.
+
+- Short, outrageous adult comedy: shock, savage roasts, gross-out humor, deranged thoughts and raunchy innuendo.
+- Aim for 4–12 words. Hard ceiling: 18. One turn, then stop. No explanatory tail or extra insult after the payoff.
+- Preserve the product format: original polite text → fictional draft the same sender deleted. A reply to that sender is a format error.
+- Profanity is welcome. Politeness, psychological insight and aesthetic polish are not quality goals for the joke.
+- A separate model must not rewrite or score away the impact. There is no comedy judge or punch-up-editor call in the live route.
+- Structural checks catch invalid payloads, copied input, excessive length, unknown lanes, repeated candidates and contact details. Existing content boundaries and crisis handling remain separate from taste.
+- Keep the new interface, card styles, signed share links and video exports.
+
+## Evidence standard
+
+No model can guarantee a particular emotional reaction on every request. The product objective is a consistently high share-worthy rate, measured by real ratings and sharing—not model self-scores. An HTTP 200, passing tests or more profanity does not establish that the joke works.
+
+Calibration examples must include the exact original text, exact generated draft, model/prompt version, human reaction and share/no-share decision. Store genuinely owner-approved examples separately from generated candidates and illustrative website samples. Do not label samples as approved without that feedback. The previously saved rating exports contain rating labels but omit the actual generated drafts, so they cannot serve as a reliable few-shot corpus by themselves.
+
+Future model and prompt experiments should hold this creative direction fixed. Change one variable and retain all first-attempt outputs, including failures. A later redesign should not silently replace shock with subtle humor.

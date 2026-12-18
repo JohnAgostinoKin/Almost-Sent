@@ -1,4 +1,4 @@
-const { generate, validateRequest } = require('../lib/room/engine');
+const { generate, validateRequest, VERSION } = require('../lib/room/engine');
 const { signCard, appOrigin } = require('../lib/room/share');
 const { createLimiter } = require('../lib/rateLimit');
 const { RoomError } = require('../lib/room/provider');
@@ -17,7 +17,7 @@ function readBody(body) {
 function createHandler(run = generate) {
   return async function handler(req,res) {
     res.setHeader('Cache-Control','no-store'); res.setHeader('X-Content-Type-Options','nosniff');
-    if (req.method==='GET' && req.query?.ping==='1') return res.status(200).json({ok:true,engine:'relatable-room-v1'});
+    if (req.method==='GET' && req.query?.ping==='1') return res.status(200).json({ok:true,engine:VERSION});
     if (req.method!=='POST') { res.setHeader('Allow','POST'); return res.status(405).json({error:'POST only'}); }
     if (req.headers.origin) {
       try { if (new URL(req.headers.origin).host !== req.headers.host) return res.status(403).json({error:'Use Almost Sent to generate a draft.'}); }
@@ -35,7 +35,7 @@ function createHandler(run = generate) {
         }
         result.share_card_url = result.results[0]?.share_url || null;
       }
-      console.log(JSON.stringify({event:'room_generation',status:result.status,latency_ms:result.latency_ms,timings_ms:result.timings_ms,writer_failures:result.writer_failures}));
+      console.log(JSON.stringify({event:'room_generation',status:result.status,latency_ms:result.latency_ms,timings_ms:result.timings_ms,model_calls:result.model_calls}));
       return res.status(200).json(result);
     } catch (err) {
       const code = err instanceof RoomError ? err.code : 'provider_unavailable';

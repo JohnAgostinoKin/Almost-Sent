@@ -52,7 +52,7 @@ export function drawCard(canvas,card,theme='imessage_dark',video=null) {
   }
   c.strokeStyle=t.line;c.beginPath();c.moveTo(80,1670);c.lineTo(1000,1670);c.stroke();
   c.font='italic 44px Georgia';c.fillStyle=t.ink;c.fillText('we’ve all been there.',80,1722);
-  c.font=`24px ${t.font}`;c.fillStyle=t.muted;c.fillText('fictional drafts. suspiciously relatable.',80,1790);
+  c.font=`24px ${t.font}`;c.fillStyle=t.muted;c.fillText('fictional drafts. no inside voice.',80,1790);
   c.fillStyle=t.accent;c.font=`26px ${t.font}`;c.fillText('@almostsent.app',80,1840);
   return canvas;
 }

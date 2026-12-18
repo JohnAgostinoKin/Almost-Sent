@@ -20,7 +20,7 @@ async function main(){
     if(results.length%6===0&&results.length<count)await new Promise(r=>setTimeout(r,61000));
   }
   const times=results.filter(r=>r.status==='success').map(r=>r.elapsed_ms).sort((a,b)=>a-b);
-  const report={created_at:new Date().toISOString(),engine:'relatable-room-v1',source:'fictional archetypes, not a validated viral dataset',attempts:results.length,successes:times.length,median_ms:times.length?times[Math.floor(times.length/2)]:null,p95_ms:times.length?times[Math.ceil(times.length*.95)-1]:null,under_2500:times.filter(t=>t<=2500).length,owner_quality_ratings:0,results};
+  const report={created_at:new Date().toISOString(),engine:results.find(r=>r.engine_version)?.engine_version||'unknown',source:'fictional archetypes, not a validated viral dataset',attempts:results.length,successes:times.length,median_ms:times.length?times[Math.floor(times.length/2)]:null,p95_ms:times.length?times[Math.ceil(times.length*.95)-1]:null,under_2500:times.filter(t=>t<=2500).length,owner_quality_ratings:0,results};
   await fs.mkdir(require('node:path').dirname(out),{recursive:true});await fs.writeFile(out,JSON.stringify(report,null,2)+'\n');console.log(`Saved ${results.length} attempts to ${out}`);
 }
 main().catch(err=>{console.error(err.message);process.exitCode=1;});

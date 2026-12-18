@@ -1,41 +1,27 @@
-# Almost Sent: relatable comedy room
+# Almost Sent: direct shock generation
 
-This rebuild follows the December 18 design brief. It replaces appended shock continuations with three complete, fictional discarded drafts from the original sender. It does not claim to reveal a real person's thoughts.
+The owner's December 18 clarification supersedes the original relatable-comedy pipeline. [The creative contract](product-direction.md) is the product baseline.
 
-## Implemented
+## Current generation route
 
-- Subtext and relationship extraction, including input safety classification.
-- Four parallel persona calls, three candidates each: corporate cynic, dating realist, hyper-specific overthinker, deadpan. Relationship overrides prevent inappropriate workplace or romance inventions.
-- A separate cadence editor, then a separate judge. Weighted selection: relatability 40%, specificity 30%, aesthetic polish 20%, non-cringe 10%. Invalid or missing safety/fit scores are rejected. Compact judge rows reduce output tokens; near-duplicate observations are rejected by the judge. Three distinct lanes preferred; no fake fallback output.
-- Bounded 25-second default pipeline with abort and a response deadline. Each writer has a 4.5-second budget, allowing healthy lanes to continue when one provider call stalls. Model, per-stage timing, candidate count and target attainment are returned for measurement. The 2.5-second target is a goal, not an achieved SLA.
-- Responsive three-card selection, copy, four 1080×1920 canvas themes, file sharing, PNG download and four-second typing/deletion video with a synthesized send chime. WebCodecs and a lazily loaded Mediabunny bundle encode 96 explicitly timestamped frames, avoiding background-tab recorder drift. H.264/AAC MP4 is selected when both codecs are supported; otherwise VP9/VP8 + Opus WebM is labeled accurately. No microphone/camera permission is needed.
-- Signed seven-day card links with server-rendered OpenGraph PNG and a try-your-own CTA. The card contents travel inside the link. They are not encrypted; anyone with the link can view the card. Changing the signing key invalidates old links. Social-platform caches may outlive the link.
-- Model prompts and pasted content are not written to the inbox or telemetry by the new endpoint. Phone/email masking runs before provider calls. It is best effort and does not remove names or all identifying details.
-- The old `/api/draft` path forwards to the new engine. The old shock precompute schedule is removed. Existing contest and admin endpoints remain for historical entries; they are not promoted in the new UI.
+One server-side generation call reads the input and produces five short candidates across shock, roast, gross, deranged and raunchy lanes. The generator places its strongest three first. Code validates the payload and retains the first three usable, distinct lanes. There is **no separate extractor, editor, comedy judge, numerical quality score, or model explanation**. This is generator ordering, not an independent quality assessment.
 
-## Configuration
+The response retains the three-card UI contract and signed share URLs. `engine_version` is `shock-direct-v2`; `model_calls` is 1. The input is capped at 300 characters; drafts at 18 words and 180 characters. Normalization preserves profanity. Overlong drafts are rejected rather than truncated mid-punchline. Fewer than three valid outputs produces an explicit error, never an unlabeled sample fallback.
 
-The existing preview-scoped `LLM_API_KEY` is reused server-side. Default fast and writer model: `google/gemini-3.8-flash`, verified in the provider's model catalog on December 18, 2026. Override separately with `ROOM_FAST_MODEL` and `ROOM_WRITER_MODEL`. The four stages remain real calls when both use the same model.
+Default model: `google/gemini-3.8-flash`, using the existing server-side `LLM_API_KEY`. `ROOM_WRITER_MODEL` overrides it. `ROOM_FAST_MODEL` and legacy judge/model variables do not affect this route. `ROOM_BUDGET_MS` defaults to 12 seconds and is clamped to 3–25 seconds. Abort and a response race bound a stalled provider. Provider private reasoning is never parsed or shown.
 
-Optional: `ROOM_BUDGET_MS` (3,000–25,000), `PUBLIC_APP_URL`, `SHARE_SIGNING_SECRET`. The share key otherwise derives its domain-separated signature from the existing server API key. No credentials belong in the browser. Strict structured JSON is parsed and validated; provider reasoning fields are never used as output. Provider endpoints must support JSON response format and reject data collection.
+Input contact masking, crisis handling, per-instance 8-per-minute rate limiting and same-origin checks remain. Requests and drafts are not persisted to the legacy inbox or application logs. Operational logging contains timings, call counts and error codes. The model response still carries a content classification; removing the comedy judge does not remove content boundaries.
 
-Run `npm ci`, `npm test`, `npm run build`. Use `npm run dev` for a local server with functional API routes. `dist/` contains only public assets, while Vercel builds the root `api/` functions.
+## Sharing and exports
 
-## Evaluation
+The existing four 1080×1920 story styles, native file sharing, copy, signed seven-day share pages, dynamic 1200×630 OpenGraph images and four-second typing videos remain. Explicit WebCodecs timestamps produce 96 video frames. H.264/AAC MP4 is used where supported; otherwise the UI labels the WebM fallback. Changing a card while exporting discards the stale video. No microphone or camera permission is needed.
 
-`bake/room-archetypes.json` contains 50 fictional social-text scenarios with editorial tension notes. They are test inputs, not a validated viral corpus or owner-approved joke examples. `npm run benchmark:room -- --url https://YOUR-PREVIEW --limit 5` captures every first attempt, timing and all three selected results. Set `VERCEL_BYPASS_TOKEN` only in the process environment when testing a protected preview. It is not written to the report. Larger runs pause after each six requests to respect the endpoint's rate guard.
+Public card links contain the original text and generated draft, are signed rather than encrypted, and can be viewed by anyone with the link. `SHARE_SIGNING_SECRET` optionally supplies a dedicated key; otherwise a domain-separated key derives from the server model key. `PUBLIC_APP_URL` optionally fixes the origin; previews default to `VERCEL_URL`.
 
-Human taste and actual share behavior must be measured separately from the model judge's score. The UI deliberately does not display a made-up probability of going viral. The score and explanation are editorial outputs.
+## Development and review
 
-## Deferred activation
+Run `npm ci`, `npm test`, `npm run build`, then `npm run dev`. The build copies public assets only, including a lazily loaded video library. The local `/__preview/mobile?width=390` page is a development-only layout fixture.
 
-Payments remain deferred under the owner's previous instruction. All available styles and video exports are free in this preview; there is no fake checkout, paid unlock or three-per-day entitlement claim. A durable daily quota, checkout credentials, webhook verification and paid entitlements must be implemented and tested before enabling the monetization section of the brief. The current 8-per-minute guard is per running instance, not a durable global quota.
+`bake/room-archetypes.json` supplies 50 fictional test inputs. `npm run benchmark:room -- --url https://YOUR-PREVIEW --limit 5` tests one input per context first and retains every first attempt. Model output is not an owner-approved joke. [Previous pipeline measurements](preview-review.md) are historical and do not describe this version.
 
-Production is not updated by this development branch. Release requires review of the actual generated work, latency and mobile sharing on the owner's devices.
-
-## References
-
-- OpenRouter response format: https://openrouter.ai/docs/guides/features/structured-outputs
-- Model catalog: https://openrouter.ai/api/v1/models
-- Mediabunny file writing: https://mediabunny.dev/guide/writing-media-files
-- Canvas and audio sources: https://mediabunny.dev/guide/media-sources
+Payments remain deferred. The rate guard is not a durable daily quota or global spending cap. Production is unchanged while the branch is under review. Real-device native sharing and supported-device MP4 remain release checks.

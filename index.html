@@ -3,10 +3,10 @@
 <head>
   <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
   <title>Almost Sent — the draft that stayed a draft</title>
-  <meta name="description" content="Turn a perfectly polite text into three suspiciously relatable unsent drafts. Pick your favorite. Share the part you deleted.">
+  <meta name="description" content="Turn a perfectly polite text into three outrageous adult-comedy drafts. Pick your favorite. Share the part you deleted.">
   <meta name="theme-color" content="#111210"><link rel="canonical" href="https://almostsent.app/">
-  <meta property="og:title" content="Almost Sent — good thing you deleted that."><meta property="og:description" content="Fictional drafts. Suspiciously relatable.">
-  <meta property="og:image" content="https://almostsent.app/og.png?v=room1"><meta property="og:url" content="https://almostsent.app/">
+  <meta property="og:title" content="Almost Sent — good thing you deleted that."><meta property="og:description" content="Fictional drafts. No inside voice.">
+  <meta property="og:image" content="https://almostsent.app/og.png?v=shock2"><meta property="og:url" content="https://almostsent.app/">
   <meta name="twitter:card" content="summary_large_image"><meta name="referrer" content="strict-origin-when-cross-origin">
   <link rel="manifest" href="/manifest.webmanifest"><link rel="icon" href="/assets/favicon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="/icons/icon-180.png">
   <link rel="stylesheet" href="/assets/app.css"><script type="module" src="/assets/app.mjs"></script>
@@ -15,29 +15,29 @@
   <a class="skip-link" href="#text">Skip to the text</a>
   <header class="site-header">
     <a class="wordmark" href="/" aria-label="Almost Sent home">almost sent<span>.</span></a>
-    <nav aria-label="Main navigation"><a href="#the-room">Meet the voices</a><button type="button" class="text-button" id="nav-example">Try an example</button><span class="age-tag">18+</span></nav>
+    <nav aria-label="Main navigation"><a href="#the-room">The damage</a><button type="button" class="text-button" id="nav-example">Try an example</button><span class="age-tag">18+</span></nav>
   </header>
   <main>
     <section class="hero" aria-labelledby="hero-title">
       <div class="hero-copy">
         <p class="eyebrow"><span class="tiny-stroke"></span> FOR THE THINGS YOU BACKSPACED</p>
         <h1 id="hero-title">Good thing<br>you <em>deleted</em> that.</h1>
-        <p class="hero-description">The polite text. The very impolite thought.<br>Find the draft that never made it out.</p>
+        <p class="hero-description">The polite text. The draft that would get you uninvited.<br>Some things deserve to stay unsent.</p>
         <form id="generator" class="composer">
           <div class="composer-heading"><label for="text">WHAT DID THEY SEND?</label><span id="char-count">0 / 300</span></div>
-          <textarea id="text" name="text" maxlength="300" rows="3" placeholder="let’s definitely catch up soon" required aria-describedby="input-note"></textarea>
+          <textarea id="text" name="text" maxlength="300" rows="3" placeholder="i can’t make it tonight" required aria-describedby="input-note"></textarea>
           <div class="composer-bottom"><label for="context" class="context-label">The situation</label><select id="context" name="context"><option value="auto">Read the room</option><option value="work_colleague">Work</option><option value="dating">Dating</option><option value="friend">Friends</option><option value="family">Family</option><option value="acquaintance">Acquaintances</option></select></div>
-          <label class="consent" id="consent-row"><input type="checkbox" id="adult"> I’m 18+ and okay with fictional adult comedy.</label>
+          <label class="consent" id="consent-row"><input type="checkbox" id="adult"> I’m 18+ and okay with profanity, crude jokes, and fictional insults.</label>
           <button type="submit" class="primary" id="generate-button"><span>Find the unsent drafts</span><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m12 3 2.1 6.9L21 12l-6.9 2.1L12 21l-2.1-6.9L3 12l6.9-2.1L12 3Z" stroke="currentColor" stroke-width="1.5"/></svg></button>
           <p class="input-note" id="input-note">Fictional subtext, not mind reading. Leave names and private details out.</p>
         </form>
-        <div class="examples"><span>Nothing to paste?</span><button type="button" data-example="work">“just circling back”</button><button type="button" data-example="dating">“sorry, just saw this”</button><button type="button" data-example="friends">“let’s catch up soon”</button></div>
+        <div class="examples"><span>Nothing to paste?</span><button type="button" data-example="work">“happy to help”</button><button type="button" data-example="dating">“you seem nice”</button><button type="button" data-example="friends">“i can’t make it tonight”</button></div>
         <div id="generation-status" role="status" aria-live="polite" class="generation-status" hidden><span class="spinner" aria-hidden="true"></span><span id="status-copy"></span></div>
         <p id="error-message" role="alert" class="error-message" hidden></p>
       </div>
       <aside class="share-studio" aria-label="Share card preview">
         <div class="studio-top"><span class="eyebrow">THE PART THEY DELETED</span><span id="preview-kind" class="preview-kind">EXAMPLE</span></div>
-        <figure class="canvas-wrap"><canvas id="share-canvas" width="1080" height="1920" role="img" aria-label="Example: let's definitely catch up soon. Unsent: i like us better as a vague future plan"></canvas><figcaption class="sr-only" id="canvas-description"></figcaption></figure>
+        <figure class="canvas-wrap"><canvas id="share-canvas" width="1080" height="1920" role="img" aria-label="Example: I can't make it tonight. Unsent: I'd rather shit in my hands and clap"></canvas><figcaption class="sr-only" id="canvas-description"></figcaption></figure>
         <div class="theme-controls" role="group" aria-label="Card style">
           <button type="button" data-theme="imessage_dark" aria-pressed="true"><span class="swatch dark"></span><span>Dark</span></button>
           <button type="button" data-theme="imessage_light" aria-pressed="false"><span class="swatch light"></span><span>Light</span></button>
@@ -52,21 +52,21 @@
     <section id="results" class="results-section" hidden aria-labelledby="results-title" tabindex="-1">
       <div class="section-heading"><div><p class="eyebrow" id="results-eyebrow">THE DRAFTS</p><h2 id="results-title">Three ways to almost say it.</h2></div><button class="text-button" type="button" id="try-again">Write another round</button></div>
       <p id="subtext" class="subtext"></p><div id="result-grid" class="result-grid"></div>
-      <div class="result-footer"><p>Pick a draft to style it. Keep the group chat out of it.</p><p id="timing" class="timing"></p></div>
+      <div class="result-footer"><p>Pick the one you’d send to the group chat.</p><p id="timing" class="timing"></p></div>
     </section>
     <section class="voices-section" id="the-room" aria-labelledby="voices-title">
-      <div class="section-heading"><div><p class="eyebrow">FOUR VOICES. ONE UNCOMFORTABLE TRUTH.</p><h2 id="voices-title">A little too familiar.</h2></div><p>Different ways to say<br>the quiet part.</p></div>
+      <div class="section-heading"><div><p class="eyebrow">NO GENTLE MODE.</p><h2 id="voices-title">Absolutely uncalled for.</h2></div><p>Things you can’t believe<br>made it onto a screen.</p></div>
       <div class="voices-grid">
-        <article class="voice"><div class="voice-icon" aria-hidden="true">⌘</div><h3>The corporate cynic</h3><p>Fluent in “per my last email.”<br>Fresh out of best regards.</p><blockquote>“i have attached it again<br>for the first time you’ll open it”</blockquote></article>
-        <article class="voice"><div class="voice-icon" aria-hidden="true">♡</div><h3>The dating realist</h3><p>Sees the mixed signals.<br>Stops translating them.</p><blockquote>“i’m interested enough<br>to keep this inconvenient”</blockquote></article>
-        <article class="voice"><div class="voice-icon" aria-hidden="true">⌁</div><h3>The overthinker</h3><p>Rewrites “hey” six times.<br>Sends nothing.</p><blockquote>“i rehearsed this casual text<br>in the shower”</blockquote></article>
-        <article class="voice"><div class="voice-icon" aria-hidden="true">—</div><h3>The deadpan</h3><p>Fewer words.<br>Somehow more damage.</p><blockquote>“let’s keep this hypothetical”</blockquote></article>
+        <article class="voice"><div class="voice-icon" aria-hidden="true">!</div><h3>Shock</h3><p>One short line.<br>One very bad admission.</p></article>
+        <article class="voice"><div class="voice-icon" aria-hidden="true">✕</div><h3>Roast</h3><p>Personal enough to sting.<br>Ridiculous enough to share.</p></article>
+        <article class="voice"><div class="voice-icon" aria-hidden="true">↯</div><h3>Gross &amp; raunchy</h3><p>The image you wish<br>wasn’t in your head.</p></article>
+        <article class="voice"><div class="voice-icon" aria-hidden="true">?</div><h3>Deranged</h3><p>A thought that should<br>have stayed unsupervised.</p></article>
       </div>
-      <p class="voice-footnote">Illustrative examples. Every generated round reads your situation first.</p>
+      <p class="voice-footnote">Fictional adult comedy. Profanity, crude jokes, and insults included.</p>
     </section>
     <section class="closing-note"><p>Your restraint deserves<br><em>a screenshot.</em></p><a href="#text" class="text-button">Find your unsent draft</a></section>
   </main>
-  <footer class="site-footer"><a class="wordmark" href="/">almost sent<span>.</span></a><p>Fictional drafts. Suspiciously relatable.</p><div><a href="/privacy">Privacy</a><a href="/rules">House rules</a><span>18+</span></div></footer>
+  <footer class="site-footer"><a class="wordmark" href="/">almost sent<span>.</span></a><p>Fictional drafts. No inside voice.</p><div><a href="/privacy">Privacy</a><a href="/rules">House rules</a><span>18+</span></div></footer>
   <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
 </body>
 </html>
