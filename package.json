@@ -1,20 +1,24 @@
 {
   "name": "almostsent",
   "private": true,
-  "version": "0.1.0",
-  "description": "the draft they never sent",
+  "version": "0.2.0",
+  "description": "Fictional unsent drafts and story cards",
   "scripts": {
-    "dev": "vercel dev",
+    "dev": "node scripts/dev.js",
     "start": "npx serve .",
     "bake": "node scripts/bake.js",
     "bake-blind": "node scripts/bake-blind.js",
     "bake-tally": "node scripts/bake-tally.js",
     "bible-prep": "node scripts/bible-prep.js",
     "audit-prep": "node scripts/audit-prep.js",
-    "crisis-test": "node scripts/crisis-test.js"
+    "crisis-test": "node scripts/crisis-test.js",
+    "build": "node scripts/build.js",
+    "test": "node --test tests/*.test.js",
+    "benchmark:room": "node scripts/benchmark-room.js"
   },
   "dependencies": {
     "@vercel/functions": "^3.9.5",
+    "@vercel/og": "^1.4.0",
     "undici": "^8.10.1"
   }
 }

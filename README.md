@@ -1,5 +1,26 @@
 # almost sent.
 
+## Current rebuild (December 2026)
+
+The new app generates three complete fictional discarded drafts with a subtext extractor, four parallel persona writers, a cadence editor and a shareability judge. It includes story images, browser video export and signed share cards.
+
+Start here: [rebuild architecture, configuration and limitations](docs/rebuild.md).
+
+```bash
+npm ci
+npm test
+npm run build
+npm run dev
+```
+
+Set `LLM_API_KEY` in the server environment for live generation. Without it, only explicitly labeled examples are available. There is no silent mock fallback. The default model is `google/gemini-3.8-flash`; `ROOM_FAST_MODEL` and `ROOM_WRITER_MODEL` can override it independently. `npm run dev` reads process environment variables; load a local environment file explicitly with `node --env-file=.env scripts/dev.js` if needed.
+
+The sub-2.5-second target must be verified against actual provider timings. Payments remain deferred. This development branch does not update production.
+
+---
+
+## Historical implementation notes (superseded by the rebuild above)
+
 the draft they never sent.
 
 One page. One paste. One invented deleted draft.
